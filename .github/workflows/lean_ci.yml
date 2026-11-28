@@ -1,0 +1,81 @@
+name: Lean 4 Build & Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download Mathlib cache
+        run: lake exe cache get
+
+      - name: Build Lean 4 proof
+        run: lake build
+
+      - name: Run Audit.lean & verify standard axioms only
+        run: |
+          lake env lean Audit.lean | tee audit.out
+          python3 - <<'EOF'
+          import re
+          text = open("audit.out").read()
+          with_ax = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text, flags=re.S)
+          no_ax = re.findall(r"'([^']+)' does not depend on any axioms", text)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          total = len(with_ax) + len(no_ax)
+          print(f"Audited theorems: {total} ({len(with_ax)} standard, {len(no_ax)} zero-axiom)")
+          assert total == 91, f"Expected 91 audited theorems, got {total}"
+          for name, ax_str in with_ax:
+              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+              bad = axs - allowed
+              assert not bad, f"{name} uses non-standard axioms: {bad}"
+          print("All 91 audited theorems depend solely on standard Lean axioms.")
+          EOF
+
+      - name: Verify zero sorry/native_decide/custom axioms in source code
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re
+          pattern = re.compile(r"\b(sorry|axiom|native_decide|unsafe|implemented_by|extern)\b")
+          files = [pathlib.Path("AsymptoticMagic.lean")] + sorted(pathlib.Path("AsymptoticMagic").glob("*.lean"))
+          hits = []
+          for p in files:
+              in_block = False
+              for lineno, line in enumerate(p.read_text().splitlines(), 1):
+                  s = line
+                  out = []
+                  i = 0
+                  while i < len(s):
+                      if in_block:
+                          if s[i:i+2] == "-/":
+                              in_block = False
+                              i += 2
+                          else:
+                              i += 1
+                      else:
+                          if s[i:i+2] == "/-":
+                              in_block = True
+                              i += 2
+                          elif s[i:i+2] == "--":
+                              break
+                          else:
+                              out.append(s[i])
+                              i += 1
+                  code = "".join(out)
+                  if pattern.search(code):
+                      hits.append(f"{p}:{lineno}: {line}")
+          assert not hits, "Forbidden keywords found in code:\n" + "\n".join(hits)
+          print(f"Zero forbidden keywords across {len(files)} Lean source files.")
+          EOF

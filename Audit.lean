@@ -1,0 +1,101 @@
+import AsymptoticMagic
+
+/-!
+# Axiom Audit for Asymptotic Multi-Qubit Magic, Pauli-Slicing & Structural Barriers
+
+Verifies that all 91 general-`n` / general-`m` theorems depend ONLY on the three standard
+Lean 4 / Mathlib axioms (`propext`, `Classical.choice`, `Quot.sound`) — zero `sorryAx`,
+zero `Lean.ofReduceBool`.
+-/
+
+#print axioms AsymptoticMagic.signCubeSum_le_spectral
+#print axioms AsymptoticMagic.frustPairs_ge_spectral
+#print axioms AsymptoticMagic.frustPairs_ge_spectral_two_inv_sqrt
+#print axioms AsymptoticMagic.ellipticSignCubeSum_le_spectral
+#print axioms AsymptoticMagic.elliptic_frustPairs_ge_spectral
+#print axioms AsymptoticMagic.matTr_cube_ge_of_rayleigh
+#print axioms AsymptoticMagic.signCubeSum_ge_of_L1
+#print axioms AsymptoticMagic.pauliMoment4_ge_of_contextuality_const
+#print axioms AsymptoticMagic.avg_pauliExpect_z4Phase_eq_centralBinom
+#print axioms AsymptoticMagic.centralBinom_sq_ge
+#print axioms AsymptoticMagic.exists_signAssign_omega_inv_sqrt
+#print axioms AsymptoticMagic.frustPairs_spikeSign_all
+#print axioms AsymptoticMagic.spikeSign_frust_gap_eq
+#print axioms AsymptoticMagic.spikeSign_strictly_suboptimal_asymptotic
+#print axioms AsymptoticMagic.pow_two_add_one_ne_sq
+#print axioms AsymptoticMagic.sqrt_pow_two_add_one_ne_rat
+#print axioms AsymptoticMagic.signCubeSum_lt_spectral
+#print axioms AsymptoticMagic.frustPairs_gt_spectral
+#print axioms AsymptoticMagic.no_pauli_sic_via_cubic_trace
+#print axioms AsymptoticMagic.pauliL1_ge_of_pauliMoment4
+#print axioms AsymptoticMagic.pauliAlpha_ge_of_pauliMoment4
+#print axioms AsymptoticMagic.exists_unit_state_rayleigh_ge_cube
+#print axioms AsymptoticMagic.exists_unit_state_pauliL1_ge_of_signCubeSum
+#print axioms AsymptoticMagic.exists_unit_state_pauliAlpha_ge_of_frustPairs
+#print axioms AsymptoticMagic.qSIC_nonneg
+#print axioms AsymptoticMagic.sum_qSIC_eq_one
+#print axioms AsymptoticMagic.sympWHT_qSIC_eq
+#print axioms AsymptoticMagic.sympWHT_qSIC_pow_nonneg
+#print axioms AsymptoticMagic.qSIC_moment4_eq_welch
+#print axioms AsymptoticMagic.signMat_diag_odd_int
+#print axioms AsymptoticMagic.signMat_offdiag_even_re_im
+#print axioms AsymptoticMagic.signMat_add_id_half_gaussInt
+#print axioms AsymptoticMagic.compBasisIPR_eq_sum_Z_pauliSq
+#print axioms AsymptoticMagic.compBasisIPR_eq_welch_of_flat_pauli
+#print axioms AsymptoticMagic.compBasisIPR_sub_welch_sq_le
+#print axioms AsymptoticMagic.gowersBox_im_zero
+#print axioms AsymptoticMagic.pauliMoment4_eq_gowersBox_sum
+#print axioms AsymptoticMagic.pauliMoment4_sub_welch_eq_gowers
+#print axioms AsymptoticMagic.pauliMoment4_real_state_ge
+#print axioms AsymptoticMagic.indivCosetAbsEnergy_eq
+#print axioms AsymptoticMagic.indivCosetReEnergy_eq
+#print axioms AsymptoticMagic.indivCosetReEnergy_ge
+#print axioms AsymptoticMagic.indivCosetReEnergy_ge_welch_floor
+#print axioms AsymptoticMagic.symPauliExpect_eq_zero_of_antisym
+#print axioms AsymptoticMagic.symPauliNormSq_eq_sympWHT
+#print axioms AsymptoticMagic.sum_symPauliNormSq_eq_dim
+#print axioms AsymptoticMagic.sum_symPauliNormSq_sub_ideal_sq
+#print axioms AsymptoticMagic.symPauliExpect_sq_sum_eq
+#print axioms AsymptoticMagic.pauliMoment4_sub_welch_ge_symPauliAlpha
+#print axioms AsymptoticMagic.signMat_sq_eq_pauliExpand
+#print axioms AsymptoticMagic.matTr_signMat_cube_eq_autocorr
+#print axioms AsymptoticMagic.matTr_signMat_fourth_eq_autocorr
+#print axioms AsymptoticMagic.rayleigh_pow_four_le_matTr_fourth
+#print axioms AsymptoticMagic.pauliAlpha_pow_four_le_signMat_fourth
+#print axioms AsymptoticMagic.signMat_fourth_le_sq_of_alpha_bound
+#print axioms AsymptoticMagic.qChuVandermonde_telescoping
+#print axioms AsymptoticMagic.orthProjCoeff_bidiagonal_recurrence
+#print axioms AsymptoticMagic.orthProjCoeff_sum_eq_stabilizer_ratio
+#print axioms AsymptoticMagic.orthProjCoeff_sum_nonneg
+#print axioms AsymptoticMagic.c2_cancellation_pos_ge_16
+#print axioms AsymptoticMagic.int_sq_add_sq_eq_pow_four
+#print axioms AsymptoticMagic.pauliCrossOverlap4_eq_pauliOverlap4
+#print axioms AsymptoticMagic.pauliOverlap4_eq_one_add_supportOverlap
+#print axioms AsymptoticMagic.twoStateJ_ge_two_sub_inv_add_overlap
+#print axioms AsymptoticMagic.pauliOverlap4_eq_sum_symPauliNormSq
+#print axioms AsymptoticMagic.twoStateJ_eq_dual_symPauli
+#print axioms AsymptoticMagic.pauliMoment4_slicing_identity
+#print axioms AsymptoticMagic.exists_clifford_to_Z0
+#print axioms AsymptoticMagic.pauliMoment4_ge_twoStateJ_universal
+#print axioms AsymptoticMagic.sum_pauliSq_hyperplane
+#print axioms AsymptoticMagic.sum_pauliSq_quadric
+#print axioms AsymptoticMagic.twoStateJ_ge_of_hyperplane
+#print axioms AsymptoticMagic.twoStateJ_ge_of_quadric
+#print axioms AsymptoticMagic.twoStateJ_ge_seventeen_eighths_of_real
+#print axioms AsymptoticMagic.twoStateJ_gt_two_of_real
+#print axioms AsymptoticMagic.twoStateJ_ge_seventeen_eighths_of_stabilizer
+#print axioms AsymptoticMagic.twoStateJ_gt_two_of_stabilizer
+#print axioms AsymptoticMagic.sum_pauliSq_subspace
+#print axioms AsymptoticMagic.twoStateJ_ge_of_subspace
+#print axioms AsymptoticMagic.twoStateJ_ge_two_add_subspace_gap
+#print axioms AsymptoticMagic.twoStateJ_ge_of_k_stabilizers
+#print axioms AsymptoticMagic.sum_pauliSq_quadric_coset
+#print axioms AsymptoticMagic.pauliExpect_eq_zero_of_real_antisym
+#print axioms AsymptoticMagic.no_real_pauli_sic_all
+#print axioms AsymptoticMagic.sum_innerProd_pauliApply_mul
+#print axioms AsymptoticMagic.crossPauli_selfDual_deriv
+#print axioms AsymptoticMagic.crossPauli_autocorr_outer
+#print axioms AsymptoticMagic.sum_pauliDiff_sq
+#print axioms AsymptoticMagic.sum_pauliDiff_pow4_le
+#print axioms AsymptoticMagic.twoState_indefiniteSpread_ge
+#print axioms AsymptoticMagic.twoState_indefiniteSpread_le_of_bulkFloor
