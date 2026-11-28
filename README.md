@@ -1,27 +1,111 @@
-# Asymptotic Multi-Qubit Magic, Pauli-Slicing Renormalization, and Structural Barriers to Welch-Bound Saturation
+# Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization
 
-Pure-kernel **Lean 4** (`v4.36.0` + Mathlib4) formalization (**91 / 91** general-$n$ / general-$m$ theorems in [`Audit.lean`](Audit.lean), zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only) — cleanly decoupled from finite-dimensional 4-qubit search certificates (10 lean modules, ~13.4k lines total).
+**Author:** Zhaoting Ye (Independent Researcher, ORCID [`0009-0006-8457-0482`](https://orcid.org/0009-0006-8457-0482), `lingyenbird@qq.com`)  
+**Manuscript:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib))  
+**Series:** **Paper 4** in the [Open Quantum Problem E28](https://openquantumproblems.com/p/E28) Quartet
 
-## Headline Machine-Verified Results
+This repository provides a standalone, pure-kernel **Lean 4** (`v4.36.0` + Mathlib4) library (`AsymptoticMagic`, **10 decoupled general-$n$/$m$ modules + root + `Audit.lean`**, **13,461 lines**, **91 / 91** audited declarations, zero `sorry`, zero `native_decide`, standard foundational axioms `[propext, Classical.choice, Quot.sound]` only), the complete academic manuscript [`paper/main.pdf`](paper/main.pdf), and **21 deterministic, zero-external-dependency C programs** plus **2 Python 3 verification utilities** in [`scripts/`](scripts/README.md) reproducing every numerical table and cross-reference in the manuscript verbatim.
 
-1. **Exact Asymptotic Pauli Contextuality Scaling (`AsymptoticContextuality.lean`)**:
-   - $\frac{1}{7} 2^{-n/2} \le 1 - 2\rho_n^* < \frac{2\sqrt{2^n+1}}{2^n+2}$ on $W(2n-1,2)$ and $\mathcal{Q}^-(2n-1,2)$, plus exact all-$n$ `spike` suboptimality ($\Theta(2^{-n})$).
-2. **Twin-Star Complex & Real Pauli-SIC Classifications & LP Barriers (`AsymptoticBarriers.lean`, `AsymptoticSubspaceAndRealSIC.lean`)**:
-   - 3-line cubic-trace classification of Complex Pauli-SICs ($n \in \{1, 3\}$) and Real Pauli-SICs ($m \in \{1, 4\}$) from the same Diophantine equation $2^k + 1 = s^2$;
-   - Quantitative double equivalence $\liminf F_n^* = 2 \Rightarrow \limsup \alpha_n^* = 1 \Leftrightarrow \limsup c_n^* = 2$;
-   - Pure-$c_p^2$ / Bell-sampling Delsarte LP barrier (`qSIC_*`).
-3. **Characteristic-2 Gowers-$U^3$ Structure & General-$t = 4m$ Clifford-PPT Obstructions (`AsymptoticChar2Theory.lean`)**:
-   - $E_{\mathrm{amp}} + E_K + E_H$ box decomposition, single-coset Welch floor $\frac{2d(d-17)}{(d+1)^2} \to 2$, complex-symmetric symplectic WHT duality, quartic trace sandwich, $q=2$ Chu–Vandermonde telescoping, $O^\varepsilon(2s,2)$ bidiagonal recurrence, universal stabilizer ratio, and permanent $C_2 > 0$ sign flip for $t \ge 16$.
-4. **Pauli-Slicing Renormalization & Unconditional Constant-Gap Theorems (`AsymptoticPauliSlicing.lean`, `AsymptoticSubspaceAndRealSIC.lean`)**:
-   - Exact $k = 1$ slicing identity, explicit elementary Clifford conjugation to $Z_0$, universal reduction $(1 - (2^{m+1}+1)^{-1/2})^4 \mathcal{J}_m \le F_{m+1}$, complex-symmetric self-duality;
-   - Hyperplane, quadric, and all-$k$ additive-subgroup mass concentration yielding **unconditional $\frac{17}{8} = 2.125 > 2$ constant gaps** for real-sliced and stabilizer-sliced pairs;
-   - Self-dual twisted autocorrelation Identities I & II and unconditional indefinite $(1,1)$-spread $\beta_m^*$ reduction.
+---
 
-## Safe Low-Memory Verification (15 GB RAM / WSL2)
+## Position in the Open Quantum Problem E28 Quartet
 
-```bash
-python3 idea/safe_build_ordered.py AsymptoticMagic.Basic AsymptoticMagic.GaussianInt ...
-lake env lean -M 8192 -j 1 Audit.lean
+| Paper | Repository / Archive | Audited Lean 4 | Scope | Headline Results |
+| :--- | :--- | ---: | :--- | :--- |
+| **Paper 1** | [`two-qubit-maximal-magic`](https://github.com/LingyeNBird/two-qubit-maximal-magic) (Zenodo `10.5281/zenodo.24565157`, Palomar `PALOMAR-2026-11-27-000019 v1`) | 32 | $n = 2$, $\alpha \ge 2$ | Exact $F_2^* = 7/4$, unique $480$-state Clifford orbit, $192/288$ concurrence split |
+| **Paper 2** | [`multi-qubit-mub-nonexistence`](https://github.com/LingyeNBird/multi-qubit-mub-nonexistence) (Zenodo `10.5281/zenodo.24566133`, Palomar `PALOMAR-2026-11-27-000023 v1`) | 10 | All $n \ge 3$ | No Alltop phases or Pauli-MUB fiducials; $F_n^{\mathrm{phase}} > 2 - 2^{-n}$ |
+| **Paper 3** | `four-qubit-contextuality-magic` (companion work) | 28 | $n = 4$ & lift | Unconditional $F_4 > 31/16$; $\mathrm{CD}(\mathcal{Q}^-(7,2)) = 315$, $\mathrm{CD}(W(7,2)) = 1575$; $\rho_n \ge 5/17$ |
+| **Paper 4 (this repo)** | **`asymptotic-multiqubit-magic`** | **91** | **General $n, m$** | $\Theta(2^{-n/2})$ scaling, twin-star SICs, $R_{4m}$-PPT ceiling, $\frac{17}{8} > 2$ slicing gaps, 13-barrier atlas |
+
+---
+
+## Strict Three-Tier Epistemic Firewall
+
+Both the manuscript and this repository enforce a strict three-tier separation:
+
+- **Tier A — Machine-Verified in Lean 4 (91 / 91 declarations in [`Audit.lean`](Audit.lean)):**
+  1. **Exact Asymptotic Pauli Contextuality Scaling (`AsymptoticContextuality.lean`, 14 audited):** $\frac{1}{7} 2^{-n/2} \le 1 - 2\rho_n^* < \frac{2\sqrt{2^n+1}}{2^n+2}$ on $W(2n-1,2)$ and $\mathcal{Q}^-(2n-1,2)$, finite $\mathbb{Z}_4$-phase averaging via central binomials, exact all-$n$ `spike` frustration $\frac{9(d-2)}{(d+1)(d+2)} = \Theta(2^{-n})$ (suboptimal for $n \ge 12$), and the forward matrix-free Rayleigh cubic barrier.
+  2. **Double Equivalence, Twin-Star Pauli-SICs & LP / Arithmetic Barriers (`AsymptoticBarriers.lean`, 21 audited):** Linear $F_n \to \alpha_n$ stability and $c_n \to \alpha_n$ converse establishing $\liminf F_n^* = 2 \Rightarrow \limsup \alpha_n^* = 1 \Leftrightarrow \limsup c_n^* = 2$; 3-line elementary cubic-trace classifications of Complex Pauli-SICs ($n \in \{1, 3\}$) and Real Pauli-SICs ($m \in \{1, 4\}$, in `AsymptoticSubspaceAndRealSIC.lean`) from $2^k + 1 = s^2$; pure-$c_p^2$ / Bell-sampling Delsarte LP barrier (`qSIC_*`); Gaussian-integer congruence $(S(\sigma)+I)/2 \in M_d(\mathbb{Z}[i])$ and Welch-regime IPR $I_2 \to 2$.
+  3. **Characteristic-2 Gowers-$U^3$ Anatomy & $R_{4m}$-PPT Algebraic Core (`AsymptoticChar2Theory.lean`, 26 audited):** $E_{\mathrm{amp}} + E_K + E_H$ surplus decomposition, single-coset Welch floor $\frac{2d(d-17)}{(d+1)^2} \to 2$, complex-symmetric $\Sigma = |\psi\rangle\langle\psi^*|$ Parseval duality and Takagi bound, exact quartic trace sandwich $(\alpha_n^*)^4 \le \max_\sigma \mathrm{Tr}(S(\sigma)^4)/T_2^2 \le (\alpha_n^*)^2$, Fermat two-squares $\mathbb{Z}_4$-rigidity, $q = 2$ Chu–Vandermonde telescoping, $O^\varepsilon(2s,2)$ bidiagonal recurrence, universal stabilizer ratio, and permanent $t \ge 16$ sign flip (`c2_cancellation_pos_ge_16`, using conservative Arf envelope $2^{4m-3} - \varepsilon 2^{2m-1}$, which implies $C_2^{\mathrm{exact}} > 0$).
+  4. **Pauli-Slicing Renormalization & Unconditional $\frac{17}{8} > 2$ Constant Gaps (`AsymptoticPauliSlicing.lean`, 16 audited; `AsymptoticSubspaceAndRealSIC.lean`, 14 audited):** Exact $k = 1$ positive-definite slicing identity, explicit elementary Clifford conjugation to $Z_0$, universal reduction $(1 - (2^{m+1}+1)^{-1/2})^4 \mathcal{J}_m \le F_{m+1}$, exact complex-symmetric self-duality of $G_m$ and $\mathcal{J}_m$, hyperplane / quadric / all-$k$ arbitrary additive-subgroup mass concentration proving **unconditional $\mathcal{J}_m \ge \frac{17}{8} - O(2^{-m}) \to 2.125 > 2$** (strictly $> 2$ for all $m \ge 4$) for real-sliced and stabilizer-sliced pairs, self-dual twisted autocorrelation Identities I & II, and the matrix-free indefinite $(1,1)$-spread reduction (`twoState_indefiniteSpread_ge`, numerator $4(1-\gamma^2)^3$, and `twoState_indefiniteSpread_le_of_bulkFloor`).
+- **Tier B — Complete Analytic Proofs in Prose (explicitly distinguished in [`paper/main.tex`](paper/main.tex), not in `Audit.lean`):**
+  - Exact closed-form $t = 8$ Clifford-PPT witnesses ($d_0(\tau_2) = 64$, $d_0(\tau_4) = 52 + 2\sqrt{574} \approx 99.92 < 128$), exact $C_2^{\mathrm{exact}}(4m,2r)$ (with $2^{4m-3} - \varepsilon 2^{2m-2}$), and single-exponential $d_0(4m,2m) = \Theta(2^{4m})$ linear-copy ceiling;
+  - $m = 2$ stabilizer-free support bound ($\ge 8$) and $C = 0$ rigidity;
+  - $m = 2k + 1 \ge 5$ stabilizer-free bent $C = 0$ family and rigid phase-lock to Clifford-realness ($\Lambda = 1$);
+  - Diagonalized refinement of Theorem 5.8 sharpening the numerator from Lean's matrix-free $4(1-\gamma^2)^3$ to $4(1-\gamma^2)^2$ against $(\beta_m^*)^2$ (same asymptotic limit $1$);
+  - Meta-Obstructions #11–#13 (half-MUB 2-copy convex polytope, sliced-$y_H(2D)$ fixed-$t$ symmetric PPT/SoS/$\rho^{\boxtimes 3}$/minor barrier, depolarizing EPnI & Strassen spectrum audit).
+- **Tier C — Reproducible Numerical Evidence & Four Open Conjectures:**
+  - All empirical minima tables ($F_n^*$, $\mathcal{J}_m^*$, $\mathcal{J}_{\mathbb{Z}_D}^*$, $SL(2,\mathbb{F}_p)$ Singer torus, $\Lambda$-disjointness, $\beta_m^*$, exact sign-operator spectra) reproduced verbatim by [`scripts/`](scripts/README.md), together with Conjectures 1–4 in Section 6.3 of [`paper/main.pdf`](paper/main.pdf).
+
+---
+
+## Repository Layout
+
+```text
+.
+├── AsymptoticMagic/                      # 10 decoupled general-n/m Lean 4 modules (13,350 lines)
+│   ├── GaussianInt.lean                  #   32 lines — minimal Z[i] wrapper
+│   ├── Basic.lean                        #  364 lines — F_2^n, characters, Walsh–Hadamard inversion
+│   ├── PauliGroup.lean                   #  581 lines — matrix-free n-qubit Paulis & pauliMoment4
+│   ├── GeneralLowerBound.lean            # 3190 lines — matrix-free Hermitian/trace algebra & Welch
+│   ├── ContextualityDefs.lean            #  235 lines — gammaBit, frustPairs, Qminus
+│   ├── AsymptoticContextuality.lean      # 2450 lines — 14 audited theorems
+│   ├── AsymptoticBarriers.lean           # 1296 lines — 21 audited theorems
+│   ├── AsymptoticChar2Theory.lean        # 2196 lines — 26 audited theorems
+│   ├── AsymptoticPauliSlicing.lean       # 1710 lines — 16 audited theorems
+│   └── AsymptoticSubspaceAndRealSIC.lean # 1296 lines — 14 audited theorems
+├── AsymptoticMagic.lean                  #   10 lines — root module export
+├── Audit.lean                            #  101 lines — standalone #print axioms audit (91 / 91)
+├── paper/
+│   ├── main.tex                          # Complete LaTeX manuscript (native TikZ/pgfplots figures)
+│   ├── references.bib                    # Live-verified BibTeX database (Crossref & arXiv checked)
+│   └── main.pdf                          # Compiled manuscript (zero Overfull hbox, zero warnings)
+├── scripts/                              # 21 deterministic C scripts + 2 Python 3 audit/build tools
+│   ├── README.md                         # Exact build/run guide and table-by-table mapping
+│   ├── safe_build_ordered.py             # Low-memory sequential Lean builder (8 GB RSS cap)
+│   ├── verify_paper_lean_refs.py         # Automated 91/91 theorem & Tier A/B/C cross-check
+│   └── *.c                               # 21 self-contained C programs reproducing Tables 2–13
+├── ASYMPTOTIC_THEORY_NOTES.md            # Detailed research theory notes
+├── PAPER_HANDOFF.md                      # Epistemic tier inventory and handoff specification
+└── .github/workflows/lean_ci.yml         # CI pure-kernel hygiene & axiom verification workflow
 ```
 
-See [`PAPER_HANDOFF.md`](PAPER_HANDOFF.md) and [`ASYMPTOTIC_THEORY_NOTES.md`](ASYMPTOTIC_THEORY_NOTES.md) for the complete Tier A / B / C claim firewall and manuscript plan.
+---
+
+## Reproducible Verification
+
+### 1. Low-Memory Lean 4 Build & Pure-Kernel Axiom Audit (Safe on 15 GB RAM / WSL2)
+
+Avoid unbounded parallel `lake build` on memory-constrained machines. Build sequentially under an 8 GB process-group RSS cap and audit all 91 declarations on a single core:
+
+```bash
+python3 scripts/safe_build_ordered.py --all
+taskset -c 0 lake env lean -M 8192 -j 1 Audit.lean
+```
+
+Every one of the 91 audited declarations prints solely `[propext, Classical.choice, Quot.sound]`.
+
+### 2. Automated Paper–Lean Cross-Reference & Hygiene Audit
+
+```bash
+python3 scripts/verify_paper_lean_refs.py
+```
+
+Checks that all 91 declarations in `Audit.lean` exist in source with zero forbidden keywords (`sorry`, `native_decide`, custom `axiom`, `unsafe`, `implemented_by`, `extern`), are 100% cited in `paper/main.tex`, and preserve the Tier A / B / C firewall and Theorem 5.8 dual-exponent precision.
+
+### 3. Reproducing the Manuscript PDF & Numerical Tables
+
+```bash
+# Recompile paper/main.pdf (using Tectonic; no external image assets required)
+(cd paper && tectonic main.tex)
+
+# Compile and run any companion C script (see scripts/README.md for the full list)
+gcc -O3 scripts/slicing_Jm_m1_to_m6.c -lm -o /tmp/slicing_Jm && /tmp/slicing_Jm
+gcc -O3 -fopenmp scripts/gnw8_full_ppt_sdp.c -lm -o /tmp/gnw8_sdp && /tmp/gnw8_sdp
+```
+
+---
+
+## Authorship & AI Transparency Statement
+
+**Zhaoting Ye** (Independent Researcher, ORCID `0009-0006-8457-0482`) is the sole author of this work and bears full responsibility for all scientific claims. In full transparency, AI reasoning and coding systems (**Gemini 4 Neon** and **Claude Opus 5.5** in **Google Antigravity**) were extensively used under the author's direction for mathematical exploration, Lean 4 formalization, C/Python experimentation, and manuscript drafting. All Tier A claims (91 / 91) are independently guaranteed by Lean 4's pure type-checking kernel, all Tier B claims are proved explicitly in prose in [`paper/main.pdf`](paper/main.pdf), and all Tier C numerical tables are reproduced verbatim by [`scripts/`](scripts/README.md).
