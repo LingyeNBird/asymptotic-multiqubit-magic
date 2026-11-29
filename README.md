@@ -1,6 +1,11 @@
 # Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24650668.svg)](https://doi.org/10.5281/zenodo.24650668)
+[![Lean 4](https://img.shields.io/badge/Lean%204-v4.36.0%20%2B%20Mathlib4-blue)](lean-toolchain)
+[![Audit](https://img.shields.io/badge/Audit-91%2F91%20Pure%20Kernel%20(0%20sorry)-brightgreen)](Audit.lean)
+
 **Author:** Zhaoting Ye (Independent Researcher, ORCID [`0009-0006-8457-0482`](https://orcid.org/0009-0006-8457-0482), `lingyenbird@qq.com`)  
+**Archival DOI (Zenodo):** [`10.5281/zenodo.24650668`](https://doi.org/10.5281/zenodo.24650668) (concept DOI; `v1.0`: [`10.5281/zenodo.24650669`](https://doi.org/10.5281/zenodo.24650669))  
 **Manuscript:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib))  
 **Series:** **Paper 4** in the [Open Quantum Problem E28](https://openquantumproblems.com/p/E28) Quartet
 
@@ -14,8 +19,8 @@ This repository provides a standalone, pure-kernel **Lean 4** (`v4.36.0` + Mathl
 | :--- | :--- | ---: | :--- | :--- |
 | **Paper 1** | [`two-qubit-maximal-magic`](https://github.com/LingyeNBird/two-qubit-maximal-magic) (Zenodo `10.5281/zenodo.24565157`, Palomar `PALOMAR-2026-11-27-000019 v1`) | 32 | $n = 2$, $\alpha \ge 2$ | Exact $F_2^* = 7/4$, unique $480$-state Clifford orbit, $192/288$ concurrence split |
 | **Paper 2** | [`multi-qubit-mub-nonexistence`](https://github.com/LingyeNBird/multi-qubit-mub-nonexistence) (Zenodo `10.5281/zenodo.24566133`, Palomar `PALOMAR-2026-11-27-000023 v1`) | 10 | All $n \ge 3$ | No Alltop phases or Pauli-MUB fiducials; $F_n^{\mathrm{phase}} > 2 - 2^{-n}$ |
-| **Paper 3** | `four-qubit-contextuality-magic` (companion work) | 28 | $n = 4$ & lift | Unconditional $F_4 > 31/16$; $\mathrm{CD}(\mathcal{Q}^-(7,2)) = 315$, $\mathrm{CD}(W(7,2)) = 1575$; $\rho_n \ge 5/17$ |
-| **Paper 4 (this repo)** | **`asymptotic-multiqubit-magic`** | **91** | **General $n, m$** | $\Theta(2^{-n/2})$ scaling, twin-star SICs, $R_{4m}$-PPT ceiling, $\frac{17}{8} > 2$ slicing gaps, 14-barrier atlas |
+| **Paper 3** | [`four-qubit-contextuality-magic`](https://github.com/LingyeNBird/four-qubit-contextuality-magic) (companion work) | 28 | $n = 4$ & lift | Unconditional $F_4 > 31/16$; $\mathrm{CD}(\mathcal{Q}^-(7,2)) = 315$, $\mathrm{CD}(W(7,2)) = 1575$; $\rho_n \ge 5/17$ |
+| **Paper 4 (this repo)** | **[`asymptotic-multiqubit-magic`](https://github.com/LingyeNBird/asymptotic-multiqubit-magic)** (Zenodo [`10.5281/zenodo.24650668`](https://doi.org/10.5281/zenodo.24650668)) | **91** | **General $n, m$** | $\Theta(2^{-n/2})$ scaling, twin-star SICs, $R_{4m}$-PPT ceiling, $\frac{17}{8} > 2$ slicing gaps, 14-barrier atlas |
 
 ---
 

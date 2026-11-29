@@ -47,11 +47,11 @@ sources:
   - title: "Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization"
     authors:
       - "Zhaoting Ye"
-    id: "https://doi.org/TBD_ZENODO_DOI"
+    id: "https://doi.org/10.5281/zenodo.24650668"
     type: original-proof
     location: "https://github.com/LingyeNBird/asymptotic-multiqubit-magic"
     relationship: other
-    note: "First presentation of this work (Paper 4 in the E28 Quartet; author ORCID 0009-0006-8457-0482). Companion manuscript (paper/main.pdf) and 21 reproducible C programs plus Python verification scripts archived under Zenodo DOI placeholder TBD_ZENODO_DOI."
+    note: "First presentation of this work (Paper 4 in the E28 Quartet; author ORCID 0009-0006-8457-0482). Companion manuscript (paper/main.pdf) and 21 reproducible C programs plus Python verification scripts archived at Zenodo concept DOI 10.5281/zenodo.24650668 (v1.0: 10.5281/zenodo.24650669)."
     license: "MIT"
   - title: "Rigorous Resolution of the Two-Qubit Maximal Magic Conjecture via SO(6) Geometry and Certified Equivariant Sum-of-Squares Proofs"
     authors:
