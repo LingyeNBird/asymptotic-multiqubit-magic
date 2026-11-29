@@ -1,4 +1,7 @@
-import AsymptoticMagic.Basic
+module
+
+public import AsymptoticMagic.Basic
+import Mathlib.Tactic
 
 /-!
 # Multi-Qubit Pauli Group Infrastructure (`n`-Qubit States, Operators, Completeness & Purity)
@@ -8,6 +11,8 @@ Provides the matrix-free `n`-qubit Pauli group definitions and foundational iden
 `pauli_completeness`, `sum_normSq_pauliExpect`, `pauli_symp_self_dual`, `pauli_purity_identity`,
 `sympOrth`, `sum_sympSign_submodule`, `stdBasis`, `trace_pauliApply`).
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

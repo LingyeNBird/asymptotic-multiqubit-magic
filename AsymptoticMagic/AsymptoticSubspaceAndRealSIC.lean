@@ -1,4 +1,7 @@
-import AsymptoticMagic.AsymptoticPauliSlicing
+module
+
+public import AsymptoticMagic.AsymptoticPauliSlicing
+import Mathlib.Tactic
 
 /-!
 # Stage 17–18 Final Milestone — All-`k` Subgroup Mass Concentration (Theorem 17.5),
@@ -40,6 +43,8 @@ zero `native_decide`, zero `set_option`, standard three Lean axioms
    - `twoState_indefiniteSpread_le_of_bulkFloor`: any universal bulk-eigenvalue floor `c₀ T₂ ≤ ∑_{j ≠ max, min} λ_j(S(τ))²`
      forces `(⟨e₁|S(τ)|e₁⟩ - ⟨e₂|S(τ)|e₂⟩)² ≤ 2 (1 - c₀) T₂` for all unit `e₁, e₂`.
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

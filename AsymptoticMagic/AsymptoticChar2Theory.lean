@@ -1,4 +1,7 @@
-import AsymptoticMagic.AsymptoticBarriers
+module
+
+public import AsymptoticMagic.AsymptoticBarriers
+import Mathlib.Tactic
 
 /-!
 # General-`n` Characteristic-2 Gowers-`U³` Decomposition, Complex-Symmetric Duality,
@@ -51,6 +54,8 @@ Stages 15–16 (zero `sorry`, zero `native_decide`, standard three Lean axioms
      and ALL `1 ≤ r ≤ 2m - 1`.
    - `int_sq_add_sq_eq_pow_four`: Fermat two-squares descent `R² + I² = 4ᵐ → (R = ±2ᵐ ∧ I = 0) ∨ (R = 0 ∧ I = ±2ᵐ)`.
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

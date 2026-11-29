@@ -1,4 +1,7 @@
-import AsymptoticMagic.AsymptoticChar2Theory
+module
+
+public import AsymptoticMagic.AsymptoticChar2Theory
+import Mathlib.Tactic
 
 /-!
 # Stage 17 — Pauli-Slicing Renormalization (`n → n - 1`), Two-State Support-Disjointness
@@ -40,6 +43,8 @@ Formalizes four unconditional general-`n` / general-`m` pure-theory theorem grou
      `φ₁` or `φ₂` has ANY stabilizer symmetry (`∃ q ≠ 0, c_q² = 1`),
        `17 / 8 - (12 D - 17) / (8 (D² - 2)) ≤ 𝒥ₘ(φ₁, φ₂)` (`∀ m ≥ 2`), strictly `> 2` for ALL `m ≥ 4`.
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

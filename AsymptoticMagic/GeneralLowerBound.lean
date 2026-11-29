@@ -1,4 +1,8 @@
-import AsymptoticMagic.PauliGroup
+module
+
+public import AsymptoticMagic.PauliGroup
+public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic
 
 /-!
 # General Pure-State Quantitative Lower Bounds Above the Welch/SIC Bound
@@ -28,6 +32,8 @@ zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` 
    (maximum sign-cube sum `S(σ) = ∑_{q≠0} σ_q T_q(σ)`). At `n = 4`, proves:
      `(∀ σ ∈ {±1}^{𝔽₂⁸ \ {0}}, signCubeSum 4 σ ≤ 6615) → ∀ ψ, pauliMoment4 4 ψ ≥ 193 / 100`.
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

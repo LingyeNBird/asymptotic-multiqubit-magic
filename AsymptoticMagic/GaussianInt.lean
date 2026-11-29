@@ -1,10 +1,14 @@
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
-import Mathlib.Basic.Complex.Basic
+module
+
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+public import Mathlib.Basic.Complex.Basic
 import Mathlib.Tactic
 
 /-!
 # Gaussian Integer Embedding (`ℤ[i] →+* ℂ`)
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

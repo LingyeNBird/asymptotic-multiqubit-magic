@@ -1,4 +1,7 @@
-import AsymptoticMagic.GeneralLowerBound
+module
+
+public import AsymptoticMagic.GeneralLowerBound
+import Mathlib.Tactic
 
 /-!
 # Symplectic Contextuality Definitions & All-`n` Sign-Cube Bridge
@@ -7,6 +10,8 @@ Minimal self-contained definitions (`gammaBit`, `gammaSgn`, `pauliPhase_re_eq_ga
 `IsSignAssign`, `frustPairs`, `nzPts`, `Qminus`) and the exact all-`n` bridge lemma
 `signCubeSum_eq_frustPairs_all`, decoupled from the 4-qubit finite-dimensional search.
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

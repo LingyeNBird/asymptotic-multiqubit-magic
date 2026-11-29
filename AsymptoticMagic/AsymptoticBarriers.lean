@@ -1,5 +1,8 @@
-import AsymptoticMagic.AsymptoticContextuality
-import Mathlib.Analysis.Matrix.Spectrum
+module
+
+public import AsymptoticMagic.AsymptoticContextuality
+public import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Tactic
 
 /-!
 # General-`n` Asymptotic Barriers, Exact Bidirectional Equivalence, and Arithmetic Obstructions
@@ -51,6 +54,8 @@ standard three Lean axioms `[propext, Classical.choice, Quot.sound]` only):
      must satisfy `compBasisIPR ψ → 2` (quantitatively `(compBasisIPR ψ - 2 d / (d + 1))² ≤ (d - 1) * (Fₙ(ψ) - 2 d / (d + 1))`),
      strictly separating Welch-approaching states from flat-amplitude phase states (`Alltop.lean`, `I₂ = 1`).
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

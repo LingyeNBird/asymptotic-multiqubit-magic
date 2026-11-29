@@ -1,0 +1,316 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization"
+  description: >-
+    Standalone, pure-kernel Lean 4 formalization (Paper 4 in the Open Quantum Problem E28 Quartet)
+    establishing general-n and general-m asymptotic results for multi-qubit Stabilizer Rényi Entropy
+    (Pauli fourth moment F_n), symplectic contextuality scaling, structural barriers to Welch-bound
+    saturation, and Pauli-slicing renormalization. Scope and verification accounting: comparator.json
+    verifies 40 headline Tier A theorems in Challenge.lean spanning all four pillars of the
+    manuscript—(1) exact asymptotic contextuality scaling 1 - 2 ρ_n* = Θ(2^(-n/2)) on W(2n-1, 2)
+    and Q^-(2n-1, 2), finite Z_4-phase central-binomial averaging, and spikeSign suboptimality
+    (n >= 12); (2) quantitative double equivalence (liminf F_n* = 2 => limsup α_n* = 1 <=>
+    limsup c_n* = 2), unified three-line cubic-trace classifications of complex Pauli-SICs
+    (n in {1, 3}) and real Pauli-SICs (m in {1, 4}), pure-c_p^2 Delsarte LP barrier, Gaussian-integer
+    congruence (S(σ)+I)/2 in M_d(Z[i]), and Welch-regime IPR I_2 -> 2; (3) characteristic-2
+    Gowers-U^3 surplus decomposition, single-coset Welch floor 2d(d-17)/(d+1)^2 -> 2,
+    complex-symmetric Σ = |ψ⟩⟨ψ*| Parseval duality and Takagi bound, 3B quartic trace sandwich,
+    Fermat two-squares Z_4-rigidity, and the R_{4m}-ideal O^ε(2s,2) stabilizer ratio and permanent
+    t >= 16 sign flip; (4) exact positive-definite k = 1 Pauli-slicing renormalization, universal
+    reduction (1 - (2^(m+1)+1)^(-1/2))^4 J_m <= F_{m+1}, complex-symmetric self-duality of J_m,
+    unconditional 17/8 = 2.125 > 2 constant gaps (strictly > 2 for all m >= 4) and all-k additive
+    subgroup bounds, twisted autocorrelation Identities I & II, and the matrix-free indefinite
+    (1,1)-spread reduction. In addition, Audit.lean independently audits all 91/91 declarations in
+    AsymptoticMagic (zero sorry, zero native_decide, standard foundational axioms only). Epistemic
+    boundary: the manuscript's Tier B results (complete analytic proofs in prose: exact t = 8
+    Clifford-PPT witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock,
+    diagonalized 4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead disproof of
+    unconstrained β_m* < 1, and Meta-Obstructions #11-#14) and Tier C content (reproducible C
+    numerical tables and three open conjectures) are explicitly outside Challenge.lean.
+    AI-assistance disclosure: the bulk of the technical work (mathematical exploration, Lean 4
+    formalization, companion C/Python scripts, and manuscript drafting) was carried out using AI
+    systems under the author's problem selection, direction, and oversight; mathematical validity
+    of all compared theorems rests on Lean 4's pure type-checking kernel.
+  authors:
+    - "Zhaoting Ye"
+  license: "MIT"
+  responsible_maintainers:
+    - "Zhaoting Ye"
+
+classification:
+  arxiv: ["quant-ph", "math-ph", "math.CO", "math.CA"]
+  msc2020: ["81P45", "81P13", "05B25", "11T23", "43A25"]
+
+sources:
+  - title: "Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization"
+    authors:
+      - "Zhaoting Ye"
+    id: "https://doi.org/TBD_ZENODO_DOI"
+    type: original-proof
+    location: "https://github.com/LingyeNBird/asymptotic-multiqubit-magic"
+    relationship: other
+    note: "First presentation of this work (Paper 4 in the E28 Quartet; author ORCID 0009-0006-8457-0482). Companion manuscript (paper/main.pdf) and 21 reproducible C programs plus Python verification scripts archived under Zenodo DOI placeholder TBD_ZENODO_DOI."
+    license: "MIT"
+  - title: "Rigorous Resolution of the Two-Qubit Maximal Magic Conjecture via SO(6) Geometry and Certified Equivariant Sum-of-Squares Proofs"
+    authors:
+      - "Zhaoting Ye"
+    id: "https://doi.org/10.5281/zenodo.24565157"
+    type: "other"
+    location: "https://github.com/LingyeNBird/two-qubit-maximal-magic"
+    relationship: background
+    note: "E28 Paper 1 (Palomar Registry PALOMAR-2026-11-27-000019 v1): resolves n = 2 maximal magic for all α >= 2 (exact F_2* = 7/4, 480-state Clifford orbit, 192/288 concurrence split)."
+  - title: "Non-Existence of Multi-Qubit Pauli-Covariant MUB Fiducial States and Alltop Phase Functions on F_2^n (n >= 3)"
+    authors:
+      - "Zhaoting Ye"
+    id: "https://doi.org/10.5281/zenodo.24566133"
+    type: "other"
+    location: "https://github.com/LingyeNBird/multi-qubit-mub-nonexistence"
+    relationship: background
+    note: "E28 Paper 2 (Palomar Registry PALOMAR-2026-11-27-000023 v1): proves no Alltop phase function or unrestricted Pauli-MUB fiducial exists for all n >= 3."
+  - title: "Unconditional Four-Qubit Magic Separation Beyond the MUB Bound and Exact Symplectic Contextuality Degrees of W(7,2) and Q^-(7,2)"
+    authors:
+      - "Zhaoting Ye"
+    id: "https://github.com/LingyeNBird/four-qubit-contextuality-magic"
+    type: "other"
+    location: "Companion manuscript and Lean 4 formalization (four-qubit-contextuality-magic)"
+    relationship: background
+    note: "E28 Paper 3: proves unconditional F_4 > 31/16, exact CD(Q^-(7,2)) = 315 and CD(W(7,2)) = 1575, and universal contextuality lift ρ_n >= 5/17 for all n >= 4."
+  - title: "Maximal Magic for Two-qubit States"
+    authors:
+      - "Qiaofeng Liu"
+      - "Ian Low"
+      - "Zhewei Yin"
+    id: "https://doi.org/10.1088/2058-9565/ae3028"
+    type: "paper"
+    location: "Quantum Sci. Technol. 11, 015035 (2026); arXiv:2502.17550"
+    relationship: background
+    note: "Formulates the multi-qubit maximal Stabilizer Rényi Entropy problem motivating Open Quantum Problem E28."
+  - title: "Open Quantum Problem E28: Maximal stabilizer Rényi entropy without a Weyl–Heisenberg SIC"
+    contributors:
+      - name: "Jean-Philippe Bruneton"
+        role: "catalogue maintainer"
+    id: "https://openquantumproblems.com/p/E28"
+    type: "other"
+    location: "https://openquantumproblems.com/p/E28"
+    relationship: background
+    note: "Curated catalogue web page tracking Problem E28."
+  - title: "Stabilizer Rényi Entropy"
+    authors:
+      - "Lorenzo Leone"
+      - "Salvatore F. E. Oliviero"
+      - "Alioscia Hamma"
+    id: "https://doi.org/10.1103/PhysRevLett.128.050402"
+    type: "paper"
+    location: "Phys. Rev. Lett. 128, 050402 (2022)"
+    relationship: background
+    note: "Introduces the Stabilizer Rényi Entropy M_α and its underlying Pauli fourth moment F_n."
+  - title: "Equiangular lines, mutually unbiased bases, and spin models"
+    authors:
+      - "Chris Godsil"
+      - "Aidan Roy"
+    id: "https://doi.org/10.1016/j.ejc.2008.01.002"
+    type: "paper"
+    location: "Eur. J. Comb. 30(1), 246–262 (2009)"
+    relationship: background
+    note: "Classifies multi-qubit complex Pauli-SICs (n in {1, 3}); reproved here in three elementary lines alongside the real Pauli-SIC classification (m in {1, 4})."
+  - title: "Schur–Weyl duality for the Clifford group with applications: Property testing, a robust Hudson theorem, and de Finetti representations"
+    authors:
+      - "David Gross"
+      - "Sepehr Nezami"
+      - "Michael Walter"
+    id: "https://doi.org/10.1007/s00220-021-04118-7"
+    type: "paper"
+    location: "Commun. Math. Phys. 385(3), 1325–1393 (2021)"
+    relationship: background
+    note: "Establishes the t-copy Clifford commutant structure underlying the R_{4m}-ideal Clifford-PPT hierarchy analyzed in Theorem 4.5."
+  - title: "Contextuality degree of quadrics in multi-qubit symplectic polar spaces"
+    authors:
+      - "Henri de Boutray"
+      - "Frédéric Holweck"
+      - "Alain Giorgetti"
+      - "Pierre-Alain Masson"
+      - "Metod Saniga"
+    id: "https://doi.org/10.1088/1751-8121/aca36f"
+    type: "paper"
+    location: "J. Phys. A: Math. Theor. 55(47), 475301 (2022)"
+    relationship: background
+    note: "Introduces the contextuality degree of symplectic polar spaces W(2n-1, 2) and quadrics Q^-(2n-1, 2)."
+  - title: "New and improved bounds on the contextuality degree of multi-qubit configurations"
+    authors:
+      - "Axel Muller"
+      - "Metod Saniga"
+      - "Alain Giorgetti"
+      - "Henri de Boutray"
+      - "Frédéric Holweck"
+    id: "https://doi.org/10.1017/S0960129524000057"
+    type: "paper"
+    location: "Math. Struct. Comput. Sci. 34(4), 322–343 (2024)"
+    relationship: background
+    note: "Establishes finite-n contextuality degree bounds on W(2n-1, 2) and Q^-(2n-1, 2) extended here to exact Θ(2^(-n/2)) asymptotic scaling."
+  - title: "Product Weyl–Heisenberg covariant mutually unbiased bases and extremal non-stabilizerness"
+    authors:
+      - "Bogdan S. Damski"
+      - "Rafał Bistroń"
+      - "Diego Ponterio"
+      - "Jakub Czartowski"
+      - "Karol Życzkowski"
+    id: "https://arxiv.org/abs/2603.15550"
+    type: "paper"
+    location: "arXiv:2603.15550 (2026)"
+    relationship: background
+    note: "Studies product Weyl–Heisenberg covariant MUBs and extremal non-stabilizerness."
+  - title: "Lower bounds on the maximum cross correlation of signals"
+    authors:
+      - "Lloyd R. Welch"
+    id: "https://doi.org/10.1109/TIT.1974.1055219"
+    type: "paper"
+    location: "IEEE Trans. Inf. Theory 20(3), 397–399 (1974)"
+    relationship: background
+    note: "Establishes the Welch fourth-moment lower bound 2d/(d+1)."
+  - title: "64 Lines from a Quaternionic Polytope"
+    authors:
+      - "Stuart G. Hoggar"
+    id: "https://doi.org/10.1023/A:1005009727232"
+    type: "paper"
+    location: "Geom. Dedicata 69(3), 287–289 (1998)"
+    relationship: background
+    note: "Constructs the 3-qubit (d = 8) Hoggar Pauli-SIC, which serves as Golden Litmus Test 1 across the asymptotic barriers."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000019&version=1"
+    relationship: independent
+    note: "Companion Lean 4 formalization by the same author (E28 Paper 1, two-qubit-maximal-magic; Zenodo 10.5281/zenodo.24565157)."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000023&version=1"
+    relationship: independent
+    note: "Companion Lean 4 formalization by the same author (E28 Paper 2, multi-qubit-mub-nonexistence; Zenodo 10.5281/zenodo.24566133)."
+
+status:
+  scope: >-
+    Formalizes all Tier A results of Paper 4 across 10 decoupled Lean 4 modules (91/91 declarations
+    in Audit.lean), with 40 headline Tier A theorems spanning all four pillars verified in
+    Challenge.lean / comparator.json: exact Θ(2^(-n/2)) Pauli contextuality scaling on W(2n-1, 2)
+    and Q^-(2n-1, 2), quantitative double equivalence, twin-star complex and real Pauli-SIC
+    classifications, pure-c_p^2 Delsarte LP barrier, Gaussian-integer congruence and Welch-regime
+    IPR, characteristic-2 Gowers-U^3 surplus decomposition, single-coset Welch floor,
+    complex-symmetric Parseval duality and Takagi bound, 3B quartic trace sandwich, Fermat
+    two-squares Z_4-rigidity, universal O^ε(2s,2) stabilizer ratio and permanent t >= 16 sign flip,
+    exact k = 1 Pauli-slicing renormalization and universal reduction, unconditional 17/8 > 2
+    constant-gap and arbitrary additive-subgroup theorems, self-dual twisted autocorrelation
+    Identities I & II, and the matrix-free indefinite (1,1)-spread reduction. The manuscript's Tier B
+    analytic prose proofs (t = 8 Clifford-PPT witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0
+    rigidity/phase-lock, diagonalized 4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead
+    disproof of unconstrained β_m* < 1, and Meta-Obstructions #11-#14) and Tier C numerical tables
+    and three open conjectures are explicitly excluded from Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "Gemini 4 Neon"
+        - "Claude Opus 5.5"
+      framework: "Google Antigravity"
+      tool_setup: >-
+        Lean 4 v4.36.0 with Mathlib v4.36.0 (pure-kernel verification, zero native_decide);
+        21 deterministic standard-library C companion scripts and 2 Python 3 verification/build
+        utilities.
+      cost:
+        wall_time: "multiple iterative agent sessions"
+        spend_usd: "not tracked"
+        hardware: "local Linux workstation"
+      prompting_notes: "Problem selection, direction, oversight, citation auditing, and verification checks directed by Zhaoting Ye; proof discovery, Lean 4 formalization, companion scripts, and manuscript drafting carried out with AI agents."
+  spend_usd: "not tracked"
+  notes: >-
+    AI systems produced the bulk of the proof discovery, Lean 4 formalization, companion C/Python
+    scripts, and manuscript drafting under Zhaoting Ye's direction and oversight. All 40 compared
+    theorems in Challenge.lean (and all 91 declarations in Audit.lean) are mechanically verified by
+    Lean 4's pure type-checking kernel using standard foundational axioms only.
+
+fidelity:
+  divergences: >-
+    (1) Theorem 5.8(i) (twoState_indefiniteSpread_ge): Challenge.lean formalizes the exact
+    matrix-free Lean 4 inequality with numerator 4(1 - γ^2)^3 matching equation (5.20) of
+    paper/main.tex; the manuscript's diagonalized prose refinement with numerator 4(1 - γ^2)^2
+    (equation (5.22)) is explicitly marked Tier B (both yield the same asymptotic limit 1 as γ -> 0).
+    (2) Theorem 4.5(ii) (c2_cancellation_pos_ge_16): c2Coeff m r uses the conservative Arf envelope
+    2^(4m-3) - ε 2^(2m-1), which strictly lower-bounds the exact coefficient C_2^exact(4m, 2r)
+    (with 2^(4m-3) - ε 2^(2m-2)) for both ε in {-1, +1} and therefore directly implies
+    C_2^exact(4m, 2r) > 0 permanently for all t = 4m >= 16, as documented explicitly in
+    paper/main.tex. (3) In signMat_add_id_half_gaussInt, Challenge.lean writes the complex embedding
+    of GaussianInt directly as (g.re : ℂ) + (g.im : ℂ) * Complex.I, which is definitionally equal to
+    AsymptoticMagic.giToComplex g without requiring RingHom proof terms in Challenge.lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Not formally peer reviewed. All 91/91 declarations pass pure-kernel axiom verification in
+    Audit.lean, all 40 headline Tier A theorems pass lake comparator comparator.json with nanoda
+    enabled, and scripts/verify_paper_lean_refs.py verifies 100% theorem-to-manuscript alignment,
+    zero forbidden keywords, and Tier A/B/C firewall consistency.
+
+alignment:
+  namespace: "AsymptoticMagic.Challenge"
+  statements:
+    - source: "Theorem 3.1 (Exact Asymptotic Contextuality Scaling 1 - 2 ρ_n* = Θ(2^(-n/2)))"
+      lean: "AsymptoticMagic.Challenge.frustPairs_ge_spectral"
+      module: "Challenge"
+      status: proved
+      note: "Paired with elliptic_frustPairs_ge_spectral, avg_pauliExpect_z4Phase_eq_centralBinom, exists_signAssign_omega_inv_sqrt, spikeSign_frust_gap_eq, and spikeSign_strictly_suboptimal_asymptotic."
+    - source: "Theorem 3.2 (Quantitative Double Equivalence: liminf F_n* = 2 => limsup α_n* = 1 <=> limsup c_n* = 2)"
+      lean: "AsymptoticMagic.Challenge.pauliMoment4_ge_of_contextuality_const"
+      module: "Challenge"
+      status: proved
+      note: "Paired with pauliAlpha_ge_of_pauliMoment4 and exists_unit_state_pauliAlpha_ge_of_frustPairs."
+    - source: "Theorem 3.3 (Twin-Star Three-Line Cubic-Trace Classifications of Complex and Real Pauli-SICs)"
+      lean: "AsymptoticMagic.Challenge.no_pauli_sic_via_cubic_trace"
+      module: "Challenge"
+      status: proved
+      note: "Paired with pauliMoment4_real_state_ge and no_real_pauli_sic_all."
+    - source: "Proposition 4.1 (Pure-c_p^2 / Bell-Difference-Sampling Delsarte LP Barrier)"
+      lean: "AsymptoticMagic.Challenge.sympWHT_qSIC_pow_nonneg"
+      module: "Challenge"
+      status: proved
+      note: "Paired with sympWHT_qSIC_eq and qSIC_moment4_eq_welch."
+    - source: "Proposition 4.2 (Gaussian-Integer Congruence and Welch-Regime Stabilizer-Basis IPR)"
+      lean: "AsymptoticMagic.Challenge.signMat_add_id_half_gaussInt"
+      module: "Challenge"
+      status: proved
+      note: "Paired with compBasisIPR_sub_welch_sq_le."
+    - source: "Theorem 4.3 (Characteristic-2 Gowers-U^3, Single-Coset Floor, Complex-Symmetric Duality, Quartic Sandwich, and Fermat Rigidity)"
+      lean: "AsymptoticMagic.Challenge.pauliMoment4_sub_welch_eq_gowers"
+      module: "Challenge"
+      status: proved
+      note: "Paired with indivCosetReEnergy_ge_welch_floor, sum_symPauliNormSq_sub_ideal_sq, pauliMoment4_sub_welch_ge_symPauliAlpha, pauliAlpha_pow_four_le_signMat_fourth, signMat_fourth_le_sq_of_alpha_bound, and int_sq_add_sq_eq_pow_four."
+    - source: "Theorem 4.5 (Algebraic Core of Q_orth^(4m,2r) and Permanent t >= 16 Sign Flip)"
+      lean: "AsymptoticMagic.Challenge.orthProjCoeff_sum_eq_stabilizer_ratio"
+      module: "Challenge"
+      status: proved
+      note: "Paired with c2_cancellation_pos_ge_16 (Tier A algebraic core; Tier B/C parts of Theorem 4.5 are explicitly outside Challenge.lean)."
+    - source: "Theorem 5.1 (Exact k = 1 Pauli Slicing, Universal Reduction, and Complex-Symmetric Self-Duality)"
+      lean: "AsymptoticMagic.Challenge.pauliMoment4_ge_twoStateJ_universal"
+      module: "Challenge"
+      status: proved
+      note: "Paired with twoStateJ_ge_two_sub_inv_add_overlap, twoStateJ_eq_dual_symPauli, and pauliMoment4_slicing_identity."
+    - source: "Theorem 5.2 (Hyperplane, Quadric, and All-k Additive-Subgroup Mass Concentration: Unconditional 17/8 > 2 Constant Gaps)"
+      lean: "AsymptoticMagic.Challenge.twoStateJ_ge_seventeen_eighths_of_real"
+      module: "Challenge"
+      status: proved
+      note: "Paired with twoStateJ_gt_two_of_real, twoStateJ_ge_seventeen_eighths_of_stabilizer, twoStateJ_gt_two_of_stabilizer, twoStateJ_ge_two_add_subspace_gap, and twoStateJ_ge_of_k_stabilizers."
+    - source: "Theorem 5.4 (Self-Dual Twisted Autocorrelation Identities I & II)"
+      lean: "AsymptoticMagic.Challenge.crossPauli_selfDual_deriv"
+      module: "Challenge"
+      status: proved
+      note: "Paired with crossPauli_autocorr_outer."
+    - source: "Theorem 5.8(i) (Conditional Indefinite (1,1)-Spread Reduction — Matrix-Free Lean 4 Version)"
+      lean: "AsymptoticMagic.Challenge.twoState_indefiniteSpread_ge"
+      module: "Challenge"
+      status: proved
+      note: "Exact numerator 4(1 - γ^2)^3, paired with twoState_indefiniteSpread_le_of_bulkFloor."
+
+acknowledgements: "Mathlib4 community and Lean 4 developers."

@@ -1,5 +1,9 @@
-import AsymptoticMagic.ContextualityDefs
-import AsymptoticMagic.GaussianInt
+module
+
+public import AsymptoticMagic.ContextualityDefs
+public import AsymptoticMagic.GaussianInt
+public import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Tactic
 
 /-!
 # Asymptotic Pauli Contextuality (`1 - 2ρₙ = Θ(2⁻ⁿ/²)`) and the `c = 2` Barrier Equivalence
@@ -40,6 +44,8 @@ standard three Lean axioms `[propext, Classical.choice, Quot.sound]` only):
      `1 - 2 ρₙ(spikeSign n) = 9 (2ⁿ - 2) / ((2ⁿ + 1)(2ⁿ + 2)) = Θ(2⁻ⁿ)`,
    proving unconditionally that `spikeSign n` is strictly suboptimal for all `n ≥ 12`.
 -/
+
+@[expose] public section
 
 namespace AsymptoticMagic
 

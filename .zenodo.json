@@ -1,0 +1,24 @@
+{
+  "title": "Asymptotic Multi-Qubit Magic, Structural Barriers to Welch-Bound Saturation, and Pauli-Slicing Renormalization",
+  "creators": [
+    {
+      "name": "Ye, Zhaoting",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-8457-0482"
+    }
+  ],
+  "description": "Standalone, pure-kernel Lean 4 formalization (v4.36.0, 10 decoupled general-n/m modules, 91/91 audited declarations in Audit.lean, 40 headline Tier A theorems compared in Challenge.lean/Solution.lean via lake comparator with nanoda enabled, zero sorry, zero native_decide, standard foundational axioms only), full manuscript (paper/main.pdf), and 21 deterministic zero-dependency C programs plus Python 3 verification scripts (Paper 4 in the Open Quantum Problem E28 Quartet). Establishes exact Theta(2^(-n/2)) Pauli contextuality scaling on W(2n-1, 2) and Q^-(2n-1, 2), quantitative double equivalence between F_n, alpha_n, and c_n, unified three-line cubic-trace classifications of complex Pauli-SICs (n in {1, 3}) and real Pauli-SICs (m in {1, 4}), structural barriers of pure-c_p^2 Delsarte LPs, characteristic-2 Gowers-U^3, and the R_{4m}-ideal Clifford-PPT hierarchy, and k = 1 Pauli-slicing renormalization with unconditional 17/8 > 2 constant-gap and arbitrary additive-subgroup bounds. AI-assistance disclosure: Generative AI systems (Gemini 4 Neon and Claude Opus 5.5 in Google Antigravity) were extensively used under the author's supervision to assist with mathematical exploration, Lean 4 formalization, companion scripts, and manuscript preparation. All Tier A theorems (91/91 in Audit.lean; 40/40 compared in Challenge.lean) are independently verified end-to-end by the deterministic Lean 4 kernel (standard axioms only), Tier B results are proved explicitly in prose, and Tier C numerical tables are reproduced verbatim by scripts/. The author reviewed all deposited materials and takes full responsibility for this software record.",
+  "keywords": [
+    "quantum information",
+    "stabilizer Renyi entropy",
+    "quantum magic",
+    "Pauli contextuality",
+    "SIC-POVM",
+    "Gowers U3 norm",
+    "Clifford group",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "MIT",
+  "upload_type": "software"
+}

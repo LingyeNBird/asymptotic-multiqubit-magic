@@ -22,8 +22,11 @@ jobs:
       - name: Download Mathlib cache
         run: lake exe cache get
 
-      - name: Build Lean 4 proof
-        run: lake build
+      - name: Build Lean 4 library, Challenge, and Solution
+        run: lake build AsymptoticMagic Challenge Solution
+
+      - name: Run Palomar comparator check (Lean 4 + nanoda)
+        run: PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator.json
 
       - name: Run Audit.lean & verify standard axioms only
         run: |
@@ -44,12 +47,15 @@ jobs:
           print("All 91 audited theorems depend solely on standard Lean axioms.")
           EOF
 
-      - name: Verify zero sorry/native_decide/custom axioms in source code
+      - name: Verify zero sorry/native_decide/custom axioms in library and Solution
         run: |
           python3 - <<'EOF'
           import pathlib, re
           pattern = re.compile(r"\b(sorry|axiom|native_decide|unsafe|implemented_by|extern)\b")
-          files = [pathlib.Path("AsymptoticMagic.lean")] + sorted(pathlib.Path("AsymptoticMagic").glob("*.lean"))
+          files = (
+              [pathlib.Path("AsymptoticMagic.lean"), pathlib.Path("Solution.lean")]
+              + sorted(pathlib.Path("AsymptoticMagic").glob("*.lean"))
+          )
           hits = []
           for p in files:
               in_block = False
@@ -79,3 +85,6 @@ jobs:
           assert not hits, "Forbidden keywords found in code:\n" + "\n".join(hits)
           print(f"Zero forbidden keywords across {len(files)} Lean source files.")
           EOF
+
+      - name: Verify paper-Lean cross-references and epistemic firewall
+        run: python3 scripts/verify_paper_lean_refs.py
