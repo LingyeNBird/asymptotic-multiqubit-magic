@@ -119,9 +119,9 @@ For an $n$-qubit pure quantum state $\ket{\psi} \in (\C^2)^{\otimes n}$ ($d = 2^
 This work develops a general-$n$ asymptotic theory structured around a strict three-tier epistemic separation---between $91$ general-$n$/$m$ theorems machine-checked in Lean~4's pure kernel (\lean{AsymptoticMagic}, zero \lean{sorry}, zero \lean{native\_decide}, standard axioms only), self-contained analytic proofs in prose, and reproducible numerical experiments in \lean{scripts/}:
 \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=0pt,parsep=0pt,topsep=1pt]
   \item \textbf{Asymptotic contextuality scaling and twin-star Pauli-SIC classifications:} We establish the exact scaling $1 - 2\rho_n^* = \Theta(2^{-n/2})$ ($\frac{1}{7}2^{-n/2} \le 1 - 2\rho_n^* < \frac{2\sqrt{d+1}}{d+2}$ for all $n \ge 4$, with equality at the $n = 3$ Hoggar SIC), prove the quantitative double equivalence $\liminf F_n^* = 2 \Rightarrow \limsup \alpha_n^* = 1 \Leftrightarrow \limsup c_n^* = 2$ (exposing a sparse-spike gap separating $F_n^*$ from $\alpha_n^*$ and $c_n^*$), and give unified three-line cubic-trace classifications of both complex Pauli-SICs ($n \in \{1, 3\}$) and real Pauli-SICs ($m \in \{1, 4\}$) from the single Diophantine equation $2^k + 1 = s^2$.
-  \item \textbf{Exact ceilings of standard polynomial, LP, and Clifford-PPT hierarchies:} We prove that no pure-$c_p^2$ / Bell-sampling Delsarte linear program beats Welch; establish exact characteristic-$2$ Gowers-$U^3(\F_2^n)$ coset floors, complex-symmetric $\Sigma = \ketbra{\psi}{\psi^*}$ Parseval duality, and a quartic trace sandwich for $\alpha_n^*$; and analyze the $R_{4m}$-ideal Clifford-PPT hierarchy---explicitly solving $t = 8$ ($d_0(\tau_2) = 64$, $d_0(\tau_4) = 52 + 2\sqrt{574} \approx 99.92 < 128$), proving the universal $O^\varepsilon(4m-2,2)$ bidiagonal projection and permanent $C_2 > 0$ sign flip for $t \ge 16$, and presenting exact $k_{\mathrm{Sym}}\le 2$ and Monte Carlo evidence for a single-exponential threshold $d_0(4m,2m) = \Theta(2^{4m})$ with super-exponentially suppressed margin $p_0 \sim 2^{-4m^2}$.
-  \item \textbf{Pauli-slicing renormalization ($n \to n-1$) and unconditional $\frac{17}{8} > 2$ constant gaps:} Exploiting the unique $k = 1$ positive-definite slicing identity (zero $4$-body cancellation), we prove $F_{m+1}^* \ge (1 - (2^{m+1}+1)^{-1/2})^4 \Jfunc_m^*$ unconditionally, where $\Jfunc_m(\phi_+, \phi_-) = \frac{1}{8}(F_m(\phi_+) + F_m(\phi_-)) + \frac{5}{4}G_m(\phi_+, \phi_-)$ is self-dual under complex-symmetric conjugation. Via hyperplane, quadric, and arbitrary additive-subgroup mass concentration, we prove the first unconditional $O(1)$ constant-gap theorems above~$2$: whenever either slice carries any nontrivial Pauli stabilizer or is Clifford-real, $\Jfunc_m(\phi_+, \phi_-) \ge \frac{17}{8} - O(2^{-m}) \to 2.125 > 2$ (strictly $> 2$ for all $m \ge 4$). We further classify $C = 0$ support-disjoint pairs ($m = 2$ rigidity vs.\ an $m = 2k+1 \ge 5$ stabilizer-free bent family rigidly phase-locked to Clifford-realness) and prove an unconditional indefinite $(1,1)$-spread reduction.
-  \item \textbf{Cross-group harmonic analysis, $13$-barrier atlas, and four open conjectures:} Empirical tests reveal that $\Jfunc_{\Z_D}^* > 2$ persists on cyclic groups $\Z_D$ (primes $p \ge 11$, with $SL(2,\F_p)$ Singer-torus eigenstates equidistributing to $\Jfunc \to 3$), yielding a reverse two-state uncertainty principle dual to Lieb's sharp ambiguity inequality. Finally, a sliced-$y_H(2D)$ meta-obstruction rigorously rules out all $t \le 8$ symmetric PPT/moment-matrix SDPs and $3$-copy Clifford convolutions (with heuristic extension to all fixed $t$), isolating four sharp cross-disciplinary open conjectures in harmonic analysis and additive combinatorics.
+  \item \textbf{Exact ceilings of standard polynomial, LP, and Clifford-PPT hierarchies:} We prove that no pure-$c_p^2$ / Bell-sampling Delsarte linear program beats Welch; establish exact characteristic-$2$ Gowers-$U^3(\F_2^n)$ coset floors, complex-symmetric $\Sigma = \ketbra{\psi}{\psi^*}$ Parseval duality, and a quartic trace sandwich for $\alpha_n^*$; and analyze the $R_{4m}$-ideal Clifford-PPT hierarchy---explicitly solving $t = 8$ ($d_0(\tau_2) = 64$, $d_0(\tau_4) = 52 + 2\sqrt{574} \approx 99.92 < 128$), proving the universal $O^\varepsilon(4m-2,2)$ bidiagonal projection and permanent $C_2 > 0$ sign flip for $t \ge 16$, and presenting exact $k_{\mathrm{Sym}}\le 2$ and Monte Carlo evidence for a single-exponential threshold $d_0(4m,2m) = \Theta(2^{4m})$ with super-exponentially suppressed weight $p_0 = 2^{-8m^2 + O(m\log m)}$.
+  \item \textbf{Pauli-slicing renormalization ($n \to n-1$) and unconditional $\frac{17}{8} > 2$ constant gaps:} Exploiting the unique $k = 1$ positive-definite slicing identity (zero $4$-body cancellation), we prove $F_{m+1}^* \ge (1 - (2^{m+1}+1)^{-1/2})^4 \Jfunc_m^*$ unconditionally, with self-dual $\Jfunc_m(\phi_+, \phi_-) = \frac{1}{8}(F_m(\phi_+) + F_m(\phi_-)) + \frac{5}{4}G_m(\phi_+, \phi_-)$. Via hyperplane, quadric, and arbitrary additive-subgroup concentration, we prove the first unconditional $O(1)$ constant gaps above~$2$: whenever either slice has any nontrivial stabilizer or is Clifford-real, $\Jfunc_m \ge \frac{17}{8} - O(2^{-m}) \to 2.125 > 2$ ($> 2$ for all $m \ge 4$). We classify $C = 0$ support-disjoint pairs ($m = 2$ rigidity vs.\ an $m = 2k+1 \ge 5$ bent family phase-locked to Clifford-realness), prove a conditional indefinite $(1,1)$-spread reduction, and close its unconstrained Boolean threshold via an explicit rank-$2$ arrowhead construction proving $\beta_m^* \to 1$.
+  \item \textbf{Cross-group harmonic analysis, $14$-barrier atlas, and three open conjectures:} Empirical tests show $\Jfunc_{\Z_D}^* > 2$ persists on $\Z_D$ (primes $p \ge 11$, with $SL(2,\F_p)$ Singer-torus eigenstates equidistributing to $\Jfunc \to 3$), yielding a reverse two-state uncertainty principle dual to Lieb's inequality. Finally, our $14$-barrier atlas---combining half-MUB convex barriers, sliced-$y_H(2D)$ $t \le 8$ PPT/SoS/convolution barriers (with heuristic fixed-$t \ge 12$ extension), and the rank-$2$ arrowhead disproof of $\beta_m^* < 1$---isolates three sharp open conjectures in harmonic analysis and additive combinatorics.
 \end{enumerate}
 \end{abstract}
 
@@ -173,7 +173,7 @@ This manuscript is \textbf{Paper~4} of a four-part research program on Open Quan
   \item \textbf{Paper~1 (\lean{two-qubit-maximal-magic})~\cite{ye2026twoqubit}} (Zenodo \nolinkurl{10.5281/zenodo.24565157}; Palomar \nolinkurl{PALOMAR-2026-11-27-000019} v1): Completely resolves $n = 2$ across all R\'enyi orders $\alpha \ge 2$ via $\mathrm{SU}(4) \cong \mathrm{Spin}(6)$ geometry and a $B_6^+$-equivariant sum-of-squares certificate ($F_2^* = 7/4$, unique $480$-state Clifford orbit of $5$-MUB fiducials, exact $192/288$ Wootters concurrence split).
   \item \textbf{Paper~2 (\lean{multi-qubit-mub-nonexistence})~\cite{ye2026mub}} (Zenodo \nolinkurl{10.5281/zenodo.24566133}; Palomar \nolinkurl{PALOMAR-2026-11-27-000023} v1): Proves that no Alltop phase function~\cite{alltop1980complex} on $\F_2^n$ and no unrestricted Pauli-covariant MUB fiducial exists for any $n \ge 3$ (resolving Conjecture~1 of Damski et~al.~\cite{damski2026product} and refuting the product WH-MUB magic mechanism conjectured by Liu, Low, and Yin~\cite{liu2026maximal}), while proving $F_n(\ket{\psi}) > 2 - 2^{-n}$ for all phase and Lagrangian-annihilated states and introducing the $n = 4$ cubic spike state ($F_4 \approx 2.150520$).
   \item \textbf{Paper~3 (\lean{four-qubit-contextuality-magic})~\cite{ye2026fourqubit}}: Proves the unconditional $4$-qubit separation $F_4(\ket{\psi}) > 31/16$ across all of $\CP^{15}$, determines the exact $4$-qubit contextuality degrees $\CD(\mathcal{Q}^-(7,2)) = 315$ and $\CD(W(7,2)) = 1575$ ($\max_\sigma \mathrm{signCubeSum}_4 = 6615$), lifts this to $\rho_n \ge 5/17$ for all $n \ge 4$, and calibrates the degree-$8$ Gross--Nezami--Walter (GNW)~\cite{gross2021schur} moment-matrix SOS hierarchy on $F_2^* = 7/4$.
-  \item \textbf{Paper~4 (this work, \lean{asymptotic-multiqubit-magic}):} Completely decouples from finite-$n$ search certificates ($10$ pure general-$n$/$m$ Lean~4 modules, $13{,}461$ lines, $91/91$ audited theorems) to map the full asymptotic theory: exact $\Theta(2^{-n/2})$ contextuality scaling, twin-star complex/real Pauli-SIC classifications, exact ceilings of polynomial/LP/Clifford-PPT hierarchies, our new $k = 1$ Pauli-slicing renormalization proving the first unconditional $\frac{17}{8} > 2$ constant-gap theorems, and a $13$-barrier atlas culminating in four sharp cross-disciplinary open conjectures.
+  \item \textbf{Paper~4 (this work, \lean{asymptotic-multiqubit-magic}):} Completely decouples from finite-$n$ search certificates ($10$ pure general-$n$/$m$ Lean~4 modules, $13{,}461$ lines, $91/91$ audited theorems) to map the full asymptotic theory: exact $\Theta(2^{-n/2})$ contextuality scaling, twin-star complex/real Pauli-SIC classifications, exact ceilings of polynomial/LP/Clifford-PPT hierarchies, our new $k = 1$ Pauli-slicing renormalization proving the first unconditional $\frac{17}{8} > 2$ constant-gap theorems, and a $14$-barrier atlas culminating in three sharp cross-disciplinary open conjectures.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -190,7 +190,7 @@ Paper & Repository / Archive & Audited & Scope & Headline Results \\
 Paper~1~\cite{ye2026twoqubit} & \leantab{two-qubit-maximal-magic} (\leantab{zenodo.24565157}) & $32$ & $n = 2$, $\alpha \ge 2$ & Exact $F_2^* = 7/4$, $480$ maximizers, $192/288$ concurrence split \\
 Paper~2~\cite{ye2026mub} & \leantab{multi-qubit-mub-nonexistence} (\leantab{zenodo.24566133}) & $10$ & All $n \ge 3$ & No Alltop phases or Pauli-MUB fiducials; $F_n^{\mathrm{phase}} > 2 - 2^{-n}$ \\
 Paper~3~\cite{ye2026fourqubit} & \leantab{four-qubit-contextuality-magic} & $28$ & $n = 4$ \& lift & Unconditional $F_4 > 31/16$; $\CD(\mathcal{Q}^-(7,2))=315$, $\CD(W(7,2))=1575$; $\rho_n \ge 5/17$ \\
-\textbf{Paper~4 (this)} & \textbf{\leantab{asymptotic-multiqubit-magic}} & \textbf{91} & \textbf{General $n, m$} & $\Theta(2^{-n/2})$ scaling, twin-star SICs, $R_{4m}$-PPT ceiling, $\frac{17}{8} > 2$ slicing gaps, $13$-barrier atlas \\
+\textbf{Paper~4 (this)} & \textbf{\leantab{asymptotic-multiqubit-magic}} & \textbf{91} & \textbf{General $n, m$} & $\Theta(2^{-n/2})$ scaling, twin-star SICs, $R_{4m}$-PPT ceiling, $\frac{17}{8} > 2$ slicing gaps, $14$-barrier atlas \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -200,8 +200,8 @@ Paper~3~\cite{ye2026fourqubit} & \leantab{four-qubit-contextuality-magic} & $28$
 Because asymptotic research naturally blends machine-checked algebra, analytic structural proofs, and large-scale numerical exploration, we enforce a \textbf{strict three-tier epistemic firewall} throughout this paper. Every theorem, proposition, table, and conjecture carries an explicit inline tag:
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt]
   \item \tierA{} \textbf{Machine-Verified in Lean~4 ($91/91$ declarations in \lean{Audit.lean}):} Proved end-to-end inside Lean~4 (\lean{v4.36.0} + Mathlib4)~\cite{demoura2021lean4,mathlib2020lean} with zero \lean{sorry}, zero \lean{native\_decide}, zero custom axioms, and dependence solely on the three standard foundational axioms \lean{[propext, Classical.choice, Quot.sound]}. Every Tier~A claim cites its exact \lean{AsymptoticMagic.*} identifier(s), indexed completely in \Cref{app:lean-index}.
-  \item \tierB{} \textbf{Complete Analytic Proofs in Prose (Not in \lean{Audit.lean}):} Rigorous, self-contained mathematical proofs written out in this manuscript (such as the $m = 2$ stabilizer-free $C = 0$ rigidity proof, the $m = 2k+1 \ge 5$ bent $C = 0$ family and phase-lock proof, the exact $t = 8$ rational witnesses and exact $C_2^{\mathrm{exact}}(4m, 2r)$ expansion, the diagonalized refinement of \Cref{thm:indefinite-spread}, and Meta-Obstructions~\#11--\#13 for $t \le 8$), transparently distinguished from Lean-checked theorems.
-  \item \tierC{} \textbf{Reproducible Numerical Evidence and Open Conjectures:} All empirical global minima tables ($F_n^*$, $\Jfunc_m^*$, $\Jfunc_{\Z_D}^*$, Singer torus, $\Lambda$-disjointness, $\beta_m^*$, spectra), the $t = 12, 16$ Monte Carlo phase-transition scaling ($d_0(4m, 2m) = \Theta(2^{4m})$) and its heuristic fixed-$t \ge 12$ extension, and the four open conjectures in \Cref{sec:conjectures}. Every single table entry is reproduced verbatim by one of $21$ deterministic, zero-external-dependency C programs tracked in \lean{scripts/} (\Cref{app:scripts}).
+  \item \tierB{} \textbf{Complete Analytic Proofs in Prose (Not in \lean{Audit.lean}):} Rigorous, self-contained mathematical proofs written out in this manuscript (such as the $m = 2$ stabilizer-free $C = 0$ rigidity proof, the $m = 2k+1 \ge 5$ bent $C = 0$ family and phase-lock proof, the exact $t = 8$ rational witnesses and exact $C_2^{\mathrm{exact}}(4m, 2r)$ expansion, the diagonalized refinement of \Cref{thm:indefinite-spread}, the rank-$2$ arrowhead disproof of unconstrained $\beta_m^* < 1$ in \Cref{thm:arrowhead-disproof}, and Meta-Obstructions~\#11--\#14), transparently distinguished from Lean-checked theorems.
+  \item \tierC{} \textbf{Reproducible Numerical Evidence and Open Conjectures:} All empirical global minima tables ($F_n^*$, $\Jfunc_m^*$, $\Jfunc_{\Z_D}^*$, Singer torus, $\Lambda$-disjointness, $\beta_m^*$, spectra), the $t = 12, 16$ Monte Carlo phase-transition scaling ($d_0(4m, 2m) = \Theta(2^{4m})$) and its heuristic fixed-$t \ge 12$ extension, and the three surviving open conjectures in \Cref{sec:conjectures}. Every single table entry is reproduced verbatim by one of $21$ deterministic, zero-external-dependency C programs tracked in \lean{scripts/} (\Cref{app:scripts}).
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -227,11 +227,11 @@ Because asymptotic research naturally blends machine-checked algebra, analytic s
   % Row 3 (y = -4.85)
   \node[tierA, text width=4.45cm, minimum height=1.80cm] (slice)  at (0, -4.85)     {\textbf{\S5.1 $k=1$ Pauli Slicing}\\ $F_{m+1}^* \ge (1-(d+1)^{-1/2})^4 \Jfunc_m^*$\\ Self-dual $\Jfunc_m$ (8)};
   \node[tierA, text width=4.45cm, minimum height=1.80cm] (gap)    at (5.15, -4.85)  {\textbf{\S5.2 Unconditional $\frac{17}{8} > 2$ Gaps}\\ Hyperplane, Quadric \& All-$k$ Subgroup\\ $\Jfunc_m \ge 2 + \frac{\Lambda^2}{8} - O(D^{-1})$ (13)};
-  \node[tierA, text width=4.45cm, minimum height=1.80cm] (spread) at (10.30, -4.85) {\textbf{\S5.3--5.4 $C=0$ \& Spread $\beta_m^*$}\\ Self-dual Identities I--II;\\ Indefinite $(1,1)$-spread (7 Lean + B)};
+  \node[tierA, text width=4.45cm, minimum height=1.80cm] (spread) at (10.30, -4.85) {\textbf{\S5.3--5.4 $C=0$ \& Spread $\beta_m^*$}\\ Self-dual Identities I--II;\\ Indef.\ spread + Arrowhead $\beta_m^*\!\to\!1$ (7 Lean + B)};
 
   % Row 4 (y = -7.65)
-  \node[tierB, text width=6.9cm, minimum height=1.95cm] (meta) at (1.30, -7.65) {\textbf{\S6.2 Meta-Obstructions \#11--\#13 (13-Barrier Atlas)}\\ Half-MUB 2-copy polytope \& sliced-$y_H(2D)$\\ rule out all $t\le 8$ PPT/SoS/3-copy conv.\ (+ $t\ge 12$ ext.)};
-  \node[tierC, text width=7.1cm, minimum height=1.95cm] (conj) at (9.00, -7.65) {\textbf{\S6.1 \& \S6.3 Cross-Group Frontier \& 4 Conjectures}\\ (1) $\Lambda$-disjointness $C\ge\kappa(1-\Lambda)^2$\quad (2) Prime-$\Z_p$ ZAC/CAZAC rigidity\\ (3) Boolean bulk floor $\limsup\beta_m^*<1$\quad (4) Phase gap $\min F_n^{\mathrm{phase}}\ge 2+\delta_0$};
+  \node[tierB, text width=6.9cm, minimum height=1.95cm] (meta) at (1.30, -7.65) {\textbf{\S6.2 Meta-Obstructions \#11--\#14 (14-Barrier Atlas)}\\ Half-MUB polytope, sliced-$y_H(2D)$ $t\le 8$ PPT/SoS/\\ 3-copy conv.\ (+ $t\ge 12$ ext.), \& arrowhead $\beta_m^*\!\to\!1$};
+  \node[tierC, text width=7.1cm, minimum height=1.95cm] (conj) at (9.00, -7.65) {\textbf{\S6.1 \& \S6.3 Cross-Group \& 3 Open Conjectures}\\ (1) $\Lambda$-disjointness $C\ge\kappa(1-\Lambda)^2$\\ (2) Prime-$\Z_p$ ZAC/CAZAC rigidity \& $\Jfunc_G^* \ge 2+\delta_0$\\ (3) Char-$2$ phase gap $\min F_n^{\mathrm{phase}}\ge 2+\delta_0$};
 
   % Clean non-crossing arrows routed in horizontal corridors
   \draw[arr] (ctx) -- (equiv);
@@ -258,7 +258,7 @@ Because asymptotic research naturally blends machine-checked algebra, analytic s
 \caption{Logical architecture of the paper and strict three-tier epistemic separation across Sections~\ref{sec:contextuality}--\ref{sec:frontier}. Numbers in parentheses indicate audited Lean~4 theorems per block (summing to $91/91$ in \lean{Audit.lean}).}\label{fig:architecture}
 \end{figure}
 
-Our narrative follows a clear progression (\Cref{fig:architecture}): \Cref{sec:prelim} establishes conventions and the two \emph{Golden Litmus Tests} that any valid asymptotic proof technique must pass; \Cref{sec:contextuality} proves the exact $\Theta(2^{-n/2})$ contextuality scaling, quantitative double equivalence, and twin-star complex/real Pauli-SIC classifications; \Cref{sec:barriers} maps the structural ceilings of Delsarte LPs, spectral quantization, characteristic-$2$ Gowers-$U^3$ methods, and the $R_{4m}$-ideal Clifford-PPT hierarchy; \Cref{sec:slicing} introduces $k = 1$ Pauli-slicing renormalization, proves the first unconditional $\frac{17}{8} > 2$ constant-gap theorems, dissects exact $C = 0$ support-disjoint pairs, and derives the indefinite $(1,1)$-spread reduction; \Cref{sec:frontier} develops the cross-group $\Z_D$ harmonic-analysis perspective, establishes Meta-Obstructions~\#11--\#13 in a unified $13$-barrier atlas, and states four sharp open conjectures; finally, \Cref{sec:lean} documents the pure-kernel Lean~4 architecture and verification workflow.
+Our narrative follows a clear progression (\Cref{fig:architecture}): \Cref{sec:prelim} establishes conventions and the two \emph{Golden Litmus Tests} that any valid asymptotic proof technique must pass; \Cref{sec:contextuality} proves the exact $\Theta(2^{-n/2})$ contextuality scaling, quantitative double equivalence, and twin-star complex/real Pauli-SIC classifications; \Cref{sec:barriers} maps the structural ceilings of Delsarte LPs, spectral quantization, characteristic-$2$ Gowers-$U^3$ methods, and the $R_{4m}$-ideal Clifford-PPT hierarchy; \Cref{sec:slicing} introduces $k = 1$ Pauli-slicing renormalization, proves the first unconditional $\frac{17}{8} > 2$ constant-gap theorems, dissects exact $C = 0$ support-disjoint pairs, derives the conditional indefinite $(1,1)$-spread reduction, and closes its unconstrained Boolean threshold via an explicit rank-$2$ arrowhead construction; \Cref{sec:frontier} develops the cross-group $\Z_D$ harmonic-analysis perspective, establishes Meta-Obstructions~\#11--\#14 in a unified $14$-barrier atlas, and states three surviving sharp open conjectures; finally, \Cref{sec:lean} documents the pure-kernel Lean~4 architecture and verification workflow.
 
 % ==============================================================================
 \section{Preliminaries, Conventions, and the Two Golden Litmus Tests}\label{sec:prelim}
@@ -361,7 +361,7 @@ Let $n \ge 2$ and $d = 2^n$.
 \end{theorem}
 
 \begin{proof}[Proof outline]
-For~(i), form the shifted Hermitian matrix $r_t := \frac{1}{d}I + \frac{1}{d\sqrt{d+1}}S(\sigma)$ satisfying $\Tr(r_t) = 1$ and $\Tr(r_t^2) = 1$. Every real Hermitian spectrum $\{\lambda_j\}$ with $\sum \lambda_j = 1$ and $\sum \lambda_j^2 = 1$ obeys $\sum \lambda_j^3 \le 1$ (since $\lambda_j \le 1$ implies $\sum \lambda_j^3 \le \sum \lambda_j^2 = 1$, proved matrix-free in \lean{GeneralLowerBound.lean}), expanding to~\eqref{eq:ctx-upper}. The elliptic-quadric bound~\eqref{eq:ctx-elliptic} exploits quaternionic Kramers degeneracy: the quadric operator $S_{c_0}(\sigma) := \sum_{p \in \mathcal{Q}^-(c_0)} \sigma_p P_p$ commutes with the antiunitary time-reversal involution $\Theta := P_{c_0} K$ ($\Theta^2 = -I$, since $Q_0(c_0) = 1$), forcing every eigenvalue to have even multiplicity. Applying the matrix-free Kramers cubic-trace inequality (\lean{matTr\_cube\_kramers\_le} in \lean{GeneralLowerBound.lean}) to $r_c := \frac{1}{d}I + \frac{1}{d\sqrt{d+1}}S_{c_0}(\sigma)$ ($\Tr(r_c) = 1$, $\Tr(r_c^2) = \frac{1}{2}$), so the $d/2$ rescaled Kramers-doublet eigenvalues $\mu_j = 2\lambda_j$ obey $\sum \mu_j = \sum \mu_j^2 = 1$ and hence $\Tr(r_c^3) \le \frac{1}{4}$, yields~\eqref{eq:ctx-elliptic}.
+For~(i), form the shifted Hermitian matrix $r_t := \frac{1}{d}I + \frac{1}{d\sqrt{d+1}}S(\sigma)$ satisfying $\Tr(r_t) = 1$ and $\Tr(r_t^2) = 1$. Every real Hermitian spectrum $\{\lambda_j\}$ with $\sum \lambda_j = 1$ and $\sum \lambda_j^2 = 1$ obeys $\sum \lambda_j^3 \le 1$ (since $\lambda_j \le 1$ implies $\sum \lambda_j^3 \le \sum \lambda_j^2 = 1$, proved matrix-free in \lean{GeneralLowerBound.lean}), expanding to~\eqref{eq:ctx-upper}. The elliptic-quadric bound~\eqref{eq:ctx-elliptic} exploits quaternionic Kramers degeneracy: the quadric operator $S_{c_0}(\sigma) := \sum_{p \in \mathcal{Q}^-(c_0)} \sigma_p P_p$ commutes with the antiunitary time-reversal operator $\Theta := P_{c_0} K$ ($\Theta^2 = -I$, since $Q_0(c_0) = 1$), forcing every eigenvalue to have even multiplicity. Applying the matrix-free Kramers cubic-trace inequality (\lean{matTr\_cube\_kramers\_le} in \lean{GeneralLowerBound.lean}) to $r_c := \frac{1}{d}I + \frac{1}{d\sqrt{d+1}}S_{c_0}(\sigma)$ ($\Tr(r_c) = 1$, $\Tr(r_c^2) = \frac{1}{2}$), so the $d/2$ rescaled Kramers-doublet eigenvalues $\mu_j = 2\lambda_j$ obey $\sum \mu_j = \sum \mu_j^2 = 1$ and hence $\Tr(r_c^3) \le \frac{1}{4}$, yields~\eqref{eq:ctx-elliptic}.
 
 For~(ii), notice that for fixed $a \neq 0$, partitioning $\F_2^n$ into $d/2$ cosets $\{x, x \oplus a\}$ expresses $\expval{\psi_f}{P_{a,b}}$ as $\frac{2}{d}\sum_{j=1}^{d/2} \xi_j$ where the $\xi_j$ are independent uniform samples from $\{\pm 1, 0, 0\}$ (real parts of $i^{\text{phase}}$) whose absolute sum over all $4^d$ functions reduces in closed form to a $d$-step symmetric simple random walk, yielding~\eqref{eq:z4-avg} with zero measure theory! Picking $f$ achieving at least the mean Pauli $\ell_1$-norm and applying the matrix-free Rayleigh cubic bound (\Cref{thm:double-equiv}(i) below) yields $c_n(\sigma_{\psi_f}) \ge 1/7$ for all $n \ge 4$. Part~(iii) counts frustrated pairs explicitly across the three $\mathrm{GL}(n, \F_2)$ orbits of $\sigma^{\mathrm{spike}}_n$, and compares $9(d-2)/((d+1)(d+2))$ directly against $\frac{1}{7}2^{-n/2}$ for $n \ge 12$.
 \end{proof}
@@ -598,7 +598,12 @@ Let $n \ge 1$, $d = 2^n$, $S := \F_2^n \setminus \{0\}$, and $\ket{\psi} \in (\C
 \end{theorem}
 
 \begin{remark}[Arithmetic consequence of Theorem~C \tierB]\label{rem:fermat-consequence}
-Applied to the Walsh--Hadamard coefficients of $f^2$ for an even-$n$ Alltop/Pauli-MUB phase function~\cite{alltop1980complex,ye2026mub}, \Cref{thm:char2-suite}(v) forces $\widehat{f^2}(b) \in \{\pm 2^{n/2}, \pm i 2^{n/2}\}$ whenever $f^2$ takes $\Z_4$ values, forcing every even-$n$ Pauli-MUB fiducial into a $\Z_4$-phase bent state ($E_K = 0$) and yielding an elementary arithmetic proof of $E_K = 0, E_H > 0$ at $n = 4$ (see also Paper~2~\cite{ye2026mub}).
+For an even-$n = 2m$ ($d = 4^m$) Pauli-MUB fiducial in a stabilizer basis where $c_{0,b}(\psi) = 0$ for all $b \neq 0$ (hence $\abs{\psi(x)} = 2^{-m}$) and $c_{a,b}(\psi) = \pm 2^{-m}$ for all $a \neq 0$, reconstructing $\rho_{x,0} = \psi(x)\overline{\psi(0)}$ from~\eqref{eq:pauli-action} ($\bra{x}P_{a,b}\ket{0} = i^{a\cdot b}(-1)^{b\cdot x}\delta_{a,x} = (-i)^{x\cdot b}\delta_{a,x}$) yields
+\[
+  R + i I := d \cdot 2^m\,\psi(x)\overline{\psi(0)} = \sum_{b \in \F_2^n} \bigl(2^m c_{x,b}(\psi)\bigr)(-i)^{x\cdot b} \in \Zi,
+  \qquad R^2 + I^2 = (2^m)^2 = 4^m.
+\]
+\Cref{thm:char2-suite}(v) immediately forces $R + i I \in \{\pm 2^m, \pm i 2^m\}$, hence $\psi(x)/\psi(0) \in \{\pm 1, \pm i\}$ ($\Z_4$-phase rigidity); combined with $E_{\mathrm{amp}} = \MUB_n - \Welch_n$, this forces $E_K = E_H = 0$ (so $f^2 \in \{\pm 1\}$ is a real bent function), while the resulting impossibility $E_H > 0$ (in particular at $n = 4$ and for all $n \ge 3$) is proved in Paper~2~\cite{ye2026mub}.
 \end{remark}
 
 \paragraph{Empirical diagnostics and why Gowers-$U^3$ / Path~3B stall before $O(1)$ \tierC.}
@@ -749,7 +754,11 @@ At $t = 4, \tau_2$ ($s=1, \varepsilon=+1$), $Q_{\mathrm{orth}}^{(4,2)}$ reproduc
     C_2^{\mathrm{exact}}(4m, 2r) = \bigl(2^{4m-3} - \varepsilon 2^{2m-2}\bigr) - \binom{a}{2} - \binom{k}{2} - \frac{1}{2}\!\left[\binom{a}{3}k + a\binom{k}{3}\right] - ak\!\left(1 + \frac{1}{2}\binom{4m-2}{2}\right),
   \end{equation}
   verified to the exact integer for all $9$ cuts at $t = 8, 12, 16$ in \lean{scripts/\allowbreak r4m\_exact\_c2\_asymptotics.c} (\Cref{tab:r4m-ladder}). (At $m = 1$, $t = 4$, $\tau_2$ reproduces the Welch inequality $y_1 - \frac{2}{d+1}y_0 \ge 0$, which vanishes identically on $y_H(d)$ for all $d$.) In Lean~4, \lean{c2\_cancellation\_pos\_ge\_16} \tierA{} proves $0 < \lean{c2Coeff}\;m\;r$ for all $m \ge 4$ ($t \ge 16$) and $1 \le r \le 2m - 1$, where \lean{c2Coeff} uses the conservative Arf envelope $2^{4m-3} - \varepsilon 2^{2m-1}$; because its proof bounds $-\varepsilon 2^{2m-1} \ge -2^{2m-1}$ and $2^{4m-3} - 2^{2m-1} < 2^{4m-3} - \varepsilon 2^{2m-2}$ for both $\varepsilon \in \{\pm 1\}$, this directly implies $C_2^{\mathrm{exact}}(4m, 2r) > 0$ permanently for every $t = 4m \ge 16$!
-  \item \textbf{Single-exponential threshold scaling and vanishing margin \tierB{} + \tierC:} Analytically \tierB{}, the leading denominator pole in~\eqref{eq:Q-orth} sits at $d + 2^{4m-4}$, $C_2^{\mathrm{exact}}(4m, 2r) > 0$ rules out any negative $d^{-2}$ tail for all $t \ge 16$, and the overall prefactor $p_0 = \frac{(2m)!^2}{\abs{O^+(4m-2,2)}} \sim 2^{-4m^2}$ super-exponentially suppresses the violation margin (already $\sim 10^{-5}$ at $t = 12, d = 128$). Across all $j \ge 2$ terms and higher $O(d^{-3})$ orders, exact $k_{\mathrm{Sym}} \le 2$ summation and stratified Monte Carlo at $t = 12, 16$ (\Cref{tab:r4m-ladder}, \Cref{fig:r4m-barrier}) empirically support \tierC{} a single-exponential zero-crossing law $d_0(4m, 2m) = \Theta(2^{4m})$, indicating that breaking $y_H(2^n)$ via the $R_{4m}$-ideal requires linear copies $t(n) = \Omega(n)$ and cannot yield an $O(1)$ asymptotic gap.
+  \item \textbf{Single-exponential threshold scaling and vanishing margin \tierB{} + \tierC:} Analytically \tierB{}, the leading denominator pole in~\eqref{eq:Q-orth} sits at $d + 2^{4m-4}$, $C_2^{\mathrm{exact}}(4m, 2r) > 0$ rules out any negative $d^{-2}$ tail for all $t \ge 16$, and since $\abs{O^+(2s, 2)} = 2\cdot 2^{s(s-1)}(2^s - 1)\prod_{i=1}^{s-1}(2^{2i}-1) = \Theta(2^{2s^2 - s + 1}) = \Theta(2^{8m^2 - 10m + 4})$ (with $s = 2m - 1$), the overall prefactor
+  \[
+    p_0 = \frac{(2m)!^2}{\abs{O^+(4m-2,2)}} = 2^{-8m^2 + O(m\log m)} = 2^{-t^2/2 + O(t\log t)}
+  \]
+  super-exponentially suppresses the violation margin (at $t = 12$, $p_0(12, 6) \approx 1.10 \times 10^{-8}$, giving relative violation $\abs{E_{\mathrm{orth}}(12,6; 128)}/E_{\mathrm{stab}} \approx 1.1 \times 10^{-7}$ at $d = 128$, and $\approx 6.7 \times 10^{-6}$ at $d = 64$). Across all $j \ge 2$ terms and higher $O(d^{-3})$ orders, exact $k_{\mathrm{Sym}} \le 2$ summation and stratified Monte Carlo at $t = 12, 16$ (\Cref{tab:r4m-ladder}, \Cref{fig:r4m-barrier}) empirically support \tierC{} a single-exponential zero-crossing law $d_0(4m, 2m) = \Theta(2^{4m})$, indicating that breaking $y_H(2^n)$ via the $R_{4m}$-ideal requires linear copies $t(n) = \Omega(n)$ and cannot yield an $O(1)$ asymptotic gap.
 \end{enumerate}
 \end{theorem}
 
@@ -1005,7 +1014,7 @@ For every odd $m = 2k + 1 \ge 5$ ($D = 2^{2k+1}$, $D_2 = 2^{2k}$), let $g_0, g_1
 For $r = (a, b) \in \F_2^{4k}$, in the $a_1 = 0$ sector ($\{I, Z\}\otimes P_r$) we have $\bra{\phi_+}(I \text{ or } Z)\otimes P_r\ket{\phi_-} = \frac{1}{2}(u_r \pm v_r)$ with $u_r = D_2^{-1/2} i^{a\cdot b} g_0(a)$ and $v_r = e^{i(\eta-\theta)} D_2^{-1} (-i)^{a\cdot b}\widehat{g_1}(b)$ (since $\sum_x (-1)^{b\cdot x}g_1(x\oplus a) = (-1)^{a\cdot b}\widehat{g_1}(b)$ and $i^{a\cdot b}(-1)^{a\cdot b} = (-i)^{a\cdot b}$), both of modulus $D_2^{-1/2}$ because $g_1$ is bent. Thus $\abs{\frac{1}{2}(u_r \pm v_r)}^2 = \frac{1}{2D_2} = \frac{1}{D}$ for both signs if and only if $\RePart(\overline{u_r} v_r) = 0$, i.e., $e^{i(\eta-\theta)}\widehat{g_1}(b)/g_0(a) \in i\R$ for all $a, b \in \F_2^{2k}$. Similarly, the $a_1 = 1$ sector ($\{X, Y\}\otimes P_r$) swaps $(g_0, \widehat{g_1}) \leftrightarrow (\widehat{g_0}, g_1)$ and requires $e^{i(\eta+\theta)} g_1(a)/\widehat{g_0}(b) \in i\R$ for all $a, b$. Separation of variables forces $g_0(a)/g_0(0) \in \{\pm 1\}$ and $g_1(a)/g_1(0) \in \{\pm 1\}$ (so $g_0, g_1$ are real up to global phase, hence $\widehat{g_j}(b)/g_j(0) \in \R$), which in turn forces $e^{i(\eta-\theta)} g_1(0)/g_0(0) \in i\R$ and $e^{i(\eta+\theta)} g_1(0)/g_0(0) \in i\R$. Dividing these two conditions gives $e^{2i\theta} \in \{\pm 1\}$ while multiplying them gives $\bigl(e^{i\eta}g_1(0)/g_0(0)\bigr)^2 \in \{\pm 1\}$, locking $\ket{\phi_\pm}$ to Clifford-real states.
 \end{proof}
 
-\subsection{Unconditional indefinite \texorpdfstring{$(1,1)$}{(1,1)}-spread \texorpdfstring{$\beta_m^*$}{beta\_m*} reduction}\label{sec:indefinite-spread}
+\subsection{Conditional indefinite \texorpdfstring{$(1,1)$}{(1,1)}-spread reduction and rank-\texorpdfstring{$2$}{2} arrowhead disproof of \texorpdfstring{$\limsup \beta_m^* < 1$}{lim sup beta\_m* < 1}}\label{sec:indefinite-spread}
 
 A fourth general-$m$ reduction couples $\Jfunc_m$ to the worst-case spectral diameter of Boolean Pauli-sign operators $S(\tau) := \sum_{r \in \F_2^{2m}\setminus\{0\}} \tau_r P_r$ ($\tau_r \in \{\pm 1\}$). Define the normalized $(1,1)$-inertia spread
 \begin{equation}\label{eq:betam-def}
@@ -1014,7 +1023,7 @@ A fourth general-$m$ reduction couples $\Jfunc_m$ to the worst-case spectral dia
 \end{equation}
 where $\lambda_1 \ge \dots \ge \lambda_D$ are the eigenvalues of $S(\tau)$. Because $\Tr(S(\tau)) = 0$ and $\sum_{j=1}^D \lambda_j^2 = T_2$, Cauchy--Schwarz gives $(\lambda_1 - \lambda_D)^2 \le 2(\lambda_1^2 + \lambda_D^2) = 2(T_2 - \sum_{j=2}^{D-1} \lambda_j^2) \le 2 T_2$, so $\beta_m^* \le 1$ with equality if and only if $S(\tau)$ has rank~$2$ (zero bulk eigenvalues).
 
-\begin{theorem}[Unconditional Indefinite $(1,1)$-Spread Reduction --- Dual Precision \tierA{} + \tierB]\label{thm:indefinite-spread}
+\begin{theorem}[Conditional Indefinite $(1,1)$-Spread Reduction --- Dual Precision \tierA{} + \tierB]\label{thm:indefinite-spread}
 Let $m \ge 1$ ($D = 2^m$, $T_2 = D(D^2-1)$) and let $\phi_1, \phi_2 \in (\C^2)^{\otimes m}$ be unit states with $F_j := F_m(\phi_j)$, $C := C(\phi_1, \phi_2)$, $\gamma := \abs{\braket{\phi_1}{\phi_2}}$, and
 \[
   M_4(\phi_1, \phi_2) := (F_1 + F_2 - 2) + 6 C + 4\bigl(\sqrt{F_1 - 1} + \sqrt{F_2 - 1}\bigr)\sqrt{C}.
@@ -1036,7 +1045,7 @@ Let $m \ge 1$ ($D = 2^m$, $T_2 = D(D^2-1)$) and let $\phi_1, \phi_2 \in (\C^2)^{
     \;\ge\; \frac{D^2}{D^2 - 1}\,\frac{4(1 - \gamma^2)^2}{M_4(\phi_1, \phi_2)}.
   \end{equation}
 \end{enumerate}
-In both versions, whenever $\Jfunc_m(\phi_1, \phi_2) \to 2$, \Cref{thm:slicing-core}(i) forces $C \to 0$, $F_1 + F_2 \to 6$, and $\gamma^2 \le D^{-1} + \sqrt{C} \to 0$, driving the right-hand side to $4/4 = 1$. Hence any uniform bulk-eigenvalue floor $c_0 > 0$ ($\limsup_{m\to\infty}\beta_m^* < 1$) unconditionally proves $\liminf_{m\to\infty}\Jfunc_m^* > 2$ and therefore $\liminf_{n\to\infty} F_n^* > 2$, with zero sparse-spike loophole.
+In both versions, whenever $\Jfunc_m(\phi_1, \phi_2) \to 2$, \Cref{thm:slicing-core}(i) forces $C \to 0$, $F_1 + F_2 \to 6$, and $\gamma^2 \le D^{-1} + \sqrt{C} \to 0$, driving the right-hand side to $4/4 = 1$. Hence any uniform bulk-eigenvalue floor $c_0 > 0$ (or $\limsup_{m\to\infty}\beta_m^* < 1$) on the sign operators $\tau_r = \sgn(c_r(\phi_1) - c_r(\phi_2))$ arising from near-disjoint low-magic pairs would unconditionally prove $\liminf_{m\to\infty}\Jfunc_m^* > 2$ and $\liminf_{n\to\infty} F_n^* > 2$.
 \end{theorem}
 
 \begin{proof}[Comparison of the two proofs]
@@ -1051,14 +1060,50 @@ Dividing both sides by $2 T_2 = 2D(D^2 - 1)$ immediately yields the matrix-free 
 substituting this into H\"older's inequality cancels one factor of $(1 - \gamma^2)$ and yields~\eqref{eq:thm18-prose} with numerator $4(1 - \gamma^2)^2$.
 \end{proof}
 
+Surprisingly, the unconstrained Boolean hypothesis $\limsup_{m\to\infty}\beta_m^* < 1$ over \emph{all} $\tau \in \{\pm 1\}^{D^2-1}$ is \textbf{false}: a four-line characteristic-$2$ arrowhead construction produces exact rank-$2$ shifted operators $S(\tau^{\mathrm{arrow}}) + I$ for every $m \ge 1$, exposing a \emph{same-sign spike cancellation} loophole analogous to \Cref{rem:sparse-spike}.
+
+\begin{theorem}[Exact Rank-$2$ Arrowhead Disproof of Unconstrained $\beta_m^* < 1$ \tierB]\label{thm:arrowhead-disproof}
+For every $m \ge 1$ ($D = 2^m$), define the Boolean sign assignment $\tau^{\mathrm{arrow}} : \F_2^{2m} \setminus \{0\} \to \{\pm 1\}$ by
+\begin{equation}\label{eq:tau-arrow}
+  \tau^{\mathrm{arrow}}_{0,b} := +1 \quad (b \neq 0),
+  \qquad
+  \tau^{\mathrm{arrow}}_{a,b} := (-1)^{\lfloor (a\cdot b \bmod 4)/2 \rfloor}
+  = \RePart\!\bigl((1 - i)\,i^{a\cdot b}\bigr) \in \{\pm 1\} \quad (a \neq 0).
+\end{equation}
+Let $\ket{w} := (D - 1)^{-1/2}\sum_{x \in \F_2^m \setminus \{0\}} \ket{x}$. Under~\eqref{eq:pauli-action}, the shifted matrix $M := S(\tau^{\mathrm{arrow}}) + I$ is the exact rank-$2$ Hermitian arrowhead operator
+\begin{equation}\label{eq:arrowhead-matrix}
+  M = D\ketbra{0}{0} + \frac{D}{2}(1 + i)\sqrt{D - 1}\,\ketbra{0}{w} + \frac{D}{2}(1 - i)\sqrt{D - 1}\,\ketbra{w}{0}.
+\end{equation}
+Consequently, $S(\tau^{\mathrm{arrow}}) = M - I$ has exact eigenvalues $\lambda_1 = \frac{D}{2}(1 + \sqrt{2D - 1}) - 1$, $\lambda_2 = \dots = \lambda_{D-1} = -1$, and $\lambda_D = \frac{D}{2}(1 - \sqrt{2D - 1}) - 1$, yielding for every $m \ge 1$:
+\begin{equation}\label{eq:arrowhead-beta-bulk}
+  \begin{aligned}
+    \beta_m^* \;\ge\; \beta(\tau^{\mathrm{arrow}}) &= \sqrt{\frac{D(2D - 1)}{2(D^2 - 1)}} = \sqrt{1 - \frac{D - 2}{2(D^2 - 1)}} \xrightarrow{m\to\infty} 1,\\
+    \frac{1}{T_2}\sum_{j=2}^{D-1} \lambda_j\bigl(S(\tau^{\mathrm{arrow}})\bigr)^2 &= \frac{D - 2}{D(D^2 - 1)} \xrightarrow{m\to\infty} 0.
+  \end{aligned}
+\end{equation}
+In particular, $\lim_{m\to\infty}\beta_m^* = 1$ and no unconstrained bulk-eigenvalue floor $c_0 > 0$ holds over all $\tau \in \{\pm 1\}^{D^2-1}$.
+\end{theorem}
+
+\begin{proof}
+Set $\tau^{\mathrm{arrow}}_{0,0} := +1$, so $M_{x,y} = \sum_{a,b \in \F_2^m} \tau^{\mathrm{arrow}}_{a,b}\,i^{a\cdot b}(-1)^{b\cdot x}\,\delta_{y, x\oplus a}$ by~\eqref{eq:pauli-action}. On the diagonal ($a = 0$), $M_{x,x} = \sum_{b \in \F_2^m} (-1)^{b\cdot x} = D\,\delta_{x,0}$. For every $a \neq 0$, checking $a\cdot b \bmod 4 \in \{0, 1, 2, 3\}$ verifies the exact identity $\tau^{\mathrm{arrow}}_{a,b}\,i^{a\cdot b} = \frac{1+i}{2} + \frac{1-i}{2}(-1)^{a\cdot b}$, whence summing over $b \in \F_2^m$ gives
+\[
+  M_{x, x\oplus a}
+  = \sum_{b \in \F_2^m}\!\left(\frac{1 + i}{2} + \frac{1 - i}{2}(-1)^{a\cdot b}\right)\!(-1)^{b\cdot x}
+  = \frac{D}{2}(1 + i)\,\delta_{x, 0} + \frac{D}{2}(1 - i)\,\delta_{x, a},
+\]
+which is precisely~\eqref{eq:arrowhead-matrix}. Restricting $M$ to its $2$-dimensional image $\mathrm{span}\{\ket{0}, \ket{w}\}$ gives the $2 \times 2$ Hermitian matrix $\bigl(\begin{smallmatrix} D & \frac{D}{2}(1+i)\sqrt{D-1} \\ \frac{D}{2}(1-i)\sqrt{D-1} & 0 \end{smallmatrix}\bigr)$ of trace $D$ and determinant $-\frac{D^2}{2}(D - 1)$, with eigenvalues $\frac{D}{2}(1 \pm \sqrt{2D - 1})$ and $D - 2$ zeros on $\mathrm{span}\{\ket{0}, \ket{w}\}^\perp$. Subtracting $I$ gives the stated spectrum of $S(\tau^{\mathrm{arrow}})$ and~\eqref{eq:arrowhead-beta-bulk}.
+\end{proof}
+
+\noindent\emph{Why \Cref{thm:arrowhead-disproof} does not contradict $\liminf \Jfunc_m^* > 2$ (same-sign spike cancellation):} The two extreme eigenvectors $\ket{e_\pm} \in \mathrm{span}\{\ket{0}, \ket{w}\}$ obey $\ket{e_\pm} = \frac{1}{\sqrt{2}}(\ket{0} \pm e^{-i\pi/4}\ket{w}) + O(D^{-1/2})$, producing identical $\frac{1}{2} + O(D^{-1/2})$ stabilizer spikes on all $D - 1$ operators $Z^b$ and all $D - 1$ operators $X^a$, which blow up $F_m(e_\pm) \sim D/8$, $C(e_+, e_-) \sim D/8$, and $\Jfunc_m(e_+, e_-) \sim \frac{3}{16}D \to \infty$ (\Cref{tab:betam-table}). Yet their \emph{difference} $\Delta = \ketbra{e_+}{e_+} - \ketbra{e_-}{e_-}$ cancels all same-sign spikes identically, driving $\sum_{r\neq 0}(c_r(e_+) - c_r(e_-))^4 = 4 + O(D^{-1}) \to 4$ while $M_4(e_+, e_-) = \Theta(D) \to \infty$. Thus the unconstrained $\beta_m^*$-route is rigorously closed (Meta-Obstruction~\#14 in \Cref{sec:meta-atlas}); any spectral spread argument must enforce low-magic / near-disjointness restrictions on $\tau$.
+
 \subsection{Reproducible empirical evidence for \texorpdfstring{$\Jfunc_m^*$}{J\_m*}, \texorpdfstring{$C = 0$}{C = 0} collapse, \texorpdfstring{$\Lambda$}{Lambda}-disjointness, and \texorpdfstring{$\beta_m^*$}{beta\_m*} \texorpdfstring{\tierC}{[Tier C]}}\label{sec:slicing-numerics}
 
-To stress-test Pauli-slicing renormalization beyond the stabilizer/Clifford-real regime of \Cref{thm:subspace-gaps}, we performed unconstrained Riemannian Barzilai--Borwein minimizations of $\Jfunc_m(\phi_0, \phi_1)$ for $m = 1..7$, exact $C = 0$ searches for $m = 2..5$, hard-capped $\Lambda \le \tau$ sweeps for $m = 2..6$, and indefinite-spread maximizations for $\beta_m^*$ (\Cref{tab:Jm-table,tab:C0-collapse,tab:Lambda-table,tab:betam-table} and \Cref{fig:slicing-landscape}):
+To stress-test Pauli-slicing renormalization beyond the stabilizer/Clifford-real regime of \Cref{thm:subspace-gaps}, we performed unconstrained Riemannian Barzilai--Borwein minimizations of $\Jfunc_m(\phi_0, \phi_1)$ for $m = 1..7$, exact $C = 0$ searches for $m = 2..5$, hard-capped $\Lambda \le \tau$ sweeps for $m = 2..6$, and indefinite-spread benchmarks comparing the exact rank-$2$ arrowhead against random-basin local search (\Cref{tab:Jm-table,tab:C0-collapse,tab:Lambda-table,tab:betam-table} and \Cref{fig:slicing-landscape}):
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item \textbf{Unconstrained $\Jfunc_m^*$ tracks $F_{m+1}^*$ strictly above~$2$ (\Cref{tab:Jm-table}, \Cref{fig:slicing-landscape}):} Dropping $Q_{\mathrm{phase}}$ and completely decoupling $\phi_0, \phi_1$ retains almost the entire $> 2$ barrier: $\Jfunc_m^*$ stays within $0.05$--$0.21$ of $F_{m+1}^*$ across $m = 3..6$ and rebounds sharply to $\Jfunc_7^* = 2.815825$ ($C = 0.5592$) at $m = 7$. Even adversarial coherent superpositions of disjoint Desarguesian MUB halves suffer severe cross-MUB interference ($C \ge 0.13$--$0.56$). As a byproduct, \lean{scripts/slicing\_Jm\_m1\_to\_m6.c} also improved the empirical $6$-qubit magic optimum to $F_6^* = 2.601601$ (vs.\ $2.7237$ in \Cref{tab:sign-spectra}).
   \item \textbf{Spontaneous stabilizer collapse at $C = 0$ (\Cref{tab:C0-collapse}):} Minimizing $F_+ + F_-$ subject to $C = 0$ drives $F_+ + F_-$ steadily above the Welch threshold~$6$ ($8.25, 9.00, 11.35$ for $m = 3, 4, 5$), and every unconstrained $C = 0$ minimizer collapses onto at least one exact Pauli stabilizer (\lean{stab >= 1}).
   \item \textbf{Uniform $\Lambda$-disjointness trade-off (\Cref{tab:Lambda-table}):} Enforcing $\Lambda(\phi_+, \phi_-) \le \tau$ across $m = 2..6$ keeps the normalized ratio $C_{\min}(\tau)/(1-\tau)^2$ uniformly bounded in $[0.817, 4.646]$ with no decay as $m$ grows, directly supporting Conjecture~\ref{conj:lambda} below.
-  \item \textbf{Boolean $\beta_m^*$ declines monotonically on $\F_2^m$ (\Cref{tab:betam-table}):} While complex unimodular phases on $\Z_5$ achieve exact $\beta_{\Z_5}^* = 1.000000$ (rank-$2$ $S(\tau)$ with bulk fraction $0.00000$ yet $C = 0.454, \Jfunc = 2.295$), Boolean signs on $\F_2^m$ decay steadily from $1.0000$ ($m = 1$) down to $0.8807$ ($m = 6$, bulk fraction $0.22405$).
+  \item \textbf{Arrowhead convergence $\beta_m^* \to 1$ vs.\ diffuse-basin local maxima (\Cref{tab:betam-table}):} Whereas naive random-state alternating maximization on $\F_2^m$ gets trapped in a diffuse local basin ($\beta_{\mathrm{rand}}$ declining from $0.9771$ at $m=2$ to $0.8807$ at $m=6$, even below the tensor-product bound $\beta_6^* \ge \frac{22\sqrt{1008}}{\sqrt{524160}}\,\beta_3^{\mathrm{rand}} = 0.9293$ of $(I_8 + S_3(\sigma_H))\otimes S_3(\tau_3) + S_3(\sigma_H)\otimes I_8$), the exact rank-$2$ arrowhead $\tau^{\mathrm{arrow}}$ of \Cref{thm:arrowhead-disproof} dominates for every $m \ge 3$ ($\beta(\tau^{\mathrm{arrow}}) = 0.975900 \to 0.996208$ for $m = 3..6$, bulk fraction $0.011905 \to 0.000237$, while $\Jfunc(e_+, e_-)$ blows up from $2.564$ to $12.896$). Including tensor-product seeds ($|\mathrm{Hoggar}\rangle^{\otimes 2}$ at $m = 6$) also synchronizes $1$-state $\alpha_6^* = 0.943475$ with \Cref{tab:3B-calib}.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -1192,30 +1237,30 @@ $\F_2^6$ ($D = 64$) & ---      & $3.6351$ & ---      & $1.4745$ & ---      & $0.
 
 \begin{table}[htbp]
 \centering
-\caption{Empirical indefinite $(1,1)$-spread $\beta_m^*$ and bulk-eigenvalue fraction $\frac{1}{T_2}\sum_{j=2}^{D-1}\lambda_j^2$ on $\F_2^m$ (Boolean $\tau \in \{\pm 1\}^{D^2-1}$) versus prime $\Z_p$ (complex unimodular Hermitian $\tau \in \Uone^{p^2-1}$) (\tierC{}, reproduced verbatim by \lean{scripts/indefinite\_spread\_and\_entropy\_audit.c}).}\label{tab:betam-table}
+\caption{Indefinite $(1,1)$-spread $\beta_m^*$ on $\F_2^m$ (exact rank-$2$ arrowhead $\tau^{\mathrm{arrow}}$ of \Cref{thm:arrowhead-disproof}, \tierB{}, versus random-basin local search $\beta_{\mathrm{rand}}$ and tensor-seeded $1$-state $\alpha_m^*$ matching \Cref{tab:3B-calib}) and random-search $\beta_{\Z_p}^{\mathrm{rand}}$ on prime $\Z_p$ (\tierC{}, reproduced verbatim by \lean{scripts/indefinite\_spread\_and\_entropy\_audit.c}).}\label{tab:betam-table}
 \smallskip
 \scriptsize
-\setlength{\tabcolsep}{4.0pt}
+\setlength{\tabcolsep}{3.1pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}rrrrrr@{\qquad}rrrrr@{}}
+\begin{tabular}{@{}rrrrrrr@{\hspace{1.2em}}rrrr@{}}
 \toprule
-\multicolumn{6}{c}{Multi-qubit Pauli group $\F_2^m$ (Boolean $\tau \in \{\pm 1\}$)} & \multicolumn{5}{c}{Cyclic prime group $\Z_p$ (unimodular $\tau \in \Uone$)} \\
-\cmidrule(r){1-6}\cmidrule(l){7-11}
-$m$ & $D$ & $\beta_m^*$ & Bulk frac. & $\Tr(S^4)/T_2^2$ & $1$-state $\alpha_m^*$ & $p$ & $\beta_{\Z_p}^*$ & Bulk frac. & $\Jfunc(e_+, e_-)$ & $C(e_+, e_-)$ \\
+\multicolumn{7}{c}{Multi-qubit Pauli group $\F_2^m$ (Boolean $\tau \in \{\pm 1\}$)} & \multicolumn{4}{c}{Prime $\Z_p$ (unimodular $\tau \in \Uone$)} \\
+\cmidrule(r){1-7}\cmidrule(l){8-11}
+$m$ & $D$ & $\beta(\tau^{\mathrm{arrow}})$ & $\mathrm{Bulk}_{\mathrm{arr}}$ & $\Jfunc_{\mathrm{arr}}$ & $\beta_{\mathrm{rand}}$ & $1$-state $\alpha_m^*$ & $p$ & $\beta_{\Z_p}^{\mathrm{rand}}$ & Bulk & $\Jfunc(e_\pm)$ \\
 \midrule
-$1$ & $2$  & $1.000000$ & $0.00000$ & $0.50000$ & $0.707107$ & $3$  & $1.000000$ & $0.00000$ & $2.3863$ & $0.5905$ \\
-$2$ & $4$  & $0.977122$ & $0.04452$ & $0.45889$ & $0.834512$ & $5$  & $1.000000$ & $0.00000$ & $2.2950$ & $0.4544$ \\
-$3$ & $8$  & $0.963274$ & $0.07177$ & $0.43528$ & $0.935414$ & $7$  & $0.999939$ & $0.00012$ & $2.4499$ & $0.5283$ \\
-$4$ & $16$ & $0.940570$ & $0.11531$ & $0.39366$ & $0.942340$ & $11$ & $0.996250$ & $0.00748$ & $2.5053$ & $0.5434$ \\
-$5$ & $32$ & $0.923077$ & $0.14751$ & $0.36565$ & $0.933517$ & $13$ & $0.994017$ & $0.01193$ & $2.5258$ & $0.5433$ \\
-$6$ & $64$ & $0.880729$ & $0.22405$ & $0.30311$ & $0.890803$ & $17$ & $0.986777$ & $0.02623$ & $2.6649$ & $0.6304$ \\
---- & ---  & ---        & ---       & ---       & ---        & $19$ & $0.987907$ & $0.02401$ & $2.6618$ & $0.6258$ \\
+$1$ & $2$  & $1.000000$ & $0.000000$ & $2.000$  & $1.000000$ & $0.707107$ & $3$  & $1.000000$ & $0.00000$ & $2.3863$ \\
+$2$ & $4$  & $0.966092$ & $0.033333$ & $2.050$  & $0.977122$ & $0.834512$ & $5$  & $1.000000$ & $0.00000$ & $2.2950$ \\
+$3$ & $8$  & $0.975900$ & $0.011905$ & $2.564$  & $0.963274$ & $0.935414$ & $7$  & $0.999939$ & $0.00012$ & $2.4499$ \\
+$4$ & $16$ & $0.986179$ & $0.003431$ & $3.964$  & $0.940570$ & $0.942340$ & $11$ & $0.996250$ & $0.00748$ & $2.5053$ \\
+$5$ & $32$ & $0.992642$ & $0.000916$ & $6.918$  & $0.923077$ & $0.933517$ & $13$ & $0.994017$ & $0.01193$ & $2.5258$ \\
+$6$ & $64$ & $0.996208$ & $0.000237$ & $12.896$ & $0.880729$ & $0.943475$ & $17$ & $0.986777$ & $0.02623$ & $2.6649$ \\
+--- & ---  & ---        & ---        & ---      & ---        & ---        & $19$ & $0.987907$ & $0.02401$ & $2.6618$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 % ==============================================================================
-\section{Cross-Group Harmonic Analysis, \texorpdfstring{$13$}{13}-Barrier Atlas, and Four Open Conjectures}\label{sec:frontier}
+\section{Cross-Group Harmonic Analysis, \texorpdfstring{$14$}{14}-Barrier Atlas, and Three Open Conjectures}\label{sec:frontier}
 % ==============================================================================
 
 \subsection{Cross-group universality on \texorpdfstring{$\Z_D$}{Z\_D}, Singer-torus ergodicity, and reverse Lieb uncertainty}\label{sec:cross-group}
@@ -1325,11 +1370,11 @@ $23$ & $2.565544$ & $3.01 / 2.60$ & $0.4920$ & $(1.116, 0.717)$ & same-$T$ & $97
 \caption{Cross-group universality of $\Jfunc_G^* > 2$ across elementary abelian groups $\F_2^m$, cyclic groups $\Z_D$, and $SL(2,\F_p)$ Singer-torus Weil eigenstates (\Cref{tab:Jm-table,tab:ZD-table,tab:singer-table}).}\label{fig:cross-group}
 \end{figure}
 
-\subsection{Meta-Obstructions \#11--\#13 and the complete \texorpdfstring{$13$}{13}-barrier atlas}\label{sec:meta-atlas}
+\subsection{Meta-Obstructions \#11--\#14 and the complete \texorpdfstring{$14$}{14}-barrier atlas}\label{sec:meta-atlas}
 
-Before stating the four remaining open conjectures, we prove three sharp meta-obstructions on $\Jfunc_m$ that rule out every fixed-degree convex, SDP, low-copy convolution, and asymptotic-spectrum relaxation.
+Before stating the three surviving open conjectures, we assemble four sharp meta-obstructions on $\Jfunc_m$ that rule out all $2$-copy convex/polytope relaxations, $t \le 8$ symmetric PPT, SDP, convolution, and minor relaxations (with heuristic fixed-$t \ge 12$ extension), depolarizing-entropy / Strassen-spectrum flows, and unconstrained Boolean indefinite-spread floors.
 
-\begin{theorem}[Meta-Obstructions \#11--\#13 Against Convex, $t \le 8$ PPT, and Semigroup Relaxations \tierB{} + \tierC]\label{thm:meta-obstructions}
+\begin{theorem}[Meta-Obstructions \#11--\#14 Against Convex, $t \le 8$ PPT, Semigroup, and Unconstrained Spread Relaxations \tierB{} + \tierC]\label{thm:meta-obstructions}
 Let $m \ge 1$ ($D = 2^m$).
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
   \item \textbf{Meta-Obstruction~\#11 (Half-MUB convex polytope and $2$-copy separable barrier \tierB):} Partition a complete set of $D + 1$ mutually unbiased stabilizer bases~\cite{wootters1989optimal,durt2010mutually} (symplectic spread $\{L_0, \dots, L_D\}$ of $\F_2^{2m}$) into two disjoint halves of size $D/2$, and define the separable symmetric $2$-copy mixed states $\sigma_+ := \frac{2}{D}\sum_{k=0}^{D/2 - 1} \ketbra{\psi_k}{\psi_k}^{\otimes 2}$ and $\sigma_- := \frac{2}{D}\sum_{k=D/2}^{D-1} \ketbra{\psi_k}{\psi_k}^{\otimes 2}$ (with squared-Pauli marginals $x := \frac{2}{D}\sum_{k=0}^{D/2-1}\indic{L_k}$ and $y := \frac{2}{D}\sum_{k=D/2}^{D-1}\indic{L_k}$). Both $x$ and $y$ lie inside the full Bell + Theorem~B convex polytope ($x, y \ge 0$, $x_0 = y_0 = 1$, $\widehat{x} = Dx$, $\widehat{y} = Dy$, $w_p(x), w_p(y) \ge 0$, and $\widehat{x^k}, \widehat{y^k} \ge 0$ for all $k$), yet satisfy
@@ -1341,28 +1386,36 @@ Let $m \ge 1$ ($D = 2^m$).
     \Jfunc_m(x, y) = 2 - \frac{1}{2D} < 2.
   \end{equation}
   Hence no $2$-copy convex relaxation (nor any Bell + Theorem~B polytope inequality) can prove $\Jfunc_m^* > 2$; genuine rank-$1$ purity ($\rho_\pm^2 = \rho_\pm$) is essential.
-  \item \textbf{Meta-Obstruction~\#12 ($t \le 8$ symmetric PPT, $3$-copy convolution, and degree-$\le 8$ minor barrier \tierB; fixed-$t \ge 12$ heuristic \tierC):} For $t \in \{4, 8\}$ and every $m \ge 6$ ($2D \ge 128 > 52 + 2\sqrt{574} \approx 99.92$), \Cref{prop:t8-witnesses} and \Cref{tab:gnw8-sdp} establish that the $t$-copy Clifford-invariant pseudo-state $y_H(2D) \in \mathrm{End}_{\Cl_{m+1}}(\Sym^t(\C^{2D}))$ is PSD on all cones ($\Sym^t$ and $\tau_1, \dots, \tau_{t/2}$). Slicing $y_H(2D)$ along qubit~$0$ ($c_{Z_0}^2 = (2D+1)^{-1}$) yields $C = 0$, $F_m(\phi_0) + F_m(\phi_1) = 6 - 4/D^2$, and hence
+  \item \textbf{Meta-Obstruction~\#12 ($t \le 8$ symmetric PPT, $3$-copy convolution, and degree-$\le 8$ minor barrier \tierB; fixed-$t \ge 12$ heuristic \tierC):} For $t \in \{4, 8\}$ and every $m \ge 6$ ($2D \ge 128 > 52 + 2\sqrt{574} \approx 99.92$), \Cref{prop:t8-witnesses} proves that the exact $R_8$-ideal $\tau_2, \tau_4$ witnesses turn PSD on the Clifford-invariant pseudo-state $y_H(2D) \in \mathrm{End}_{\Cl_{m+1}}(\Sym^8(\C^{2D}))$, while numerical eigensolver verification across $\Sym^8$ and $\tau_1, \dots, \tau_4$ (\Cref{tab:gnw8-sdp}) confirms simultaneous PSD feasibility of all five cones. On the Clifford-averaged $Z_0$-projective slice of $y_H(2D)$ (averaging over $w_0 = \frac{1 \pm (2D+1)^{-1/2}}{2}$, where $\mathbb{E}[w_0^a w_1^b] = \frac{1}{2}(w_0^a w_1^b + w_1^a w_0^b)$ does not factor into independent normalized multi-copy marginals, and block-wise normalization gives $2 - \frac{4D+3}{2(D^2+4D+2)} < 2$), the unnormalized $4$-copy slicing functional equals $F_{m+1}(y_H(2D)) = \frac{4D}{2D+1} < 2$ identically with $\mathbb{E}[w_0^2 w_1^2 C] = \mathbb{E}[w_0^2 w_1^2 Q_{\mathrm{phase}}] = 0$; on a fixed-sign slice ($c_{Z_0}^2 = (2D+1)^{-1}$), one likewise has $C = 0$, $F_m(\phi_0) + F_m(\phi_1) = 6 - 4/D^2$, and
   \begin{equation}\label{eq:sliced-yH}
     \begin{aligned}
       \Jfunc_m\bigl(y_H(2D)_{\mathrm{slice}}\bigr) &= 2 - \frac{1}{2D^2} < 2,\\
       \left(1 - \frac{1}{\sqrt{2D+1}}\right)^{\!4}\Jfunc_m\bigl(y_H(2D)_{\mathrm{slice}}\bigr)
-      &\le F_{m+1}\bigl(y_H(2D)\bigr) = \frac{4D}{2D + 1} < 2
+      &\le F_{m+1}\bigl(y_H(2D)\bigr) = \frac{4D}{2D + 1} < 2.
     \end{aligned}
   \end{equation}
-  (equivalently, on the Clifford-averaged $Z_0$-projective slice of $y_H(2D)$, the unnormalized $4$-copy slicing functional equals $F_{m+1}(y_H(2D)) = \frac{4D}{2D+1} < 2$ identically, with $\mathbb{E}[w_0^2 w_1^2 C] = \mathbb{E}[w_0^2 w_1^2 Q_{\mathrm{phase}}] = 0$). Because $y_H(2D)$ lies in $\Sym^8(\C^{2D})$ with all partial transposes PSD, it automatically satisfies: (a)~every $t \le 8$ symmetric PPT / sum-of-squares / moment-matrix SDP relaxation; (b)~$3$-copy Clifford quantum convolution positivity $\rho^{\boxtimes 3} \succeq 0$~\cite{bu2023quantum,bu2025stabilizer,bu2026discrete}; and (c)~every polynomial degree-$\le 8$ wedge-product, minor, or rank-trace identity on $\Delta = \rho_+ - \rho_-$ (including $\Lambda^2(\rho_\pm) = 0$ and $\Lambda^3(\Delta) = 0$). Hence \textbf{no $t \le 8$ symmetric polynomial or PPT relaxation can prove $\liminf_{m\to\infty}\Jfunc_m^* > 2$} \tierB{}. Under the heuristic scaling $d_0(4m,2m) = \Theta(2^{4m})$ and conjectured large-$d$ full-cone PSD feasibility of $y_H(2D)$ for arbitrary fixed $t \ge 12$ (\Cref{thm:r4m-core}(iii)), the same barrier extends to every fixed copy number $t$ \tierC{}.
-  \item \textbf{Meta-Obstruction~\#13 (Semigroup entropy interpolation and Strassen asymptotic spectrum audit \tierB{} + \tierC):} (a)~Let $p_\pm(r) := c_r(\phi_\pm)^2/D$ and $q(r) := \abs{\bra{\phi_+}P_r\ket{\phi_-}}^2/D$ on $\F_2^{2m}$ ($N = D^2$), with Shannon entropy deficits $\Delta H(p) := \ln N - H_1(p) = \sum_r p(r)\ln(N p(r)) \ge 0$, $\Delta H_{\mathrm{self}} := \frac{1}{2}(\Delta H(p_+) + \Delta H(p_-))$, and $\Delta H_q := \Delta H(q)$. Under the qubit-wise depolarizing semigroup $\mathcal{D}_t^{\otimes m}$, the half-MUB polytope $(x, y)$ of~\eqref{eq:half-mub-bar} admits a valid classical flow with $\Delta H_{\mathrm{self}}(0) = \ln 2$ and $\Delta H_q(t) \equiv 0$, while on pure states the equal-weight Shannon deficit $\min(\Delta H_{\mathrm{self}} + \Delta H_q)$ drops strictly below the classical polytope value $\ln 2 \approx 0.6931$ ($0.5238$ at $m=2$, $0.3137$ at $m=3$, $0.5520$ at $m=4$; \lean{scripts/\allowbreak indefinite\_spread\_and\_entropy\_audit.c}, \tierC), and quantum von Neumann entropy has infinite slope $\sim t\ln(1/t)$ at pure states $t = 0$. (b)~Strassen's asymptotic spectrum~\cite{strassen1988asymptotic} extracts multiplicative tensor-power rates $\lim_{k\to\infty}\Phi(T^{\otimes k})^{1/k}$ (equivalently logarithmic rates $\lim_{k\to\infty}\frac{1}{k}\ln\Phi(T^{\otimes k})$) and erases $O(1)$ constant factors, whereas $F_n^*, \Jfunc_m^* \in [2, 4]$ have trivial multiplicative rate~$1$ (logarithmic rate~$0$).
+  Because $y_H(2D) \in \Sym^8(\C^{2D})$ has all partial transposes PSD, it automatically satisfies: (a)~every $t \le 8$ symmetric PPT / sum-of-squares / moment-matrix SDP relaxation; (b)~$3$-copy Clifford quantum convolution positivity $\rho^{\boxtimes 3} \succeq 0$~\cite{bu2023quantum,bu2025stabilizer,bu2026discrete}; and (c)~every polynomial degree-$\le 8$ wedge-product, minor, or rank-trace identity on $\Delta = \rho_+ - \rho_-$ (including $\Lambda^2(\rho_\pm) = 0$ and $\Lambda^3(\Delta) = 0$). Hence \textbf{no $t \le 8$ symmetric polynomial or PPT relaxation can prove $\liminf_{n\to\infty} F_n^* > 2$} (nor close $\liminf_{m\to\infty}\Jfunc_m^* > 2$ via any certificate lifting homogeneously to $F_{m+1}$, whereas ruling out an independent normalized two-state $(\rho_+,\rho_-)$ $t = 8$ PPT relaxation requires the $Z_0$-symmetry-broken fixed-sign pseudo-state) \tierB{}. Under the heuristic scaling $d_0(4m,2m) = \Theta(2^{4m})$ and conjectured large-$d$ full-cone PSD feasibility of $y_H(2D)$ for arbitrary fixed $t \ge 12$ (\Cref{thm:r4m-core}(iii)), the same barrier extends to every fixed copy number $t$ \tierC{}.
+  \item \textbf{Meta-Obstruction~\#13 (Semigroup entropy interpolation and Strassen asymptotic spectrum audit \tierB{} + \tierC):} (a)~Let $p_\pm(r) := c_r(\phi_\pm)^2/D$ and $q(r) := \abs{\bra{\phi_+}P_r\ket{\phi_-}}^2/D$ on $\F_2^{2m}$ ($N = D^2$), with Shannon entropy deficits $\Delta H(p) := \ln N - H_1(p) = \sum_r p(r)\ln(N p(r)) \ge 0$, $\Delta H_{\mathrm{self}} := \frac{1}{2}(\Delta H(p_+) + \Delta H(p_-))$, and $\Delta H_q := \Delta H(q)$. Under the qubit-wise depolarizing semigroup $\mathcal{D}_t^{\otimes m}$, the half-MUB polytope $(x, y)$ of~\eqref{eq:half-mub-bar} admits a valid classical flow with $\Delta H_q(t) \equiv 0$ and exact initial deficit
+  \[
+    \Delta H_{\mathrm{self}}(0)
+    = \frac{1}{D}\ln D + \left(1 - \frac{1}{D}\right)\ln 2
+    = \ln 2 + \frac{\ln(D/2)}{D}
+    \xrightarrow{D\to\infty} \ln 2 \approx 0.6931
+  \]
+  (e.g., $\frac{5}{4}\ln 2 \approx 0.8664$ at $m = 2, 3$ and $\frac{19}{16}\ln 2 \approx 0.8231$ at $m = 4$), while on pure states the equal-weight Shannon deficit $\min(\Delta H_{\mathrm{self}} + \Delta H_q)$ drops strictly below even the asymptotic limit $\ln 2$ ($0.5238$ at $m=2$, $0.3137$ at $m=3$, $0.5520$ at $m=4$; \lean{scripts/\allowbreak indefinite\_spread\_and\_entropy\_audit.c}, \tierC), and quantum von Neumann entropy has infinite slope $\sim t\ln(1/t)$ at pure states $t = 0$. (b)~Strassen's asymptotic spectrum~\cite{strassen1988asymptotic} extracts multiplicative tensor-power rates $\lim_{k\to\infty}\Phi(T^{\otimes k})^{1/k}$ (equivalently logarithmic rates $\lim_{k\to\infty}\frac{1}{k}\ln\Phi(T^{\otimes k})$) and erases $O(1)$ constant factors, whereas $F_n^*, \Jfunc_m^* \in [2, 4]$ have trivial multiplicative rate~$1$ (logarithmic rate~$0$).
+  \item \textbf{Meta-Obstruction~\#14 (Rank-$2$ arrowhead disproof of unconstrained $\beta_m^* < 1$ and same-sign spike cancellation \tierB):} By \Cref{thm:arrowhead-disproof}, the explicit Boolean sign assignment $\tau^{\mathrm{arrow}}$~\eqref{eq:tau-arrow} yields $\beta(\tau^{\mathrm{arrow}}) = \sqrt{1 - \frac{D-2}{2(D^2-1)}} \to 1$ and bulk-eigenvalue fraction $\frac{D-2}{D(D^2-1)} = \Theta(4^{-m}) \to 0$ for every $m \ge 1$. Because its extreme eigenvectors cancel $\Theta(D)$ same-sign stabilizer spikes inside $\Delta = \ketbra{e_+}{e_+} - \ketbra{e_-}{e_-}$, no unconstrained Boolean bulk-eigenvalue floor $c_0 > 0$ or bound $\limsup_{m\to\infty}\beta_m^* < 1$ exists over all $\tau \in \{\pm 1\}^{D^2-1}$.
 \end{enumerate}
 \end{theorem}
 
-\Cref{tab:atlas} synthesizes all $13$ structural barriers resolved across \Cref{sec:contextuality,sec:barriers,sec:slicing,sec:frontier}, mapping precisely which paradigms are closed and where any genuine proof of $\liminf F_n^* > 2$ must operate.
+\Cref{tab:atlas} synthesizes all $14$ structural barriers resolved across \Cref{sec:contextuality,sec:barriers,sec:slicing,sec:frontier}, mapping precisely which paradigms are closed and where any genuine proof of $\liminf F_n^* > 2$ must operate.
 
 \begin{table}[htbp]
 \centering
-\caption{Complete $13$-barrier atlas of resolved dead ends and structural ceilings for proving $\liminf F_n^* > 2$ or $\limsup c_n^* < 2$.}\label{tab:atlas}
+\caption{Complete $14$-barrier atlas of resolved dead ends and structural ceilings for proving $\liminf F_n^* > 2$ or $\limsup c_n^* < 2$.}\label{tab:atlas}
 \smallskip
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.16}
+\renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\textwidth}{@{}rll>{\raggedright\arraybackslash}X@{}}
 \toprule
 \# & Paradigm / Mechanism & Tier & Exact Obstruction / Ceiling \\
@@ -1374,19 +1427,20 @@ Let $m \ge 1$ ($D = 2^m$).
 5 & Multi-block MUB/Kerdock ansatz for $F_n \to 2$ & C & Two-horned obstruction: few blocks blow up intra-block $F$; many blocks trigger cross-interference (\Cref{tab:3B-calib}) \\
 6 & Bulk $-3$ quantization \& flat $I_2 = 1$ stability & A/C & Bulk tracks $-\sqrt{d+1}$ in $\equiv 1\pmod 4$ steps ($-3 \to -7 \to -15$) and $I_2 \to 2$ (\Cref{prop:gauss-ipr}, \Cref{tab:sign-spectra}) \\
 7 & Heavy finite-$n$ certificate scaling & B & Finite DPLL / $381$-dim SDP certificates cannot cross $n \to \infty$ \\
-8 & General $t = 4m$ $R_{4m}$-ideal Clifford-PPT & A/B/C & $C_2 > 0$ permanently ($t \ge 16$, Tier~A/B), $p_0 \sim 2^{-4m^2}$ (Tier~B), empirical $d_0(4m,2m) = \Theta(2^{4m})$ (Tier~C; \Cref{thm:r4m-core}) \\
+8 & General $t = 4m$ $R_{4m}$-ideal Clifford-PPT & A/B/C & $C_2 > 0$ permanently ($t \ge 16$, Tier~A/B), $p_0 = 2^{-8m^2+O(m\log m)}$ (Tier~B), empirical $d_0(4m,2m) = \Theta(2^{4m})$ (Tier~C; \Cref{thm:r4m-core}) \\
 9 & Single-MUB WHT \& single-stab $4$th moment & B & Porter--Thomas moments $(1,2,6,24)$ feasible inside a single MUB; overlap $4$th moment $24 > 20$ gives zero gap \\
 10 & Naive Gowers-$U^3$ / $\tilde{\alpha}_n^*$ / integrality shortcuts & A/B & $3$-cube $\ell_1$ budget $\Theta(d) \gg 2$; $\tilde{\alpha}_n^*$ shares sparse-spike loophole; Galois/Fermat gives only $\mathrm{poly}(1/d)$ \\
 11 & Bell + Theorem~B polytope \& $2$-copy convex $\Jfunc_m$ & B & Half-MUB separable $2$-copy states attain $C = 0, \Jfunc_m = 2 - \frac{1}{2D} < 2$ (\Cref{thm:meta-obstructions}(i)) \\
-12 & $t \le 8$ symmetric PPT / SoS / $\rho^{\boxtimes 3}$ / minors (+ $t \ge 12$ ext.) & B/C & Sliced $y_H(2D) \in \Sym^8$ ($m \ge 6$) satisfies all $t \le 8$ PPT, $\rho^{\boxtimes 3} \succeq 0$, and degree-$\le 8$ minor bounds with $\Jfunc_m = 2 - \frac{1}{2D^2} < 2$ (Tier~B; $t \ge 12$ heuristic Tier~C; \Cref{thm:meta-obstructions}(ii)) \\
-13 & Depolarizing entropy / Strassen asymptotic spectrum & B/C & Equal-weight $\Delta H < \ln 2$; half-MUB satisfies $\mathcal{D}_t$; Strassen erases $O(1)$ constants (\Cref{thm:meta-obstructions}(iii)) \\
+12 & $t \le 8$ symmetric PPT / SoS / $\rho^{\boxtimes 3}$ / minors (+ $t \ge 12$ ext.) & B/C & Clifford-averaged $y_H(2D) \in \Sym^8$ ($m \ge 6$) has all $5$ cones PSD with $F_{m+1} = \frac{4D}{2D+1} < 2$ and fixed-sign slice $\Jfunc_m = 2 - \frac{1}{2D^2} < 2$ (Tier~B; $t \ge 12$ heuristic Tier~C; \Cref{thm:meta-obstructions}(ii)) \\
+13 & Depolarizing entropy / Strassen asymptotic spectrum & B/C & Equal-weight $\Delta H < \ln 2$; half-MUB satisfies $\mathcal{D}_t$ with $\Delta H_{\mathrm{self}}(0) = \ln 2 + \frac{\ln(D/2)}{D}$; Strassen erases $O(1)$ constants (\Cref{thm:meta-obstructions}(iii)) \\
+14 & Unconstrained Boolean bulk floor / $\beta_m^* < 1$ & B & Rank-$2$ arrowhead $S(\tau^{\mathrm{arrow}}) + I$ attains $\beta(\tau^{\mathrm{arrow}}) = \sqrt{1 - \frac{D-2}{2(D^2-1)}} \to 1$ and bulk fraction $\frac{D-2}{D(D^2-1)} \to 0$ via same-sign spike cancellation (\Cref{thm:arrowhead-disproof}, \Cref{thm:meta-obstructions}(iv)) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Four sharp cross-disciplinary open conjectures \texorpdfstring{\tierC}{[Tier C]}}\label{sec:conjectures}
+\subsection{Three surviving sharp cross-disciplinary open conjectures \texorpdfstring{\tierC}{[Tier C]}}\label{sec:conjectures}
 
-Meta-Obstructions~\#1--\#13 sharply narrow where a complete proof of $\liminf F_n^* > 2$ can live: any such proof must deploy genuinely non-polynomial ($\ell_\infty$ / $\sgn$ / rank-$1$ / entropic / additive-combinatorial) tools. Our theory distills the open frontier into four self-contained conjectures.
+Meta-Obstructions~\#1--\#14 sharply narrow where a complete proof of $\liminf F_n^* > 2$ can live: in addition to ruling out all $2$-copy convex, $t \le 8$ symmetric PPT/SoS/convolution, and semigroup/Strassen relaxations, \Cref{thm:arrowhead-disproof} (Meta-Obstruction~\#14) rigorously closes the unconstrained Boolean indefinite-spread route $\limsup \beta_m^* < 1$. Any complete proof must therefore deploy genuinely non-polynomial ($\ell_\infty$ / rank-$1$ / harmonic-analytic / additive-combinatorial) tools that prevent same-sign spike cancellation. Our theory distills the remaining open frontier into three self-contained conjectures.
 
 \begin{conjecture}[Unified $\Lambda$-Disjointness Trade-Off on $\F_2^m$]\label{conj:lambda}
 There exists a universal dimension-independent constant $\kappa > 0$ such that every pair of $m$-qubit unit states $\phi_+, \phi_- \in (\C^2)^{\otimes m}$ satisfies
@@ -1410,17 +1464,6 @@ where $\Lambda(\phi_+, \phi_-)$ is the unified Clifford-invariant peak parameter
 \end{conjecture}
 
 \noindent\emph{Connections:} Part~(a) asks for a classification of cyclically shifted outer-product flat-DFT (ZAC/CAZAC) matrices directly linking Bj\"orck's and Haagerup's cyclic $p$-roots~\cite{bjorck1990functions,haagerup1997orthogonal,haagerup2008cyclic} with Tao's Chebotarev uncertainty principle on $\Z_p$~\cite{tao2005uncertainty} (empirically verified $170/170$ times across $D = 2..32$ with zero stabilizer-free counterexamples). By \Cref{rem:referee-three}(c), proving Part~(b) for $G = \F_2^m$ (or for all finite abelian groups) unconditionally resolves $\liminf F_n^* > 2$.
-
-\begin{conjecture}[Boolean Pauli-Sign Bulk-Eigenvalue Floor and Indefinite Spread]\label{conj:beta}
-Let $S(\tau) = \sum_{r \in \F_2^{2m}\setminus\{0\}} \tau_r P_r$ ($\tau \in \{\pm 1\}^{D^2-1}$, $T_2 = D(D^2 - 1)$). There exists a universal constant $c_0 > 0$ such that for all sufficiently large $m$ and every Boolean sign assignment $\tau$,
-\begin{equation}\label{eq:conj-beta}
-  \frac{1}{T_2}\sum_{j=2}^{D-1} \lambda_j\bigl(S(\tau)\bigr)^2 \ge c_0
-  \qquad\Longrightarrow\qquad
-  \limsup_{m \to \infty} \beta_m^* < 1.
-\end{equation}
-\end{conjecture}
-
-\noindent\emph{Closure interface:} Since $\beta(\tau)^2 = 1 - \frac{1}{T_2}\sum_{j=2}^{D-1}\lambda_j(S(\tau))^2 - \frac{(\lambda_1 + \lambda_D)^2}{2T_2}$, the right-hand inequality $\limsup_{m\to\infty}\beta_m^* < 1$ is strictly weaker than a pure bulk floor (for example, a Hoggar-type spectrum has vanishing bulk fraction $\frac{D-2}{D(D-1)} \to 0$ yet $\beta \to 1/\sqrt{2} < 1$), and already suffices via \Cref{thm:indefinite-spread}(ii) to imply $\liminf_{m\to\infty}\Jfunc_m^* > 2$ and $\liminf_{n\to\infty} F_n^* > 2$ (while the left-hand bulk floor closes directly inside Lean~4 via \lean{twoState\_indefiniteSpread\_ge} and \lean{twoState\_indefiniteSpread\_le\_of\_bulkFloor}), escaping Dead End~\#12 via the non-polynomial sign operator $\tau_r = \sgn(c_r^+ - c_r^-)$ and avoiding the sparse-spike loophole of Path~3B.
 
 \begin{conjecture}[Characteristic-$2$ Phase-State Constant Gap --- Coupling $\norm{f^2}_{U^2}$ with $\norm{f}_{U^3}$]\label{conj:phase-gap}
 There exists a universal constant $\delta_0 > 0$ such that for every $n \ge 3$ and every unimodular function $f : \F_2^n \to \Uone$, the phase state $\ket{\psi_f} = 2^{-n/2}\sum_{x\in\F_2^n} f(x)\ket{x}$ satisfies

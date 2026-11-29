@@ -259,19 +259,60 @@ static void extreme_eigs_fast(const double complex *S, int D,
 
 /* ==================== EXP 1A: F_2^m beta_m* & alpha_m* ==================== */
 static void run_exp1_f2(void) {
-    printf("=== EXP 1A: F_2^m Indefinite (1,1) Spread beta_m* vs 1-state alpha_m* ===\n");
-    printf("  m   D  |   beta_m*  (lam1/s, -lamD/s)  bulk_frac  Tr(S^4)/T2^2 |  J(e+,e-)    C(e+,e-)  F+/F-      |  alpha_m*\n");
-    printf("---------+-------------------------------------------------------+------------------------------------+----------\n");
+    printf("=== EXP 1A: F_2^m Indefinite (1,1) Spread beta_m* (Exact Rank-2 Arrowhead + Local Search) vs 1-state alpha_m* ===\n");
+    printf("  m   D  | beta_arrow  bulk_arrow  J_arrow  C_arrow | beta_rand   bulk_rand  | best_beta*  best_bulk  Tr(S^4)/T2^2 |  alpha_m*\n");
+    printf("---------+------------------------------------------+------------------------+--------------------------------------+----------\n");
+    /* Store best lower-m Boolean sign operators (tau for beta_m*, sigma & state for alpha_m*)
+     * so higher m can also test explicit tensor-product seeds:
+     *   S_{m1+m2}(tau) = (I_{D1} + S_{m1}(sigma_1)) (x) S_{m2}(tau_2) + S_{m1}(sigma_1) (x) I_{D2}. */
+    static double saved_tau[7][4096];
+    static double saved_sig[7][4096];
+    static double complex saved_alpha_psi[7][64];
+
     for (int m = 1; m <= 6; m++) {
         int D = 1 << m;
         double T2 = (double)D * (D * D - 1);
         double norm_beta = sqrt(2.0 * T2);
-        double norm_half = sqrt(0.5 * T2);
         double norm_alpha = sqrt(T2);
 
-        double best_beta = 0.0, best_l1 = 0.0, best_lD = 0.0;
+        /* 1. Exact Rank-2 Arrowhead Boolean operator tau^arrow (Theorem 5.9 / Meta-Obstruction #14):
+         *    tau_{0,b} = +1 (b != 0), tau_{a,b} = Re((1-i) i^{a.b}) = (-1)^{floor((a.b mod 4)/2)} (a != 0).
+         *    S(tau^arrow) + I has exact rank 2 with spectrum (D/2)(1 +- sqrt(2D-1)) and 0 (x(D-2)). */
+        double tau_arr[4096];
+        tau_arr[0] = 0.0;
+        for (int a = 0; a < D; a++) {
+            for (int b = 0; b < D; b++) {
+                if (a == 0 && b == 0) continue;
+                int ab = __builtin_popcount(a & b) & 3;
+                tau_arr[a * D + b] = (a == 0) ? 1.0 : ((ab <= 1) ? 1.0 : -1.0);
+            }
+        }
+        double complex S_arr[64 * 64], V_arr[64 * 64], ep_arr[64], em_arr[64];
+        double ev_arr[64], c1_arr[4096], c2_arr[4096];
+        build_S_f2(tau_arr, S_arr, D);
+        hermitian_eigen(S_arr, D, ev_arr, V_arr);
+        double beta_arr = (ev_arr[0] - ev_arr[D - 1]) / norm_beta;
+        double bulk_arr = 0.0, tr4_arr = 0.0;
+        for (int j = 0; j < D; j++) {
+            tr4_arr += pow(ev_arr[j], 4);
+            if (j >= 1 && j <= D - 2) bulk_arr += ev_arr[j] * ev_arr[j];
+        }
+        for (int i = 0; i < D; i++) { ep_arr[i] = V_arr[i * D + 0]; em_arr[i] = V_arr[i * D + (D - 1)]; }
+        pauli_expect_f2(ep_arr, c1_arr, D);
+        pauli_expect_f2(em_arr, c2_arr, D);
+        double F1_arr = 0, F2_arr = 0, G_arr = 0;
+        for (int r = 0; r < D * D; r++) {
+            F1_arr += pow(c1_arr[r], 4); F2_arr += pow(c2_arr[r], 4);
+            G_arr += c1_arr[r]*c1_arr[r]*c2_arr[r]*c2_arr[r];
+        }
+        double J_arr = (F1_arr + F2_arr) / 8.0 + 1.25 * G_arr;
+
+        /* 2. Random-initialization alternating maximization (measures diffuse-basin local max) */
+        double best_rand = 0.0;
+        double rand_tau[4096];
+        double best_beta = beta_arr;
         double best_tau[4096];
-        double complex best_p1[64], best_p2[64];
+        memcpy(best_tau, tau_arr, sizeof(double) * D * D);
 
         int trials = (m <= 3) ? 120 : (m == 4) ? 60 : (m == 5) ? 30 : 12;
         for (int tr = 0; tr < trials; tr++) {
@@ -301,41 +342,83 @@ static void run_exp1_f2(void) {
                 double l1, lD;
                 extreme_eigs_fast(S, D, &l1, p1, &lD, p2);
                 double beta = (l1 - lD) / norm_beta;
+                if (beta > best_rand) {
+                    best_rand = beta;
+                    memcpy(rand_tau, tau, sizeof(double) * D * D);
+                }
                 if (beta > best_beta) {
-                    best_beta = beta; best_l1 = l1; best_lD = lD;
+                    best_beta = beta;
                     memcpy(best_tau, tau, sizeof(double) * D * D);
-                    memcpy(best_p1, p1, sizeof(double complex) * D);
-                    memcpy(best_p2, p2, sizeof(double complex) * D);
                 }
                 if (fabs(beta - prev) < 1e-10 && it > 3) break;
                 prev = beta;
             }
         }
-        /* Exact spectrum of best_tau */
+        /* Exact spectrum of random-basin best */
+        double complex S_rnd[64 * 64], V_rnd[64 * 64];
+        double ev_rnd[64];
+        build_S_f2(rand_tau, S_rnd, D);
+        hermitian_eigen(S_rnd, D, ev_rnd, V_rnd);
+        best_rand = (ev_rnd[0] - ev_rnd[D - 1]) / norm_beta;
+        double bulk_rnd = 0.0;
+        for (int j = 1; j <= D - 2; j++) bulk_rnd += ev_rnd[j] * ev_rnd[j];
+
+        /* 3. Explicit tensor-product Boolean seeds: S_{m1+m2} = (I + S_{m1}(sig)) (x) S_{m2}(tau) + S_{m1}(sig) (x) I */
+        for (int m1 = 1; m1 < m; m1++) {
+            int m2 = m - m1;
+            int D1 = 1 << m1, D2 = 1 << m2;
+            double tau[4096], c1[4096], c2[4096];
+            double complex S[64 * 64], V[64 * 64], p1[64], p2[64];
+            double evals[64];
+            memset(tau, 0, sizeof(double) * D * D);
+            for (int a1 = 0; a1 < D1; a1++)
+              for (int b1 = 0; b1 < D1; b1++)
+                for (int a2 = 0; a2 < D2; a2++)
+                  for (int b2 = 0; b2 < D2; b2++) {
+                      int a = (a1 << m2) | a2;
+                      int b = (b1 << m2) | b2;
+                      int idx1 = a1 * D1 + b1, idx2 = a2 * D2 + b2;
+                      if (idx1 == 0 && idx2 == 0) tau[0] = 0.0;
+                      else if (idx1 == 0) tau[a * D + b] = saved_tau[m2][idx2];
+                      else if (idx2 == 0) tau[a * D + b] = saved_sig[m1][idx1];
+                      else tau[a * D + b] = saved_sig[m1][idx1] * saved_tau[m2][idx2];
+                  }
+            double prev = -1.0;
+            for (int it = 0; it < 20; it++) {
+                build_S_f2(tau, S, D);
+                hermitian_eigen(S, D, evals, V);
+                double beta = (evals[0] - evals[D - 1]) / norm_beta;
+                for (int i = 0; i < D; i++) { p1[i] = V[i * D + 0]; p2[i] = V[i * D + (D - 1)]; }
+                if (beta > best_beta) {
+                    best_beta = beta;
+                    memcpy(best_tau, tau, sizeof(double) * D * D);
+                }
+                if (fabs(beta - prev) < 1e-10 && it > 2) break;
+                prev = beta;
+                pauli_expect_f2(p1, c1, D);
+                pauli_expect_f2(p2, c2, D);
+                tau[0] = 0.0;
+                for (int r = 1; r < D * D; r++) tau[r] = (c1[r] - c2[r] >= 0.0) ? 1.0 : -1.0;
+            }
+        }
+        memcpy(saved_tau[m], best_tau, sizeof(double) * D * D);
+
+        /* Exact spectrum of overall best_tau */
         double complex S_best[64 * 64], V[64 * 64];
         double evals[64];
         build_S_f2(best_tau, S_best, D);
         hermitian_eigen(S_best, D, evals, V);
+        best_beta = (evals[0] - evals[D - 1]) / norm_beta;
         double bulk = 0.0, tr4 = 0.0;
         for (int j = 0; j < D; j++) {
             tr4 += evals[j]*evals[j]*evals[j]*evals[j];
             if (j >= 1 && j <= D - 2) bulk += evals[j]*evals[j];
         }
-        /* Compute J, C, F+, F- for the exact extreme eigenvectors (e+, e-) */
-        double c1[4096], c2[4096];
-        for (int i = 0; i < D; i++) { best_p1[i] = V[i * D + 0]; best_p2[i] = V[i * D + (D - 1)]; }
-        pauli_expect_f2(best_p1, c1, D);
-        pauli_expect_f2(best_p2, c2, D);
-        double F1 = 0, F2 = 0, G = 0;
-        for (int r = 0; r < D * D; r++) {
-            F1 += c1[r]*c1[r]*c1[r]*c1[r];
-            F2 += c2[r]*c2[r]*c2[r]*c2[r];
-            G += c1[r]*c1[r]*c2[r]*c2[r];
-        }
-        double J = (F1 + F2) / 8.0 + 1.25 * G;
 
-        /* Also run 1-state alpha_m* alternating max for direct side-by-side comparison */
+        /* 4. 1-state alpha_m* alternating max + tensor seeds (e.g. |Hoggar>^{x2} at m=6) */
         double best_alpha = 0.0;
+        double best_sig[4096];
+        double complex best_apsi[64];
         for (int tr = 0; tr < trials; tr++) {
             double complex p1[64], dummy[64];
             random_unit_state(p1, D);
@@ -351,14 +434,57 @@ static void run_exp1_f2(void) {
                 double l1, lD;
                 extreme_eigs_fast(S, D, &l1, p1, &lD, dummy);
                 double a = l1 / norm_alpha;
-                if (a > best_alpha) best_alpha = a;
+                if (a > best_alpha) {
+                    best_alpha = a;
+                    memcpy(best_sig, sig, sizeof(double) * D * D);
+                    memcpy(best_apsi, p1, sizeof(double complex) * D);
+                }
                 if (fabs(a - prev) < 1e-10 && it > 3) break;
                 prev = a;
             }
         }
-        printf("  %d  %2d  |  %.6f  (%.4f, %.4f)   %.5f     %.5f     |  %.5f   %.5f  %.2f/%.2f  |  %.6f\n",
-               m, D, best_beta, evals[0]/norm_half, -evals[D-1]/norm_half,
-               bulk / T2, tr4 / (T2 * T2), J, G - 1.0, F1, F2, best_alpha);
+        for (int m1 = 1; m1 < m; m1++) {
+            int m2 = m - m1;
+            int D1 = 1 << m1, D2 = 1 << m2;
+            double complex p1[64], S[64 * 64], Va[64 * 64];
+            double c1a[4096], sig[4096], ev[64];
+            for (int x1 = 0; x1 < D1; x1++)
+              for (int x2 = 0; x2 < D2; x2++)
+                p1[(x1 << m2) | x2] = saved_alpha_psi[m1][x1] * saved_alpha_psi[m2][x2];
+            double prev = -1.0;
+            for (int it = 0; it < 20; it++) {
+                pauli_expect_f2(p1, c1a, D);
+                double l1_state = 0.0;
+                sig[0] = 0.0;
+                for (int r = 1; r < D * D; r++) {
+                    l1_state += fabs(c1a[r]);
+                    sig[r] = (c1a[r] >= 0.0) ? 1.0 : -1.0;
+                }
+                double a_st = l1_state / norm_alpha;
+                if (a_st > best_alpha) {
+                    best_alpha = a_st;
+                    memcpy(best_sig, sig, sizeof(double) * D * D);
+                    memcpy(best_apsi, p1, sizeof(double complex) * D);
+                }
+                build_S_f2(sig, S, D);
+                hermitian_eigen(S, D, ev, Va);
+                for (int i = 0; i < D; i++) p1[i] = Va[i * D + 0];
+                double a = ev[0] / norm_alpha;
+                if (a > best_alpha) {
+                    best_alpha = a;
+                    memcpy(best_sig, sig, sizeof(double) * D * D);
+                    memcpy(best_apsi, p1, sizeof(double complex) * D);
+                }
+                if (fabs(a - prev) < 1e-10 && it > 2) break;
+                prev = a;
+            }
+        }
+        memcpy(saved_sig[m], best_sig, sizeof(double) * D * D);
+        memcpy(saved_alpha_psi[m], best_apsi, sizeof(double complex) * D);
+        printf("  %d  %2d  |  %.6f   %.6f   %6.3f   %6.3f  |  %.6f   %.5f  |   %.6f   %.6f    %.5f     |  %.6f\n",
+               m, D, beta_arr, bulk_arr / T2, J_arr, G_arr - 1.0,
+               best_rand, bulk_rnd / T2,
+               best_beta, bulk / T2, tr4 / (T2 * T2), best_alpha);
     }
     printf("\n");
 }
@@ -563,7 +689,7 @@ static void flow_probe_f2(const double complex *p1, const double complex *p2, in
 /* Simple finite-diff / coordinate gradient optimizer for entropic objective on F_2^m */
 static void run_exp2_entropy(void) {
     printf("=== EXP 2: OpenAI EPnI — Shannon Entropy Deficits & Qubit Depolarizing Flow (F_2^m) ===\n");
-    printf("  Reference: Half-MUB classical polytope has dH_self = ln(2) = 0.6931, dH_q = 0.0000 (sum = 0.6931)\n");
+    printf("  Reference: Half-MUB classical polytope has dH_self = ln(2) + ln(D/2)/D -> ln(2) = 0.6931, dH_q = 0.0000\n");
     printf("  Reference: Haar independent pair on F_2^m has dH_self ~ 0.7296, dH_q ~ 0.4228 (sum ~ 1.1524)\n");
     printf("  m   D  |  min (dH_self + 1*dH_q)  [self, cross, J, C]  |  min (dH_self + 5*dH_q)  [self, cross, J, C]\n");
     printf("---------+-----------------------------------------------+-----------------------------------------------\n");

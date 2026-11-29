@@ -38,7 +38,7 @@ gcc -O3 -fopenmp scripts/<name>.c -o /tmp/<name> -lm && OMP_NUM_THREADS=8 /tmp/<
 | `Zp_anatomy_and_Lambda_m6.c` | No | §5.5 & §6.1, Table 10 | Prime $\mathbb{Z}_5, \mathbb{Z}_7, \mathbb{Z}_{11}$ minimizer anatomy and $m = 6$ $\Lambda \le \tau$ stress test |
 | `singer_torus_Zp.c` | No | §6.1, Table 13 | Exact $SL(2, \mathbb{F}_p)$ Weil-representation Singer-torus eigenstates ($p = 5..97$, $\mathcal{J} \to 3.0$, $p = 7$ global optimum) |
 | `verify_real_sic_and_subspace.c` | No | §3.3 & §5.2, Table 2 | $m = 4$ 135-point Real Pauli-SIC ($F_4 = 8/3$), real-state minima ($m = 5, 6$), and Theorem 17.5 subspace/coset identity checks |
-| `indefinite_spread_and_entropy_audit.c` | No | §5.5 & §6.2, Table 11 | Indefinite $(1,1)$-spread $\beta_m^*$ ($\mathbb{F}_2^m$ and $\mathbb{Z}_p$), `bulk_frac`, and Shannon entropy deficit / depolarizing-flow audit |
+| `indefinite_spread_and_entropy_audit.c` | No | §5.4–5.5 & §6.2, Table 11 | Exact rank-$2$ arrowhead $\tau^{\mathrm{arrow}}$ ($\beta_m^* \to 1$), diffuse-basin local search, tensor-seeded $\alpha_m^*$ ($\mathbb{F}_2^m$ and $\mathbb{Z}_p$), and Shannon entropy deficit / depolarizing-flow audit |
 
 ## Python Utilities
 
