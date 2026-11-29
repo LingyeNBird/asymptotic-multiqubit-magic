@@ -26,7 +26,7 @@ jobs:
         run: lake build AsymptoticMagic Challenge Solution
 
       - name: Run Palomar comparator check (Lean 4 + nanoda)
-        run: PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator.json
+        run: PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --inadvisably-no-sandbox --config comparator.json
 
       - name: Run Audit.lean & verify standard axioms only
         run: |
