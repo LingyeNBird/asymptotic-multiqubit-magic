@@ -603,7 +603,7 @@ For an even-$n = 2m$ ($d = 4^m$) Pauli-MUB fiducial in a stabilizer basis where 
   R + i I := d \cdot 2^m\,\psi(x)\overline{\psi(0)} = \sum_{b \in \F_2^n} \bigl(2^m c_{x,b}(\psi)\bigr)(-i)^{x\cdot b} \in \Zi,
   \qquad R^2 + I^2 = (2^m)^2 = 4^m.
 \]
-\Cref{thm:char2-suite}(v) immediately forces $R + i I \in \{\pm 2^m, \pm i 2^m\}$, hence $\psi(x)/\psi(0) \in \{\pm 1, \pm i\}$ ($\Z_4$-phase rigidity); combined with $E_{\mathrm{amp}} = \MUB_n - \Welch_n$, this forces $E_K = E_H = 0$ (so $f^2 \in \{\pm 1\}$ is a real bent function), while the resulting impossibility $E_H > 0$ (in particular at $n = 4$ and for all $n \ge 3$) is proved in Paper~2~\cite{ye2026mub}.
+\Cref{thm:char2-suite}(v) immediately forces $R + i I \in \{\pm 2^m, \pm i 2^m\}$, hence $f(x) := \psi(x)/\psi(0) \in \{\pm 1, \pm i\}$ ($\Z_4$-phase rigidity); combined with $E_{\mathrm{amp}} = \MUB_n - \Welch_n$, this forces $E_K = E_H = 0$ (so $f^2 \in \{\pm 1\}$ is a real bent function), while the resulting impossibility $E_H > 0$ (in particular at $n = 4$ and for all $n \ge 3$) is proved in Paper~2~\cite{ye2026mub}.
 \end{remark}
 
 \paragraph{Empirical diagnostics and why Gowers-$U^3$ / Path~3B stall before $O(1)$ \tierC.}
@@ -1018,10 +1018,11 @@ For $r = (a, b) \in \F_2^{4k}$, in the $a_1 = 0$ sector ($\{I, Z\}\otimes P_r$) 
 
 A fourth general-$m$ reduction couples $\Jfunc_m$ to the worst-case spectral diameter of Boolean Pauli-sign operators $S(\tau) := \sum_{r \in \F_2^{2m}\setminus\{0\}} \tau_r P_r$ ($\tau_r \in \{\pm 1\}$). Define the normalized $(1,1)$-inertia spread
 \begin{equation}\label{eq:betam-def}
-  \beta_m^* := \max_{\tau \in \{\pm 1\}^{D^2 - 1}} \frac{\lambda_1(S(\tau)) - \lambda_D(S(\tau))}{\sqrt{2 T_2}} \in [0, 1],
+  \beta(\tau) := \frac{\lambda_1(S(\tau)) - \lambda_D(S(\tau))}{\sqrt{2 T_2}} \in [0, 1],
+  \qquad \beta_m^* := \max_{\tau \in \{\pm 1\}^{D^2 - 1}} \beta(\tau),
   \qquad T_2 := D(D^2 - 1),
 \end{equation}
-where $\lambda_1 \ge \dots \ge \lambda_D$ are the eigenvalues of $S(\tau)$. Because $\Tr(S(\tau)) = 0$ and $\sum_{j=1}^D \lambda_j^2 = T_2$, Cauchy--Schwarz gives $(\lambda_1 - \lambda_D)^2 \le 2(\lambda_1^2 + \lambda_D^2) = 2(T_2 - \sum_{j=2}^{D-1} \lambda_j^2) \le 2 T_2$, so $\beta_m^* \le 1$ with equality if and only if $S(\tau)$ has rank~$2$ (zero bulk eigenvalues).
+where $\lambda_1 \ge \dots \ge \lambda_D$ are the eigenvalues of $S(\tau)$. Because $\Tr(S(\tau)) = 0$ and $\sum_{j=1}^D \lambda_j^2 = T_2$, Cauchy--Schwarz gives $(\lambda_1 - \lambda_D)^2 \le 2(\lambda_1^2 + \lambda_D^2) = 2(T_2 - \sum_{j=2}^{D-1} \lambda_j^2) \le 2 T_2$, so $\beta(\tau) \le \beta_m^* \le 1$ with equality if and only if $S(\tau)$ has rank~$2$ (zero bulk eigenvalues).
 
 \begin{theorem}[Conditional Indefinite $(1,1)$-Spread Reduction --- Dual Precision \tierA{} + \tierB]\label{thm:indefinite-spread}
 Let $m \ge 1$ ($D = 2^m$, $T_2 = D(D^2-1)$) and let $\phi_1, \phi_2 \in (\C^2)^{\otimes m}$ be unit states with $F_j := F_m(\phi_j)$, $C := C(\phi_1, \phi_2)$, $\gamma := \abs{\braket{\phi_1}{\phi_2}}$, and
@@ -1039,13 +1040,13 @@ Let $m \ge 1$ ($D = 2^m$, $T_2 = D(D^2-1)$) and let $\phi_1, \phi_2 \in (\C^2)^{
     \bigl(\expval{e_1}{S(\tau)} - \expval{e_2}{S(\tau)}\bigr)^2 \le 2(1 - c_0) T_2
   \end{equation}
   (\lean{twoState\_indefiniteSpread\_le\_of\_bulkFloor}).
-  \item \textbf{Diagonalized analytic refinement (numerator $4(1 - \gamma^2)^2$) \tierB:} Diagonalizing the rank-$2$ indefinite difference operator $\Delta := \ketbra{\phi_1}{\phi_1} - \ketbra{\phi_2}{\phi_2}$ (whose exact spectrum is $+\sqrt{1-\gamma^2}$, $-\sqrt{1-\gamma^2}$, and $0$ with multiplicity $D - 2$) strengthens~\eqref{eq:thm18-lean} by one factor of $(1 - \gamma^2)^{-1}$ against the full spectral spread $\beta_m^*$:
+  \item \textbf{Diagonalized analytic refinement (numerator $4(1 - \gamma^2)^2$) \tierB:} Diagonalizing the rank-$2$ indefinite difference operator $\Delta := \ketbra{\phi_1}{\phi_1} - \ketbra{\phi_2}{\phi_2}$ (whose exact spectrum is $+\sqrt{1-\gamma^2}$, $-\sqrt{1-\gamma^2}$, and $0$ with multiplicity $D - 2$) strengthens~\eqref{eq:thm18-lean} by one factor of $(1 - \gamma^2)^{-1}$ against the spectral spread $\beta(\tau)$:
   \begin{equation}\label{eq:thm18-prose}
-    (\beta_m^*)^2 \;\ge\; \frac{D^2}{D^2 - 1}\,\frac{4(1 - \gamma^2)^2}{\sum_{r\neq 0}(c_r(\phi_1) - c_r(\phi_2))^4}
+    (\beta_m^*)^2 \;\ge\; \beta(\tau)^2 \;\ge\; \frac{D^2}{D^2 - 1}\,\frac{4(1 - \gamma^2)^2}{\sum_{r\neq 0}(c_r(\phi_1) - c_r(\phi_2))^4}
     \;\ge\; \frac{D^2}{D^2 - 1}\,\frac{4(1 - \gamma^2)^2}{M_4(\phi_1, \phi_2)}.
   \end{equation}
 \end{enumerate}
-In both versions, whenever $\Jfunc_m(\phi_1, \phi_2) \to 2$, \Cref{thm:slicing-core}(i) forces $C \to 0$, $F_1 + F_2 \to 6$, and $\gamma^2 \le D^{-1} + \sqrt{C} \to 0$, driving the right-hand side to $4/4 = 1$. Hence any uniform bulk-eigenvalue floor $c_0 > 0$ (or $\limsup_{m\to\infty}\beta_m^* < 1$) on the sign operators $\tau_r = \sgn(c_r(\phi_1) - c_r(\phi_2))$ arising from near-disjoint low-magic pairs would unconditionally prove $\liminf_{m\to\infty}\Jfunc_m^* > 2$ and $\liminf_{n\to\infty} F_n^* > 2$.
+In both versions, whenever $\Jfunc_m(\phi_1, \phi_2) \to 2$, \Cref{thm:slicing-core}(i) forces $C \to 0$, $F_1 + F_2 \to 6$, and $\gamma^2 \le D^{-1} + \sqrt{C} \to 0$, driving the right-hand side to $4/4 = 1$. Hence any uniform bulk-eigenvalue floor $c_0 > 0$ (or $\limsup_{m\to\infty}\beta(\tau) < 1$) on the sign operators $\tau_r = \sgn(c_r(\phi_1) - c_r(\phi_2))$ arising from near-disjoint low-magic pairs would unconditionally prove $\liminf_{m\to\infty}\Jfunc_m^* > 2$ and $\liminf_{n\to\infty} F_n^* > 2$.
 \end{theorem}
 
 \begin{proof}[Comparison of the two proofs]
@@ -1055,7 +1056,7 @@ Let $u_r := \abs{c_r(\phi_1) - c_r(\phi_2)}$ ($r \neq 0$) and $\tau_r := \sgn(c_
 \]
 Dividing both sides by $2 T_2 = 2D(D^2 - 1)$ immediately yields the matrix-free Lean~4 identity~\eqref{eq:thm18-lean} with numerator $4(1 - \gamma^2)^3$ (avoiding any diagonalization of $\Delta$!). Conversely, writing the spectral decomposition $\Delta = \sqrt{1 - \gamma^2}(\ketbra{v_+}{v_+} - \ketbra{v_-}{v_-})$ for orthonormal eigenvectors $v_\pm$ gives
 \[
-  \sum_{r\neq 0} u_r = \sqrt{1 - \gamma^2}\bigl(\expval{v_+}{S(\tau)} - \expval{v_-}{S(\tau)}\bigr) \le \sqrt{1 - \gamma^2}\,\beta_m^*\sqrt{2T_2};
+  \sum_{r\neq 0} u_r = \sqrt{1 - \gamma^2}\bigl(\expval{v_+}{S(\tau)} - \expval{v_-}{S(\tau)}\bigr) \le \sqrt{1 - \gamma^2}\,\beta(\tau)\sqrt{2T_2};
 \]
 substituting this into H\"older's inequality cancels one factor of $(1 - \gamma^2)$ and yields~\eqref{eq:thm18-prose} with numerator $4(1 - \gamma^2)^2$.
 \end{proof}
