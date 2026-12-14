@@ -15,23 +15,27 @@ pure states `|ψ⟩ ∈ (ℂ²)^⊗n` using Mathlib alone and states the **40 he
 spanning all four pillars of the manuscript (paired with all 91 / 91 declarations audited in
 `Audit.lean`):
 
-1. **Pillar 1 — Exact Asymptotic Pauli Contextuality Scaling (Theorem 3.1, 6 theorems)**:
+1. **Pillar 1 — Exact Asymptotic Pauli Contextuality Scaling on `W(2n-1, 2)` and Elliptic Quadric
+   Spectral Upper Bound (Theorem 3.1, 6 theorems)**:
    - `frustPairs_ge_spectral`, `elliptic_frustPairs_ge_spectral`: universal spectral upper bounds
-     `1 - 2 ρₙ ≤ 2 √(2ⁿ + 1) / (2ⁿ + 2)` on `W(2n-1, 2)` (`n ≥ 2`) and every elliptic quadric
+     `1 - 2 ρₙ ≤ 2 √(2ⁿ + 1) / (2ⁿ + 2)` on `W(2n-1, 2)` (`n ≥ 2`) and on every elliptic quadric
      `Q⁻(2n-1, 2)` (`n ≥ 3`).
    - `avg_pauliExpect_z4Phase_eq_centralBinom`, `exists_signAssign_omega_inv_sqrt`: exact finite
      `ℤ₄`-phase central-binomial averaging identity and matching lower bound
-     `1 - 2 ρₙ(s) ≥ (1 / 7) 2⁻ⁿ/²` (`n ≥ 4`), establishing `1 - 2 ρₙ* = Θ(2⁻ⁿ/²)`.
+     `1 - 2 ρₙ(s) ≥ (1 / 7) 2⁻ⁿ/²` on `W(2n-1, 2)` (`n ≥ 4`), establishing two-sided scaling
+     `1 - 2 ρₙ* = Θ(2⁻ⁿ/²)` on `W(2n-1, 2)`.
    - `spikeSign_frust_gap_eq`, `spikeSign_strictly_suboptimal_asymptotic`: exact all-`n` spike
-     frustration gap `9 (d - 2) / ((d + 1)(d + 2)) = Θ(2⁻ⁿ)` and strict suboptimality for `n ≥ 12`.
+     frustration gap `9 (d - 2) / ((d + 1)(d + 2)) = Θ(2⁻ⁿ)` on `W(2n-1, 2)` and strict
+     suboptimality for `n ≥ 12`.
 2. **Pillar 2 — Quantitative Double Equivalence, Twin-Star Pauli-SIC Classifications, and LP /
    Arithmetic Barriers (Theorems 3.2–3.3, Propositions 4.1–4.2, 11 theorems)**:
    - `pauliMoment4_ge_of_contextuality_const`, `pauliAlpha_ge_of_pauliMoment4`,
      `exists_unit_state_pauliAlpha_ge_of_frustPairs`: complete quantitative double equivalence
      `liminf Fₙ* = 2 ⇒ limsup αₙ* = 1 ⇔ limsup cₙ* = 2`.
    - `no_pauli_sic_via_cubic_trace`, `pauliMoment4_real_state_ge`, `no_real_pauli_sic_all`:
-     unified three-line cubic-trace classifications of complex Pauli-SICs (`n ∈ {1, 3}`) and
-     real Pauli-SICs (`m ∈ {1, 4}`).
+     new three-line cubic-trace proof independently establishing Godsil–Roy's (2009) complex
+     Pauli-SIC non-existence (`n ∉ {1, 3}`), alongside the sharp real-state bound `3D/(D+2)` and
+     the new all-`m` real Pauli-SIC classification (`m ∉ {1, 4}`).
    - `sympWHT_qSIC_eq`, `sympWHT_qSIC_pow_nonneg`, `qSIC_moment4_eq_welch`: pure-`c_p²` /
      Bell-difference-sampling Delsarte LP barrier.
    - `signMat_add_id_half_gaussInt`, `compBasisIPR_sub_welch_sq_le`: Gaussian-integer congruence
@@ -45,17 +49,18 @@ spanning all four pillars of the manuscript (paired with all 91 / 91 declaration
      complex-symmetric `Σ = |ψ⟩⟨ψ*|` Parseval flatness and Takagi lower bound.
    - `pauliAlpha_pow_four_le_signMat_fourth`, `signMat_fourth_le_sq_of_alpha_bound`: exact
      quartic trace sandwich `(αₙ*)⁴ ≤ max_σ Tr(S(σ)⁴) / T₂² ≤ (αₙ*)²`.
-   - `int_sq_add_sq_eq_pow_four`: Fermat two-squares `ℤ₄`-rigidity core (`R² + I² = 4ᵐ`).
+   - `int_sq_add_sq_eq_pow_four`: elementary Fermat two-squares `ℤ₄`-rigidity core (`R² + I² = 4ᵐ`).
    - `orthProjCoeff_sum_eq_stabilizer_ratio`, `c2_cancellation_pos_ge_16`: universal `O^ε(2s, 2)`
-     stabilizer ratio and permanent `t = 4m ≥ 16` sign flip (using conservative Arf envelope
-     `2^{4m-3} - ε 2^{2m-1}`, implying `C₂^exact(4m, 2r) > 0`).
+     stabilizer ratio and permanent `t = 4m ≥ 16` sign flip for the exact `d⁻²` coefficient
+     `C₂^exact(4m, 2r) > 0` (exact Arf term `2^{4m-3} - ε 2^{2m-2}` for both `ε = (-1)^{m+r} = ±1`).
 4. **Pillar 4 — Pauli-Slicing Renormalization, Unconditional `17 / 8 > 2` Constant Gaps,
    Twisted Autocorrelation Identities, and Indefinite `(1, 1)`-Spread Reduction
    (Theorems 5.1, 5.2, 5.4, 5.8, 14 theorems)**:
    - `twoStateJ_ge_two_sub_inv_add_overlap`, `twoStateJ_eq_dual_symPauli`,
      `pauliMoment4_slicing_identity`, `pauliMoment4_ge_twoStateJ_universal`: exact `k = 1`
-     positive-definite slicing identity, complex-symmetric self-duality of `𝒥ₘ`, and universal
-     reduction `(1 - (2^{m+1} + 1)^{-1/2})⁴ 𝒥ₘ ≤ F_{m+1}`.
+     positive-definite `Z₀`-slicing identity, complex-symmetric self-duality of `𝒥ₘ`, and the
+     existential lower-bound reduction `∀ ψ, ∃ unit φ₀ φ₁, (1 - (2^{m+1} + 1)^{-1/2})⁴ 𝒥ₘ(φ₀, φ₁) ≤ F_{m+1}(ψ)`
+     (constructed in the proof via Clifford conjugation to `Z₀` and slicing).
    - `twoStateJ_ge_seventeen_eighths_of_real`, `twoStateJ_gt_two_of_real`,
      `twoStateJ_ge_seventeen_eighths_of_stabilizer`, `twoStateJ_gt_two_of_stabilizer`,
      `twoStateJ_ge_two_add_subspace_gap`, `twoStateJ_ge_of_k_stabilizers`: unconditional
@@ -283,14 +288,14 @@ noncomputable def orthProjCoeff (s : ℕ) (ε : ℤ) (d : ℝ) (j : ℕ) : ℝ :
   (-1 : ℝ) ^ j * (2 : ℝ) ^ (j * (j - 1) / 2) * orthSubspaceCount s ε j /
     ∏ i ∈ Finset.range j, (d + (2 : ℝ) ^ (2 * s - 2 - i))
 
-/-- Conservative Arf-envelope `d⁻²` coefficient `C₂(4m, 2r)` (using `2^{4m-3} - ε 2^{2m-1}`,
-    which strictly lower-bounds `C₂^exact(4m, 2r)` with `2^{4m-3} - ε 2^{2m-2}` for both `ε = ±1`). -/
+/-- Exact universal `d⁻²` asymptotic coefficient `C₂^exact(4m, 2r)` of `E_orth(4m, 2r; d) / p₀`
+    (with exact non-singular vector count `2^{4m-3} - ε 2^{2m-2}`, where `ε = (-1)^{m+r}`). -/
 noncomputable def c2Coeff (m r : ℕ) : ℝ :=
   let t : ℝ := 4 * (m : ℝ)
   let k : ℝ := 2 * (r : ℝ)
   let a : ℝ := t - k
   let ε : ℝ := (-1 : ℝ) ^ (m + r)
-  ((2 : ℝ) ^ (4 * m - 3) - ε * (2 : ℝ) ^ (2 * m - 1)) -
+  ((2 : ℝ) ^ (4 * m - 3) - ε * (2 : ℝ) ^ (2 * m - 2)) -
     a * (a - 1) / 2 - k * (k - 1) / 2 -
     (a * (a - 1) * (a - 2) * k + a * k * (k - 1) * (k - 2)) / 12 -
     a * k * (1 + (t - 2) * (t - 3) / 4)
@@ -535,8 +540,8 @@ theorem orthProjCoeff_sum_eq_stabilizer_ratio {s : ℕ} (hs : 1 ≤ s) {ε : ℤ
       ∏ i ∈ Finset.range (wittIdx s ε), ((d - (2 : ℝ) ^ i) / (d + (2 : ℝ) ^ (2 * s - 2 - i))) := by
   sorry
 
-/-- [26] Permanent `t = 4m ≥ 16` sign flip: `0 < c2Coeff m r` for all `m ≥ 4` and `1 ≤ r ≤ 2m - 1`
-    (conservative Arf envelope `2^{4m-3} - ε 2^{2m-1}`, implying `C₂^exact(4m, 2r) > 0`). -/
+/-- [26] Permanent `t = 4m ≥ 16` sign flip: `0 < c2Coeff m r = C₂^exact(4m, 2r)` for all `m ≥ 4`
+    and `1 ≤ r ≤ 2m - 1` (exact Arf term `2^{4m-3} - ε 2^{2m-2}` for both `ε = (-1)^{m+r} = ±1`). -/
 theorem c2_cancellation_pos_ge_16 {m r : ℕ} (hm : 4 ≤ m) (hr1 : 1 ≤ r) (hr2 : r ≤ 2 * m - 1) :
     0 < c2Coeff m r := by
   sorry
@@ -570,7 +575,9 @@ theorem pauliMoment4_slicing_identity {m : ℕ} {ψ : QState (m + 1)}
       8 * w₀ ^ 2 * w₁ ^ 2 * pauliCrossPhaseTerm φ₀ φ₁ := by
   sorry
 
-/-- [30] Unconditional universal reduction `(1 - 1 / √(2^{m+1} + 1))⁴ · 𝒥ₘ(φ₀, φ₁) ≤ F_{m+1}(ψ)`. -/
+/-- [30] Existential lower-bound reduction: for every `(m+1)`-qubit unit state `ψ`, there exist
+    `m`-qubit unit states `φ₀, φ₁` satisfying `(1 - 1 / √(2^{m+1} + 1))⁴ · 𝒥ₘ(φ₀, φ₁) ≤ F_{m+1}(ψ)`
+    (constructed in the proof via Clifford conjugation to `Z₀` and `k = 1` slicing). -/
 theorem pauliMoment4_ge_twoStateJ_universal {m : ℕ} {ψ : QState (m + 1)} (hunit : IsUnitState ψ) :
     ∃ φ₀ φ₁ : QState m, IsUnitState φ₀ ∧ IsUnitState φ₁ ∧
       (1 - 1 / Real.sqrt ((2 : ℝ) ^ (m + 1) + 1)) ^ 4 * twoStateJ φ₀ φ₁ ≤

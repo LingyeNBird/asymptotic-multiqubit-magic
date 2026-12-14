@@ -1974,19 +1974,20 @@ theorem orthProjCoeff_sum_nonneg {s : ℕ} (hs : 1 ≤ s) {ε : ℤ}
       exact_mod_cast this
     exact div_nonneg (by linarith) (by positivity)
 
-/-- Exact universal `d⁻²` asymptotic coefficient `C₂(4m, 2r)` of `E_orth(4m, 2r; d) / p₀`
-    from the Stage 15 exact `2^{4m-4}` cancellation theorem. -/
+/-- Exact universal `d⁻²` asymptotic coefficient `C₂^exact(4m, 2r)` of `E_orth(4m, 2r; d) / p₀`
+    from the Stage 15 exact `2^{4m-4}` cancellation theorem (with exact non-singular vector count
+    `2^{2s-1} - ε 2^{s-1} = 2^{4m-3} - ε 2^{2m-2}`, where `ε = (-1)^{m+r} = (-1)^{m-r}`). -/
 noncomputable def c2Coeff (m r : ℕ) : ℝ :=
   let t : ℝ := 4 * (m : ℝ)
   let k : ℝ := 2 * (r : ℝ)
   let a : ℝ := t - k
   let ε : ℝ := (-1 : ℝ) ^ (m + r)
-  ((2 : ℝ) ^ (4 * m - 3) - ε * (2 : ℝ) ^ (2 * m - 1)) -
+  ((2 : ℝ) ^ (4 * m - 3) - ε * (2 : ℝ) ^ (2 * m - 2)) -
     a * (a - 1) / 2 - k * (k - 1) / 2 -
     (a * (a - 1) * (a - 2) * k + a * k * (k - 1) * (k - 2)) / 12 -
     a * k * (1 + (t - 2) * (t - 3) / 4)
 
-/-- **Stage 15 Exact `C₂(4m, 2r)` Permanent Sign-Flip Theorem (ALL `m ≥ 4`, i.e., `t = 4m ≥ 16`)**:
+/-- **Stage 15 Exact `C₂^exact(4m, 2r)` Permanent Sign-Flip Theorem (ALL `m ≥ 4`, i.e., `t = 4m ≥ 16`)**:
     For EVERY `m ≥ 4` and EVERY even cut `k = 2r` (`1 ≤ r ≤ 2m - 1`), `0 < c2Coeff m r`. -/
 theorem c2_cancellation_pos_ge_16 {m r : ℕ} (hm : 4 ≤ m) (hr1 : 1 ≤ r) (hr2 : r ≤ 2 * m - 1) :
     0 < c2Coeff m r := by
@@ -2005,13 +2006,17 @@ theorem c2_cancellation_pos_ge_16 {m r : ℕ} (hm : 4 ≤ m) (hr1 : 1 ≤ r) (hr
       linarith
     dsimp only [a, t, k]; linarith
   have hak_sum : a + k = t := by dsimp only [a]; ring
-  -- Bound `ε * 2^{2m-1} ≤ 2^{2m-1}` and polynomial terms by `t^4 / 12 + 3 t^2 / 4`!
+  -- Bound `ε * 2^{2m-2} ≤ 2^{2m-2} ≤ 2^{2m-1}` and polynomial terms by `t^4 / 12 + 3 t^2 / 4`!
   have hε_le : (-1 : ℝ) ^ (m + r) ≤ 1 := by
     rcases Nat.even_or_odd (m + r) with h | h
     · rw [h.neg_one_pow]
     · rw [h.neg_one_pow]; norm_num
-  have hε_term : (-1 : ℝ) ^ (m + r) * (2 : ℝ) ^ (2 * m - 1) ≤ (2 : ℝ) ^ (2 * m - 1) :=
-    mul_le_of_le_one_left (by positivity) hε_le
+  have hε_term : (-1 : ℝ) ^ (m + r) * (2 : ℝ) ^ (2 * m - 2) ≤ (2 : ℝ) ^ (2 * m - 1) := by
+    have h1 : (-1 : ℝ) ^ (m + r) * (2 : ℝ) ^ (2 * m - 2) ≤ (2 : ℝ) ^ (2 * m - 2) :=
+      mul_le_of_le_one_left (by positivity) hε_le
+    have h2 : (2 : ℝ) ^ (2 * m - 2) ≤ (2 : ℝ) ^ (2 * m - 1) :=
+      pow_le_pow_right₀ (by norm_num) (by omega)
+    linarith
   have hab_le : a * k ≤ t ^ 2 / 4 := by
     have : (a - k) ^ 2 ≥ 0 := sq_nonneg _
     nlinarith [hak_sum]
@@ -2068,7 +2073,7 @@ theorem c2_cancellation_pos_ge_16 {m r : ℕ} (hm : 4 ≤ m) (hr1 : 1 ≤ r) (hr
       linarith
   have hdom := hexp_dom m hm
   dsimp only [c2Coeff]
-  change 0 < ((2 : ℝ) ^ (4 * m - 3) - (-1 : ℝ) ^ (m + r) * (2 : ℝ) ^ (2 * m - 1)) -
+  change 0 < ((2 : ℝ) ^ (4 * m - 3) - (-1 : ℝ) ^ (m + r) * (2 : ℝ) ^ (2 * m - 2)) -
     a * (a - 1) / 2 - k * (k - 1) / 2 -
     (a * (a - 1) * (a - 2) * k + a * k * (k - 1) * (k - 2)) / 12 -
     a * k * (1 + (t - 2) * (t - 3) / 4)

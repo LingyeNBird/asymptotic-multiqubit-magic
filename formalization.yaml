@@ -9,26 +9,34 @@ project:
     (Pauli fourth moment F_n), symplectic contextuality scaling, structural barriers to Welch-bound
     saturation, and Pauli-slicing renormalization. Scope and verification accounting: comparator.json
     verifies 40 headline Tier A theorems in Challenge.lean spanning all four pillars of the
-    manuscript—(1) exact asymptotic contextuality scaling 1 - 2 ρ_n* = Θ(2^(-n/2)) on W(2n-1, 2)
-    and Q^-(2n-1, 2), finite Z_4-phase central-binomial averaging, and spikeSign suboptimality
-    (n >= 12); (2) quantitative double equivalence (liminf F_n* = 2 => limsup α_n* = 1 <=>
-    limsup c_n* = 2), unified three-line cubic-trace classifications of complex Pauli-SICs
-    (n in {1, 3}) and real Pauli-SICs (m in {1, 4}), pure-c_p^2 Delsarte LP barrier, Gaussian-integer
-    congruence (S(σ)+I)/2 in M_d(Z[i]), and Welch-regime IPR I_2 -> 2; (3) characteristic-2
-    Gowers-U^3 surplus decomposition, single-coset Welch floor 2d(d-17)/(d+1)^2 -> 2,
-    complex-symmetric Σ = |ψ⟩⟨ψ*| Parseval duality and Takagi bound, 3B quartic trace sandwich,
-    Fermat two-squares Z_4-rigidity, and the R_{4m}-ideal O^ε(2s,2) stabilizer ratio and permanent
-    t >= 16 sign flip; (4) exact positive-definite k = 1 Pauli-slicing renormalization, universal
-    reduction (1 - (2^(m+1)+1)^(-1/2))^4 J_m <= F_{m+1}, complex-symmetric self-duality of J_m,
-    unconditional 17/8 = 2.125 > 2 constant gaps (strictly > 2 for all m >= 4) and all-k additive
-    subgroup bounds, twisted autocorrelation Identities I & II, and the matrix-free indefinite
-    (1,1)-spread reduction. In addition, Audit.lean independently audits all 91/91 declarations in
-    AsymptoticMagic (zero sorry, zero native_decide, standard foundational axioms only). Epistemic
-    boundary: the manuscript's Tier B results (complete analytic proofs in prose: exact t = 8
-    Clifford-PPT witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock,
-    diagonalized 4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead disproof of
-    unconstrained β_m* < 1, and Meta-Obstructions #11-#14) and Tier C content (reproducible C
-    numerical tables and three open conjectures) are explicitly outside Challenge.lean.
+    manuscript. Provenance distinction: no_pauli_sic_via_cubic_trace independently proves the
+    previously known complex Pauli-SIC non-existence theorem of Godsil and Roy (2009) (n not in
+    {1, 3}) via a new elementary three-line cubic-trace argument (recorded below with relationship
+    independently-proves), whereas the remaining compared results are first presented here—(1) exact
+    two-sided asymptotic contextuality scaling 1 - 2 ρ_n* = Θ(2^(-n/2)) on W(2n-1, 2) via finite
+    Z_4-phase central-binomial averaging, the matching spectral upper bound 1 - 2 ρ <= 2√(2^n+1)/(2^n+2)
+    on every elliptic quadric Q^-(2n-1, 2), and spikeSign suboptimality on W(2n-1, 2) (n >= 12);
+    (2) quantitative double equivalence (liminf F_n* = 2 => limsup α_n* = 1 <=> limsup c_n* = 2),
+    the new all-m real Pauli-SIC classification (m not in {1, 4}) alongside the independent
+    three-line complex Pauli-SIC proof, pure-c_p^2 Delsarte LP barrier, Gaussian-integer congruence
+    (S(σ)+I)/2 in M_d(Z[i]), and Welch-regime IPR I_2 -> 2; (3) characteristic-2 Gowers-U^3 surplus
+    decomposition, single-coset Welch floor 2d(d-17)/(d+1)^2 -> 2, complex-symmetric Σ = |ψ⟩⟨ψ*|
+    Parseval duality and Takagi bound, 3B quartic trace sandwich, elementary Fermat two-squares
+    Z_4-rigidity lemma, and the R_{4m}-ideal O^ε(2s,2) stabilizer ratio together with permanent
+    positivity of the exact d^(-2) coefficient C_2^exact(4m, 2r) > 0 for all t = 4m >= 16 (exact
+    Arf term 2^(4m-3) - ε 2^(2m-2) for both ε = (-1)^(m+r) in {-1, +1}); (4) exact positive-definite
+    k = 1 Z_0-slicing identity, existential lower-bound reduction (∀ ψ, ∃ unit φ_0 φ_1,
+    (1 - (2^(m+1)+1)^(-1/2))^4 J_m(φ_0, φ_1) <= F_{m+1}(ψ), constructed internally in the proof via
+    Clifford conjugation to Z_0 and slicing), complex-symmetric self-duality of J_m, unconditional
+    17/8 = 2.125 > 2 constant gaps (strictly > 2 for all m >= 4) and all-k additive subgroup bounds,
+    twisted autocorrelation Identities I & II, and the matrix-free indefinite (1,1)-spread reduction.
+    In addition, Audit.lean independently audits all 91/91 declarations in AsymptoticMagic (zero
+    sorry, zero native_decide, standard foundational axioms only). Epistemic boundary: the
+    manuscript's Tier B results (complete analytic proofs in prose: exact t = 8 Clifford-PPT
+    witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock, diagonalized
+    4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead disproof of unconstrained β_m* < 1,
+    and Meta-Obstructions #11-#14) and Tier C content (reproducible C numerical tables and three
+    open conjectures) are explicitly outside Challenge.lean.
     AI-assistance disclosure: the bulk of the technical work (mathematical exploration, Lean 4
     formalization, companion C/Python scripts, and manuscript drafting) was carried out using AI
     systems under the author's problem selection, direction, and oversight; mathematical validity
@@ -51,7 +59,7 @@ sources:
     type: original-proof
     location: "https://github.com/LingyeNBird/asymptotic-multiqubit-magic"
     relationship: other
-    note: "First presentation of this work (Paper 4 in the E28 Quartet; author ORCID 0009-0006-8457-0482). Companion manuscript (paper/main.pdf) and 21 reproducible C programs plus Python verification scripts archived at Zenodo concept DOI 10.5281/zenodo.24650668 (v1.0: 10.5281/zenodo.24650669)."
+    note: "First presentation of the new results in this repository (Paper 4 in the E28 Quartet; author ORCID 0009-0006-8457-0482), distinct from no_pauli_sic_via_cubic_trace which independently proves Godsil and Roy's (2009) complex Pauli-SIC obstruction. Companion manuscript (paper/main.pdf) and 21 reproducible C programs plus Python verification scripts archived at Zenodo concept DOI 10.5281/zenodo.24650668 (v1.0: 10.5281/zenodo.24650669)."
     license: "MIT"
   - title: "Rigorous Resolution of the Two-Qubit Maximal Magic Conjecture via SO(6) Geometry and Certified Equivariant Sum-of-Squares Proofs"
     authors:
@@ -113,8 +121,8 @@ sources:
     id: "https://doi.org/10.1016/j.ejc.2008.01.002"
     type: "paper"
     location: "Eur. J. Comb. 30(1), 246–262 (2009)"
-    relationship: background
-    note: "Classifies multi-qubit complex Pauli-SICs (n in {1, 3}); reproved here in three elementary lines alongside the real Pauli-SIC classification (m in {1, 4})."
+    relationship: independently-proves
+    note: "Establishes the non-existence of multi-qubit complex Pauli-SICs for n not in {1, 3}; independently proved here via a new three-line cubic-trace argument in no_pauli_sic_via_cubic_trace (distinct from the new real Pauli-SIC classification no_real_pauli_sic_all and the remaining results first presented in this work)."
   - title: "Schur–Weyl duality for the Clifford group with applications: Property testing, a robust Hudson theorem, and de Finetti representations"
     authors:
       - "David Gross"
@@ -190,19 +198,23 @@ status:
   scope: >-
     Formalizes all Tier A results of Paper 4 across 10 decoupled Lean 4 modules (91/91 declarations
     in Audit.lean), with 40 headline Tier A theorems spanning all four pillars verified in
-    Challenge.lean / comparator.json: exact Θ(2^(-n/2)) Pauli contextuality scaling on W(2n-1, 2)
-    and Q^-(2n-1, 2), quantitative double equivalence, twin-star complex and real Pauli-SIC
-    classifications, pure-c_p^2 Delsarte LP barrier, Gaussian-integer congruence and Welch-regime
-    IPR, characteristic-2 Gowers-U^3 surplus decomposition, single-coset Welch floor,
-    complex-symmetric Parseval duality and Takagi bound, 3B quartic trace sandwich, Fermat
-    two-squares Z_4-rigidity, universal O^ε(2s,2) stabilizer ratio and permanent t >= 16 sign flip,
-    exact k = 1 Pauli-slicing renormalization and universal reduction, unconditional 17/8 > 2
-    constant-gap and arbitrary additive-subgroup theorems, self-dual twisted autocorrelation
-    Identities I & II, and the matrix-free indefinite (1,1)-spread reduction. The manuscript's Tier B
-    analytic prose proofs (t = 8 Clifford-PPT witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0
-    rigidity/phase-lock, diagonalized 4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead
-    disproof of unconstrained β_m* < 1, and Meta-Obstructions #11-#14) and Tier C numerical tables
-    and three open conjectures are explicitly excluded from Challenge.lean.
+    Challenge.lean / comparator.json: exact two-sided Θ(2^(-n/2)) Pauli contextuality scaling on
+    W(2n-1, 2) and the matching spectral upper bound 1 - 2 ρ <= 2√(2^n+1)/(2^n+2) on every elliptic
+    quadric Q^-(2n-1, 2), quantitative double equivalence, an independent three-line proof of
+    Godsil–Roy's complex Pauli-SIC obstruction alongside the new real Pauli-SIC classification,
+    pure-c_p^2 Delsarte LP barrier, Gaussian-integer congruence and Welch-regime IPR,
+    characteristic-2 Gowers-U^3 surplus decomposition, single-coset Welch floor, complex-symmetric
+    Parseval duality and Takagi bound, 3B quartic trace sandwich, elementary Fermat two-squares
+    Z_4-rigidity lemma, universal O^ε(2s,2) stabilizer ratio and permanent positivity of the exact
+    d^(-2) coefficient C_2^exact(4m, 2r) > 0 for all t = 4m >= 16, exact k = 1 Z_0-slicing identity
+    and existential lower-bound reduction ∀ ψ, ∃ unit φ_0 φ_1, (1 - (2^(m+1)+1)^(-1/2))^4 J_m(φ_0,
+    φ_1) <= F_{m+1}(ψ), unconditional 17/8 > 2 constant-gap and arbitrary additive-subgroup
+    theorems, self-dual twisted autocorrelation Identities I & II, and the matrix-free indefinite
+    (1,1)-spread reduction. The manuscript's Tier B analytic prose proofs (t = 8 Clifford-PPT
+    witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock, diagonalized
+    4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead disproof of unconstrained β_m* < 1,
+    and Meta-Obstructions #11-#14) and Tier C numerical tables and three open conjectures are
+    explicitly excluded from Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -236,12 +248,17 @@ fidelity:
     matrix-free Lean 4 inequality with numerator 4(1 - γ^2)^3 matching equation (5.20) of
     paper/main.tex; the manuscript's diagonalized prose refinement with numerator 4(1 - γ^2)^2
     (equation (5.22)) is explicitly marked Tier B (both yield the same asymptotic limit 1 as γ -> 0).
-    (2) Theorem 4.5(ii) (c2_cancellation_pos_ge_16): c2Coeff m r uses the conservative Arf envelope
-    2^(4m-3) - ε 2^(2m-1), which strictly lower-bounds the exact coefficient C_2^exact(4m, 2r)
-    (with 2^(4m-3) - ε 2^(2m-2)) for both ε in {-1, +1} and therefore directly implies
-    C_2^exact(4m, 2r) > 0 permanently for all t = 4m >= 16, as documented explicitly in
-    paper/main.tex. (3) In signMat_add_id_half_gaussInt, Challenge.lean writes the complex embedding
-    of GaussianInt directly as (g.re : ℂ) + (g.im : ℂ) * Complex.I, which is definitionally equal to
+    (2) Theorem 5.1(iv) (pauliMoment4_ge_twoStateJ_universal): Challenge.lean states the existential
+    lower-bound inequality ∀ ψ, ∃ unit φ_0 φ_1, (1 - (2^(m+1)+1)^(-1/2))^4 J_m(φ_0, φ_1) <= F_{m+1}(ψ)
+    without exposing the Clifford conjugation to Z_0 in the theorem signature (the Clifford
+    conjugation and Z_0-slicing construction are used internally in the proof; the explicit Z_0-slicing
+    identity is separately compared in pauliMoment4_slicing_identity).
+    (3) Theorem 3.1(i)-(ii): Challenge.lean establishes two-sided Θ(2^(-n/2)) scaling on W(2n-1, 2)
+    (via frustPairs_ge_spectral and exists_signAssign_omega_inv_sqrt) and the matching spectral
+    upper bound on 1 - 2 ρ for every elliptic quadric Q^-(2n-1, 2) (via elliptic_frustPairs_ge_spectral);
+    no elliptic-quadric lower bound is claimed in Challenge.lean.
+    (4) In signMat_add_id_half_gaussInt, Challenge.lean writes the complex embedding of GaussianInt
+    directly as (g.re : ℂ) + (g.im : ℂ) * Complex.I, which is definitionally equal to
     AsymptoticMagic.giToComplex g without requiring RingHom proof terms in Challenge.lean.
 
 review:
@@ -251,27 +268,28 @@ review:
   notes: >-
     Not formally peer reviewed. All 91/91 declarations pass pure-kernel axiom verification in
     Audit.lean, all 40 headline Tier A theorems pass lake comparator comparator.json with nanoda
-    enabled, and scripts/verify_paper_lean_refs.py verifies 100% theorem-to-manuscript alignment,
-    zero forbidden keywords, and Tier A/B/C firewall consistency.
+    enabled, and scripts/verify_paper_lean_refs.py performs automated checks of theorem identifier
+    references, forbidden-keyword hygiene, and Tier A/B/C marker labels in paper/main.tex (not a
+    mathematical review of theorem-to-manuscript semantic alignment).
 
 alignment:
   namespace: "AsymptoticMagic.Challenge"
   statements:
-    - source: "Theorem 3.1 (Exact Asymptotic Contextuality Scaling 1 - 2 ρ_n* = Θ(2^(-n/2)))"
+    - source: "Theorem 3.1 (Two-Sided Θ(2^(-n/2)) Scaling on W(2n-1, 2) and Spectral Upper Bound on Elliptic Quadrics Q^-(2n-1, 2))"
       lean: "AsymptoticMagic.Challenge.frustPairs_ge_spectral"
       module: "Challenge"
       status: proved
-      note: "Paired with elliptic_frustPairs_ge_spectral, avg_pauliExpect_z4Phase_eq_centralBinom, exists_signAssign_omega_inv_sqrt, spikeSign_frust_gap_eq, and spikeSign_strictly_suboptimal_asymptotic."
+      note: "Paired with elliptic_frustPairs_ge_spectral (spectral upper bound on 1 - 2 ρ for every elliptic quadric Q^-(2n-1, 2)), avg_pauliExpect_z4Phase_eq_centralBinom, exists_signAssign_omega_inv_sqrt (matching lower bound on W(2n-1, 2)), spikeSign_frust_gap_eq, and spikeSign_strictly_suboptimal_asymptotic."
     - source: "Theorem 3.2 (Quantitative Double Equivalence: liminf F_n* = 2 => limsup α_n* = 1 <=> limsup c_n* = 2)"
       lean: "AsymptoticMagic.Challenge.pauliMoment4_ge_of_contextuality_const"
       module: "Challenge"
       status: proved
       note: "Paired with pauliAlpha_ge_of_pauliMoment4 and exists_unit_state_pauliAlpha_ge_of_frustPairs."
-    - source: "Theorem 3.3 (Twin-Star Three-Line Cubic-Trace Classifications of Complex and Real Pauli-SICs)"
+    - source: "Theorem 3.3 (Independent Three-Line Proof of Complex Pauli-SIC Non-Existence & New Real Pauli-SIC Classification)"
       lean: "AsymptoticMagic.Challenge.no_pauli_sic_via_cubic_trace"
       module: "Challenge"
       status: proved
-      note: "Paired with pauliMoment4_real_state_ge and no_real_pauli_sic_all."
+      note: "no_pauli_sic_via_cubic_trace independently proves Godsil–Roy's (2009) complex Pauli-SIC obstruction via a new three-line cubic-trace argument; paired with pauliMoment4_real_state_ge and the new real Pauli-SIC classification no_real_pauli_sic_all."
     - source: "Proposition 4.1 (Pure-c_p^2 / Bell-Difference-Sampling Delsarte LP Barrier)"
       lean: "AsymptoticMagic.Challenge.sympWHT_qSIC_pow_nonneg"
       module: "Challenge"
@@ -287,16 +305,16 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Paired with indivCosetReEnergy_ge_welch_floor, sum_symPauliNormSq_sub_ideal_sq, pauliMoment4_sub_welch_ge_symPauliAlpha, pauliAlpha_pow_four_le_signMat_fourth, signMat_fourth_le_sq_of_alpha_bound, and int_sq_add_sq_eq_pow_four."
-    - source: "Theorem 4.5 (Algebraic Core of Q_orth^(4m,2r) and Permanent t >= 16 Sign Flip)"
+    - source: "Theorem 4.5 (Algebraic Core of Q_orth^(4m,2r) and Permanent Positivity of Exact C_2^exact(4m, 2r) for t >= 16)"
       lean: "AsymptoticMagic.Challenge.orthProjCoeff_sum_eq_stabilizer_ratio"
       module: "Challenge"
       status: proved
-      note: "Paired with c2_cancellation_pos_ge_16 (Tier A algebraic core; Tier B/C parts of Theorem 4.5 are explicitly outside Challenge.lean)."
-    - source: "Theorem 5.1 (Exact k = 1 Pauli Slicing, Universal Reduction, and Complex-Symmetric Self-Duality)"
+      note: "Paired with c2_cancellation_pos_ge_16 (exact C_2^exact(4m, 2r) with Arf term 2^(4m-3) - ε 2^(2m-2); Tier B/C parts of Theorem 4.5 are explicitly outside Challenge.lean)."
+    - source: "Theorem 5.1 (Exact k = 1 Z_0-Slicing Identity, Existential Lower-Bound Reduction, and Complex-Symmetric Self-Duality)"
       lean: "AsymptoticMagic.Challenge.pauliMoment4_ge_twoStateJ_universal"
       module: "Challenge"
       status: proved
-      note: "Paired with twoStateJ_ge_two_sub_inv_add_overlap, twoStateJ_eq_dual_symPauli, and pauliMoment4_slicing_identity."
+      note: "Existential lower-bound inequality ∀ ψ, ∃ unit φ_0 φ_1, (1 - (2^(m+1)+1)^(-1/2))^4 J_m(φ_0, φ_1) <= F_{m+1}(ψ); paired with pauliMoment4_slicing_identity (explicit Z_0-slicing identity), twoStateJ_ge_two_sub_inv_add_overlap, and twoStateJ_eq_dual_symPauli."
     - source: "Theorem 5.2 (Hyperplane, Quadric, and All-k Additive-Subgroup Mass Concentration: Unconditional 17/8 > 2 Constant Gaps)"
       lean: "AsymptoticMagic.Challenge.twoStateJ_ge_seventeen_eighths_of_real"
       module: "Challenge"

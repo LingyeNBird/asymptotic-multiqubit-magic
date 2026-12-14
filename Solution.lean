@@ -233,14 +233,14 @@ noncomputable def orthProjCoeff (s : ℕ) (ε : ℤ) (d : ℝ) (j : ℕ) : ℝ :
   (-1 : ℝ) ^ j * (2 : ℝ) ^ (j * (j - 1) / 2) * orthSubspaceCount s ε j /
     ∏ i ∈ Finset.range j, (d + (2 : ℝ) ^ (2 * s - 2 - i))
 
-/-- Conservative Arf-envelope `d⁻²` coefficient `C₂(4m, 2r)` (using `2^{4m-3} - ε 2^{2m-1}`,
-    which strictly lower-bounds `C₂^exact(4m, 2r)` with `2^{4m-3} - ε 2^{2m-2}` for both `ε = ±1`). -/
+/-- Exact universal `d⁻²` asymptotic coefficient `C₂^exact(4m, 2r)` of `E_orth(4m, 2r; d) / p₀`
+    (with exact non-singular vector count `2^{4m-3} - ε 2^{2m-2}`, where `ε = (-1)^{m+r}`). -/
 noncomputable def c2Coeff (m r : ℕ) : ℝ :=
   let t : ℝ := 4 * (m : ℝ)
   let k : ℝ := 2 * (r : ℝ)
   let a : ℝ := t - k
   let ε : ℝ := (-1 : ℝ) ^ (m + r)
-  ((2 : ℝ) ^ (4 * m - 3) - ε * (2 : ℝ) ^ (2 * m - 1)) -
+  ((2 : ℝ) ^ (4 * m - 3) - ε * (2 : ℝ) ^ (2 * m - 2)) -
     a * (a - 1) / 2 - k * (k - 1) / 2 -
     (a * (a - 1) * (a - 2) * k + a * k * (k - 1) * (k - 2)) / 12 -
     a * k * (1 + (t - 2) * (t - 3) / 4)
@@ -485,8 +485,8 @@ theorem orthProjCoeff_sum_eq_stabilizer_ratio {s : ℕ} (hs : 1 ≤ s) {ε : ℤ
       ∏ i ∈ Finset.range (wittIdx s ε), ((d - (2 : ℝ) ^ i) / (d + (2 : ℝ) ^ (2 * s - 2 - i))) := by
   exact _root_.AsymptoticMagic.AsymptoticChar2Theory.orthProjCoeff_sum_eq_stabilizer_ratio hs hε hd
 
-/-- [26] Permanent `t = 4m ≥ 16` sign flip: `0 < c2Coeff m r` for all `m ≥ 4` and `1 ≤ r ≤ 2m - 1`
-    (conservative Arf envelope `2^{4m-3} - ε 2^{2m-1}`, implying `C₂^exact(4m, 2r) > 0`). -/
+/-- [26] Permanent `t = 4m ≥ 16` sign flip: `0 < c2Coeff m r = C₂^exact(4m, 2r)` for all `m ≥ 4`
+    and `1 ≤ r ≤ 2m - 1` (exact Arf term `2^{4m-3} - ε 2^{2m-2}` for both `ε = (-1)^{m+r} = ±1`). -/
 theorem c2_cancellation_pos_ge_16 {m r : ℕ} (hm : 4 ≤ m) (hr1 : 1 ≤ r) (hr2 : r ≤ 2 * m - 1) :
     0 < c2Coeff m r := by
   exact _root_.AsymptoticMagic.AsymptoticChar2Theory.c2_cancellation_pos_ge_16 hm hr1 hr2
@@ -520,7 +520,9 @@ theorem pauliMoment4_slicing_identity {m : ℕ} {ψ : QState (m + 1)}
       8 * w₀ ^ 2 * w₁ ^ 2 * pauliCrossPhaseTerm φ₀ φ₁ := by
   exact _root_.AsymptoticMagic.AsymptoticPauliSlicing.pauliMoment4_slicing_identity hw₀ hw₁ h0 h1
 
-/-- [30] Unconditional universal reduction `(1 - 1 / √(2^{m+1} + 1))⁴ · 𝒥ₘ(φ₀, φ₁) ≤ F_{m+1}(ψ)`. -/
+/-- [30] Existential lower-bound reduction: for every `(m+1)`-qubit unit state `ψ`, there exist
+    `m`-qubit unit states `φ₀, φ₁` satisfying `(1 - 1 / √(2^{m+1} + 1))⁴ · 𝒥ₘ(φ₀, φ₁) ≤ F_{m+1}(ψ)`
+    (constructed in the proof via Clifford conjugation to `Z₀` and `k = 1` slicing). -/
 theorem pauliMoment4_ge_twoStateJ_universal {m : ℕ} {ψ : QState (m + 1)} (hunit : IsUnitState ψ) :
     ∃ φ₀ φ₁ : QState m, IsUnitState φ₀ ∧ IsUnitState φ₁ ∧
       (1 - 1 / Real.sqrt ((2 : ℝ) ^ (m + 1) + 1)) ^ 4 * twoStateJ φ₀ φ₁ ≤
