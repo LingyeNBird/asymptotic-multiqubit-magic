@@ -15,7 +15,7 @@ pure states `|ψ⟩ ∈ (ℂ²)^⊗n` using Mathlib alone and states the **40 he
 spanning all four pillars of the manuscript (paired with all 91 / 91 declarations audited in
 `Audit.lean`):
 
-1. **Pillar 1 — Exact Asymptotic Pauli Contextuality Scaling on `W(2n-1, 2)` and Elliptic Quadric
+1. **Pillar 1 — Asymptotic Pauli Contextuality Scaling on `W(2n-1, 2)` and Elliptic Quadric
    Spectral Upper Bound (Theorem 3.1, 6 theorems)**:
    - `frustPairs_ge_spectral`, `elliptic_frustPairs_ge_spectral`: universal spectral upper bounds
      `1 - 2 ρₙ ≤ 2 √(2ⁿ + 1) / (2ⁿ + 2)` on `W(2n-1, 2)` (`n ≥ 2`) and on every elliptic quadric
@@ -25,26 +25,35 @@ spanning all four pillars of the manuscript (paired with all 91 / 91 declaration
      `1 - 2 ρₙ(s) ≥ (1 / 7) 2⁻ⁿ/²` on `W(2n-1, 2)` (`n ≥ 4`), establishing two-sided scaling
      `1 - 2 ρₙ* = Θ(2⁻ⁿ/²)` on `W(2n-1, 2)`.
    - `spikeSign_frust_gap_eq`, `spikeSign_strictly_suboptimal_asymptotic`: exact all-`n` spike
-     frustration gap `9 (d - 2) / ((d + 1)(d + 2)) = Θ(2⁻ⁿ)` on `W(2n-1, 2)` and strict
-     suboptimality for `n ≥ 12`.
-2. **Pillar 2 — Quantitative Double Equivalence, Twin-Star Pauli-SIC Classifications, and LP /
+     frustration gap `9 (d - 2) / ((d + 1)(d + 2)) = Θ(2⁻ⁿ)` on `W(2n-1, 2)` (under Lean's `mod 2`
+     Pauli phase convention `pauliPh (a, b) = i^{(a·b) mod 2}`, giving `18/90` frustrated ordered
+     pairs at `n = 2`) and strict suboptimality for `n ≥ 12`.
+2. **Pillar 2 — Quantitative Asymptotic-Chain Ingredients, Twin-Star Pauli-SIC Exclusion, and LP /
    Arithmetic Barriers (Theorems 3.2–3.3, Propositions 4.1–4.2, 11 theorems)**:
    - `pauliMoment4_ge_of_contextuality_const`, `pauliAlpha_ge_of_pauliMoment4`,
-     `exists_unit_state_pauliAlpha_ge_of_frustPairs`: complete quantitative double equivalence
-     `liminf Fₙ* = 2 ⇒ limsup αₙ* = 1 ⇔ limsup cₙ* = 2`.
+     `exists_unit_state_pauliAlpha_ge_of_frustPairs`: three quantitative ingredients of the
+     asymptotic chain `liminf Fₙ* = 2 ⇒ limsup αₙ* = 1 ⇔ limsup cₙ* = 2` (bounding `Fₙ` from a
+     contextuality cap `c < 2`, bounding `αₙ` from `Fₙ`, and extracting a state whose `αₙ` is
+     lower-bounded by `cₙ(s)`; the direct forward Rayleigh cubic step `αₙ* → 1 ⇒ cₙ* → 2` uses
+     `matTr_cube_ge_of_rayleigh` and `signCubeSum_ge_of_L1`, audited in `Audit.lean` and proved in
+     Theorem 3.2(i) of the manuscript).
    - `no_pauli_sic_via_cubic_trace`, `pauliMoment4_real_state_ge`, `no_real_pauli_sic_all`:
-     new three-line cubic-trace proof independently establishing Godsil–Roy's (2009) complex
-     Pauli-SIC non-existence (`n ∉ {1, 3}`), alongside the sharp real-state bound `3D/(D+2)` and
-     the new all-`m` real Pauli-SIC classification (`m ∉ {1, 4}`).
-   - `sympWHT_qSIC_eq`, `sympWHT_qSIC_pow_nonneg`, `qSIC_moment4_eq_welch`: pure-`c_p²` /
-     Bell-difference-sampling Delsarte LP barrier.
+     elementary three-line cubic-trace proof independently establishing Godsil–Roy's (2009) complex
+     Pauli-SIC non-existence (`n ≥ 2, n ≠ 3`), alongside the sharp real-state lower bound
+     `3D/(D+2)` and the real Pauli-SIC exclusion theorem (`m ≥ 2, m ≠ 4`; attainability at
+     `m ∈ {1, 4}` is outside `Challenge.lean`).
+   - `sympWHT_qSIC_eq`, `sympWHT_qSIC_pow_nonneg`, `qSIC_moment4_eq_welch`: sign-blind LP barrier
+     showing `qSIC` attains the Welch objective `2d/(d+1)` while satisfying nonnegativity,
+     normalization, `q(0) = 1/d`, symplectic WHT self-duality, and `sympWHT (qSIC^k) ≥ 0` (`∀ k`).
    - `signMat_add_id_half_gaussInt`, `compBasisIPR_sub_welch_sq_le`: Gaussian-integer congruence
-     `(S(σ) + I) / 2 ∈ M_d(ℤ[i])` and Welch-regime computational-basis IPR separation `I₂ → 2`.
+     `(S(σ) + I) / 2 ∈ M_d(ℤ[i])` and the finite-dimensional IPR bound
+     `(I₂(ψ) - 2d/(d+1))² ≤ (d - 1)(Fₙ(ψ) - 2d/(d+1))` (implying `I₂(ψ) → 2` for Welch surplus `o(1/d)`).
 3. **Pillar 3 — Characteristic-2 Gowers-`U³` Anatomy, Complex-Symmetric Duality, 3B Quartic
    Sandwich, Fermat Rigidity, and `R_{4m}`-PPT Algebraic Core (Theorems 4.3 & 4.5, 9 theorems)**:
    - `pauliMoment4_sub_welch_eq_gowers`: exact positive-definite Welch-surplus decomposition
      `Fₙ - 2d/(d+1) = E_amp + E_K + E_H`.
-   - `indivCosetReEnergy_ge_welch_floor`: single-coset Welch floor `2 d (d - 17) / (d + 1)² → 2`.
+   - `indivCosetReEnergy_ge_welch_floor`: single-coset Welch lower bound `2 d (d - 17) / (d + 1)² ≤ indivCosetReEnergy ψ`
+     (lower bound tending to `2` as `n → ∞`).
    - `sum_symPauliNormSq_sub_ideal_sq`, `pauliMoment4_sub_welch_ge_symPauliAlpha`: exact
      complex-symmetric `Σ = |ψ⟩⟨ψ*|` Parseval flatness and Takagi lower bound.
    - `pauliAlpha_pow_four_le_signMat_fourth`, `signMat_fourth_le_sq_of_alpha_bound`: exact
@@ -53,9 +62,9 @@ spanning all four pillars of the manuscript (paired with all 91 / 91 declaration
    - `orthProjCoeff_sum_eq_stabilizer_ratio`, `c2_cancellation_pos_ge_16`: universal `O^ε(2s, 2)`
      stabilizer ratio and permanent `t = 4m ≥ 16` sign flip for the exact `d⁻²` coefficient
      `C₂^exact(4m, 2r) > 0` (exact Arf term `2^{4m-3} - ε 2^{2m-2}` for both `ε = (-1)^{m+r} = ±1`).
-4. **Pillar 4 — Pauli-Slicing Renormalization, Unconditional `17 / 8 > 2` Constant Gaps,
-   Twisted Autocorrelation Identities, and Indefinite `(1, 1)`-Spread Reduction
-   (Theorems 5.1, 5.2, 5.4, 5.8, 14 theorems)**:
+4. **Pillar 4 — Pauli-Slicing Renormalization, Finite-Dimensional Lower Bounds Converging to
+   `17 / 8 > 2` for Structured Slices, Twisted Autocorrelation Identities, and Indefinite
+   `(1, 1)`-Spread Reduction (Theorems 5.1, 5.2, 5.4, 5.8, 14 theorems)**:
    - `twoStateJ_ge_two_sub_inv_add_overlap`, `twoStateJ_eq_dual_symPauli`,
      `pauliMoment4_slicing_identity`, `pauliMoment4_ge_twoStateJ_universal`: exact `k = 1`
      positive-definite `Z₀`-slicing identity, complex-symmetric self-duality of `𝒥ₘ`, and the
@@ -63,14 +72,16 @@ spanning all four pillars of the manuscript (paired with all 91 / 91 declaration
      (constructed in the proof via Clifford conjugation to `Z₀` and slicing).
    - `twoStateJ_ge_seventeen_eighths_of_real`, `twoStateJ_gt_two_of_real`,
      `twoStateJ_ge_seventeen_eighths_of_stabilizer`, `twoStateJ_gt_two_of_stabilizer`,
-     `twoStateJ_ge_two_add_subspace_gap`, `twoStateJ_ge_of_k_stabilizers`: unconditional
-     `17 / 8 = 2.125 > 2` constant-gap theorems (strictly `> 2` for all `m ≥ 4`) and all-`k`
-     arbitrary additive-subgroup bounds.
+     `twoStateJ_ge_two_add_subspace_gap`, `twoStateJ_ge_of_k_stabilizers`: explicit
+     finite-dimensional lower bounds on `𝒥ₘ(φ₁, φ₂)` converging to `17 / 8 = 2.125` as `m → ∞`
+     (and strictly `> 2` for all `m ≥ 4`) whenever at least one unit slice has unit
+     complex-symmetric Pauli weight (`∃ p, symPauliNormSq φ p = 1`) or a non-identity Pauli
+     stabilizer (`∃ q ≠ 0, c_q(φ)² = 1`), together with all-`k` arbitrary additive-subgroup bounds.
    - `crossPauli_selfDual_deriv`, `crossPauli_autocorr_outer`: exact self-dual twisted
      autocorrelation Identities I & II.
    - `twoState_indefiniteSpread_ge`, `twoState_indefiniteSpread_le_of_bulkFloor`: matrix-free
-     indefinite `(1, 1)`-spread reduction (exact Lean numerator `4 (1 - γ²)³`) and bulk-eigenvalue
-     floor equivalence.
+     indefinite `(1, 1)`-spread reduction (exact Lean numerator `4 (1 - γ²)³`) and the bulk-eigenvalue
+     floor implication (assuming the floor after removing every distinct index pair `i_max ≠ i_min`).
 -/
 
 @[expose] public section
@@ -112,7 +123,9 @@ def symp {n : ℕ} (p q : PauliIdx n) : ZMod 2 :=
 def sympSign {n : ℕ} (p q : PauliIdx n) : ℤ :=
   if symp p q = 0 then 1 else -1
 
-/-- Phase factor `i^{a·b}` ensuring `P_{(a,b)} = i^{a·b} Z^b X^a` is Hermitian and involutive. -/
+/-- Phase factor `i^{(a·b) mod 2}` ensuring `P_{(a,b)} = i^{(a·b) mod 2} Z^b X^a` is Hermitian and
+    involutive (differs from the tensor-product `mod 4` convention by the diagonal sign gauge
+    `η(a, b) = (-1)^{⌊|a ∧ b|/2⌋}`). -/
 def pauliPh {n : ℕ} (p : PauliIdx n) : ℂ :=
   if dot p.1 p.2 = 0 then 1 else Complex.I
 
@@ -362,7 +375,9 @@ theorem exists_signAssign_omega_inv_sqrt {n : ℕ} (hn : 4 ≤ n) :
           (((2 ^ (2 * n) - 1) * (2 ^ (2 * n - 1) - 2) : ℕ) : ℝ) := by
   sorry
 
-/-- [5] Exact all-`n` frustration gap of `spikeSign n`: `9 (2ⁿ - 2) / ((2ⁿ + 1)(2ⁿ + 2))` (`n ≥ 2`). -/
+/-- [5] Exact all-`n` frustration gap of `spikeSign n`: `9 (2ⁿ - 2) / ((2ⁿ + 1)(2ⁿ + 2))` (`n ≥ 2`),
+    evaluated under Lean's `mod 2` Pauli phase convention (`18/90` frustrated ordered pairs at `n = 2`;
+    transports to `η · spikeSign` under the tensor-product `mod 4` convention). -/
 theorem spikeSign_frust_gap_eq {n : ℕ} (hn : 2 ≤ n) :
     1 - 2 * (frustPairs (nzPts n) (spikeSign n) : ℝ) /
         (((2 ^ (2 * n) - 1) * (2 ^ (2 * n - 1) - 2) : ℕ) : ℝ) =
@@ -412,7 +427,7 @@ theorem exists_unit_state_pauliAlpha_ge_of_frustPairs {n : ℕ} (hn : 2 ≤ n)
         (1 - 2 * (frustPairs (nzPts n) s : ℝ) / L) ≤ pauliAlpha ψ := by
   sorry
 
-/-- [10] Three-line cubic-trace classification of complex Pauli-SICs: for every `n ≥ 2, n ≠ 3`,
+/-- [10] Three-line cubic-trace exclusion of complex Pauli-SICs: for every `n ≥ 2, n ≠ 3`,
     `2 d / (d + 1) < pauliMoment4 n ψ`. -/
 theorem no_pauli_sic_via_cubic_trace {n : ℕ} (hn : 2 ≤ n) (hn3 : n ≠ 3)
     {ψ : QState n} (hunit : IsUnitState ψ) :
@@ -425,8 +440,9 @@ theorem pauliMoment4_real_state_ge {n : ℕ} (hn : 1 ≤ n) {ψ : QState n}
     3 * (2 : ℝ) ^ n / ((2 : ℝ) ^ n + 2) ≤ pauliMoment4 n ψ := by
   sorry
 
-/-- [12] Complete all-`m` classification of real Pauli-SICs: for every `m ≥ 2, m ≠ 4`,
-    `3 D / (D + 2) < pauliMoment4 m φ` for every real unit state `φ`. -/
+/-- [12] Real Pauli-SIC exclusion theorem: for every `m ≥ 2, m ≠ 4`,
+    `3 D / (D + 2) < pauliMoment4 m φ` for every real unit state `φ`
+    (attainability at `m ∈ {1, 4}` is outside `Challenge.lean`). -/
 theorem no_real_pauli_sic_all {m : ℕ} (hm : 2 ≤ m) (hm4 : m ≠ 4)
     {φ : QState m} (hunit : IsUnitState φ) (hreal : ∀ x : F2 m, (φ x).im = 0) :
     3 * (2 : ℝ) ^ m / ((2 : ℝ) ^ m + 2) < pauliMoment4 m φ := by
@@ -437,7 +453,7 @@ theorem sympWHT_qSIC_eq (n : ℕ) (r : PauliIdx n) :
     sympWHT (qSIC n) r = (2 : ℝ) ^ n * qSIC n r := by
   sorry
 
-/-- [14] Pure-`c_p²` / Delsarte LP meta-obstruction: `0 ≤ sympWHT ((qSIC n)^k) r` for all `n, k, r`. -/
+/-- [14] Sign-blind Delsarte power-positivity barrier: `0 ≤ sympWHT ((qSIC n)^k) r` for all `n, k, r`. -/
 theorem sympWHT_qSIC_pow_nonneg (n k : ℕ) (r : PauliIdx n) :
     0 ≤ sympWHT (fun p : PauliIdx n => (qSIC n p) ^ k) r := by
   sorry
@@ -456,7 +472,8 @@ theorem signMat_add_id_half_gaussInt {n : ℕ} (hn : 2 ≤ n) {σ : PauliIdx n �
       2 * ((g.re : ℂ) + (g.im : ℂ) * Complex.I) := by
   sorry
 
-/-- [17] Quantitative Welch-regime IPR separation `(I₂(ψ) - 2 d/(d+1))² ≤ (d - 1)(Fₙ(ψ) - 2 d/(d+1))`. -/
+/-- [17] Finite-dimensional IPR estimate `(I₂(ψ) - 2 d/(d+1))² ≤ (d - 1)(Fₙ(ψ) - 2 d/(d+1))`
+    (implying `I₂(ψ) → 2` whenever the Welch surplus is `o(1/d)`). -/
 theorem compBasisIPR_sub_welch_sq_le {n : ℕ} {ψ : QState n} (hunit : IsUnitState ψ) :
     let d : ℝ := (2 : ℝ) ^ n
     (compBasisIPR ψ - 2 * d / (d + 1)) ^ 2 ≤
@@ -480,8 +497,8 @@ theorem pauliMoment4_sub_welch_eq_gowers {n : ℕ} (hn : 1 ≤ n) {ψ : QState n
       d * ∑ a ∈ S, ∑ u ∈ S.erase a, (gowersBox ψ a u) ^ 2 := by
   sorry
 
-/-- [19] Characteristic-2 single-coset Welch floor: at `r₀ = 2 / (d + 1)`,
-    `2 d (d - 17) / (d + 1)² ≤ indivCosetReEnergy ψ` (`n ≥ 1`). -/
+/-- [19] Characteristic-2 single-coset Welch lower bound: at `r₀ = 2 / (d + 1)`,
+    `2 d (d - 17) / (d + 1)² ≤ indivCosetReEnergy ψ` (`n ≥ 1`; lower bound tends to `2` as `n → ∞`). -/
 theorem indivCosetReEnergy_ge_welch_floor {n : ℕ} (hn : 1 ≤ n) {ψ : QState n}
     (hunit : IsUnitState ψ) (hr0 : probAutocorr ψ 0 = 2 / ((2 : ℝ) ^ n + 1)) :
     let d : ℝ := (2 : ℝ) ^ n
@@ -547,8 +564,9 @@ theorem c2_cancellation_pos_ge_16 {m r : ℕ} (hm : 4 ≤ m) (hr1 : 1 ≤ r) (hr
   sorry
 
 /-! ============================================================================
-### Pillar 4: Pauli-Slicing Renormalization, Unconditional `17 / 8 > 2` Constant Gaps,
-    Twisted Autocorrelation Identities & Indefinite `(1, 1)`-Spread (Theorems 5.1, 5.2, 5.4, 5.8, 14 theorems)
+### Pillar 4: Pauli-Slicing Renormalization, Finite-Dimensional Lower Bounds Converging to
+    `17 / 8 > 2` for Structured Slices, Twisted Autocorrelation Identities & Indefinite
+    `(1, 1)`-Spread (Theorems 5.1, 5.2, 5.4, 5.8, 14 theorems)
 ============================================================================ -/
 
 /-- [27] Universal Cauchy–Schwarz `C`-excess floor `2 - 1 / (2ᵐ + 1) + C(φ₁, φ₂) ≤ 𝒥ₘ(φ₁, φ₂)`. -/
@@ -584,7 +602,8 @@ theorem pauliMoment4_ge_twoStateJ_universal {m : ℕ} {ψ : QState (m + 1)} (hun
         pauliMoment4 (m + 1) ψ := by
   sorry
 
-/-- [31] Unconditional `17 / 8 = 2.125 > 2` constant gap for Clifford-real-sliced pairs (`m ≥ 2`). -/
+/-- [31] Finite-dimensional lower bound converging to `17 / 8 = 2.125 > 2` as `m → ∞` when at least
+    one unit slice has unit complex-symmetric Pauli weight (`∃ p, symPauliNormSq φ p = 1`, `m ≥ 2`). -/
 theorem twoStateJ_ge_seventeen_eighths_of_real {m : ℕ} (hm : 2 ≤ m) {φ₁ φ₂ : QState m}
     (h1 : IsUnitState φ₁) (h2 : IsUnitState φ₂)
     (hreal : ∃ p : PauliIdx m, symPauliNormSq φ₁ p = 1 ∨ symPauliNormSq φ₂ p = 1) :
@@ -592,14 +611,16 @@ theorem twoStateJ_ge_seventeen_eighths_of_real {m : ℕ} (hm : 2 ≤ m) {φ₁ �
     17 / 8 - (16 * D - 18) / (8 * (D - 1) * (D + 2)) ≤ twoStateJ φ₁ φ₂ := by
   sorry
 
-/-- [32] Strict constant separation `2 < 𝒥ₘ(φ₁, φ₂)` for all `m ≥ 4` (Clifford-real slice). -/
+/-- [32] Strict separation `2 < 𝒥ₘ(φ₁, φ₂)` for all `m ≥ 4` when at least one unit slice has unit
+    complex-symmetric Pauli weight (`∃ p, symPauliNormSq φ p = 1`). -/
 theorem twoStateJ_gt_two_of_real {m : ℕ} (hm : 4 ≤ m) {φ₁ φ₂ : QState m}
     (h1 : IsUnitState φ₁) (h2 : IsUnitState φ₂)
     (hreal : ∃ p : PauliIdx m, symPauliNormSq φ₁ p = 1 ∨ symPauliNormSq φ₂ p = 1) :
     2 < twoStateJ φ₁ φ₂ := by
   sorry
 
-/-- [33] Unconditional `17 / 8 = 2.125 > 2` constant gap for stabilizer-sliced pairs (`m ≥ 2`). -/
+/-- [33] Finite-dimensional lower bound converging to `17 / 8 = 2.125 > 2` as `m → ∞` when at least
+    one unit slice has a non-identity Pauli stabilizer (`∃ q ≠ 0, c_q(φ)² = 1`, `m ≥ 2`). -/
 theorem twoStateJ_ge_seventeen_eighths_of_stabilizer {m : ℕ} (hm : 2 ≤ m) {φ₁ φ₂ : QState m}
     (h1 : IsUnitState φ₁) (h2 : IsUnitState φ₂)
     (hstab : ∃ q : PauliIdx m, q ≠ 0 ∧
@@ -608,7 +629,8 @@ theorem twoStateJ_ge_seventeen_eighths_of_stabilizer {m : ℕ} (hm : 2 ≤ m) {�
     17 / 8 - (12 * D - 17) / (8 * (D ^ 2 - 2)) ≤ twoStateJ φ₁ φ₂ := by
   sorry
 
-/-- [34] Strict constant separation `2 < 𝒥ₘ(φ₁, φ₂)` for all `m ≥ 4` (stabilizer slice). -/
+/-- [34] Strict separation `2 < 𝒥ₘ(φ₁, φ₂)` for all `m ≥ 4` when at least one unit slice has a
+    non-identity Pauli stabilizer (`∃ q ≠ 0, c_q(φ)² = 1`). -/
 theorem twoStateJ_gt_two_of_stabilizer {m : ℕ} (hm : 4 ≤ m) {φ₁ φ₂ : QState m}
     (h1 : IsUnitState φ₁) (h2 : IsUnitState φ₂)
     (hstab : ∃ q : PauliIdx m, q ≠ 0 ∧
@@ -677,7 +699,9 @@ theorem twoState_indefiniteSpread_ge {m : ℕ} (hm : 1 ≤ m) {φ₁ φ₂ : QSt
         (D ^ 2 / (D ^ 2 - 1)) * (4 * (1 - g2) ^ 3) := by
   sorry
 
-/-- [40] Theorem 5.8(i) — Spectral equivalence with the bulk-eigenvalue floor `c₀` (all `m ≥ 1`). -/
+/-- [40] Theorem 5.8(i) — Spectral spread upper bound from the all-distinct-pairs bulk-eigenvalue
+    floor `c₀` (requires the floor after removing every pair of distinct indices `i_max ≠ i_min`,
+    all `m ≥ 1`). -/
 theorem twoState_indefiniteSpread_le_of_bulkFloor {m : ℕ} (hm : 1 ≤ m)
     {τ : PauliIdx m → ℝ} (h0 : τ 0 = 0)
     (hpm : ∀ r : PauliIdx m, r ≠ 0 → τ r = 1 ∨ τ r = -1)

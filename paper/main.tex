@@ -118,9 +118,9 @@ For an $n$-qubit pure quantum state $\ket{\psi} \in (\C^2)^{\otimes n}$ ($d = 2^
 
 This work develops a general-$n$ asymptotic theory structured around a strict three-tier epistemic separation---between $91$ general-$n$/$m$ theorems machine-checked in Lean~4's pure kernel (\lean{AsymptoticMagic}, zero \lean{sorry}, zero \lean{native\_decide}, standard axioms only), self-contained analytic proofs in prose, and reproducible numerical experiments in \lean{scripts/}:
 \begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=0pt,parsep=0pt,topsep=1pt]
-  \item \textbf{Asymptotic contextuality scaling and twin-star Pauli-SIC classifications:} We establish the exact scaling $1 - 2\rho_n^* = \Theta(2^{-n/2})$ ($\frac{1}{7}2^{-n/2} \le 1 - 2\rho_n^* < \frac{2\sqrt{d+1}}{d+2}$ for all $n \ge 4$, with equality at the $n = 3$ Hoggar SIC), prove the quantitative double equivalence $\liminf F_n^* = 2 \Rightarrow \limsup \alpha_n^* = 1 \Leftrightarrow \limsup c_n^* = 2$ (exposing a sparse-spike gap separating $F_n^*$ from $\alpha_n^*$ and $c_n^*$), and give unified three-line cubic-trace classifications of both complex Pauli-SICs ($n \in \{1, 3\}$) and real Pauli-SICs ($m \in \{1, 4\}$) from the single Diophantine equation $2^k + 1 = s^2$.
-  \item \textbf{Exact ceilings of standard polynomial, LP, and Clifford-PPT hierarchies:} We prove that no pure-$c_p^2$ / Bell-sampling Delsarte linear program beats Welch; establish exact characteristic-$2$ Gowers-$U^3(\F_2^n)$ coset floors, complex-symmetric $\Sigma = \ketbra{\psi}{\psi^*}$ Parseval duality, and a quartic trace sandwich for $\alpha_n^*$; and analyze the $R_{4m}$-ideal Clifford-PPT hierarchy---explicitly solving $t = 8$ ($d_0(\tau_2) = 64$, $d_0(\tau_4) = 52 + 2\sqrt{574} \approx 99.92 < 128$), proving the universal $O^\varepsilon(4m-2,2)$ bidiagonal projection and permanent $C_2 > 0$ sign flip for $t \ge 16$, and presenting exact $k_{\mathrm{Sym}}\le 2$ and Monte Carlo evidence for a single-exponential threshold $d_0(4m,2m) = \Theta(2^{4m})$ with super-exponentially suppressed weight $p_0 = 2^{-8m^2 + O(m\log m)}$.
-  \item \textbf{Pauli-slicing renormalization ($n \to n-1$) and unconditional $\frac{17}{8} > 2$ constant gaps:} Exploiting the unique $k = 1$ positive-definite slicing identity (zero $4$-body cancellation), we prove $F_{m+1}^* \ge (1 - (2^{m+1}+1)^{-1/2})^4 \Jfunc_m^*$ unconditionally, with self-dual $\Jfunc_m(\phi_+, \phi_-) = \frac{1}{8}(F_m(\phi_+) + F_m(\phi_-)) + \frac{5}{4}G_m(\phi_+, \phi_-)$. Via hyperplane, quadric, and arbitrary additive-subgroup concentration, we prove the first unconditional $O(1)$ constant gaps above~$2$: whenever either slice has any nontrivial stabilizer or is Clifford-real, $\Jfunc_m \ge \frac{17}{8} - O(2^{-m}) \to 2.125 > 2$ ($> 2$ for all $m \ge 4$). We classify $C = 0$ support-disjoint pairs ($m = 2$ rigidity vs.\ an $m = 2k+1 \ge 5$ bent family phase-locked to Clifford-realness), prove a conditional indefinite $(1,1)$-spread reduction, and close its unconstrained Boolean threshold via an explicit rank-$2$ arrowhead construction proving $\beta_m^* \to 1$.
+  \item \textbf{Asymptotic contextuality scaling and twin-star Pauli-SIC exclusions:} We establish the two-sided scaling $1 - 2\rho_n^* = \Theta(2^{-n/2})$ ($\frac{1}{7}2^{-n/2} \le 1 - 2\rho_n^* < \frac{2\sqrt{d+1}}{d+2}$ for all $n \ge 4$, with equality at the $n = 3$ Hoggar SIC), prove the quantitative double equivalence $\liminf F_n^* = 2 \Rightarrow \limsup \alpha_n^* = 1 \Leftrightarrow \limsup c_n^* = 2$ (exposing a sparse-spike gap separating $F_n^*$ from $\alpha_n^*$ and $c_n^*$), and give unified three-line cubic-trace exclusion proofs for complex Pauli-SICs ($n \ge 2, n \neq 3$, independently proving Godsil--Roy's obstruction) and real Pauli-SICs ($m \ge 2, m \neq 4$, with attainability at $m \in \{1, 4\}$ discussed in prose/numerics) from the single Diophantine equation $2^k + 1 = s^2$.
+  \item \textbf{Ceilings of standard polynomial, LP, and Clifford-PPT hierarchies:} We show that the flat hypothetical distribution $q_{\mathrm{SIC}}$ attains the Welch fourth moment while satisfying nonnegativity, normalization, $q(0) = 1/d$, symplectic WHT self-duality, and all Delsarte power-positivity constraints $\widehat{q^k} \ge 0$ ($k \ge 0$), ruling out Welch improvements by any linear program whose constraints are satisfied by $q_{\mathrm{SIC}}$; establish characteristic-$2$ Gowers-$U^3(\F_2^n)$ coset lower bounds, complex-symmetric $\Sigma = \ketbra{\psi}{\psi^*}$ Parseval duality, and a quartic trace sandwich for $\alpha_n^*$; and analyze the $R_{4m}$-ideal Clifford-PPT hierarchy---explicitly solving $t = 8$ ($d_0(\tau_2) = 64$, $d_0(\tau_4) = 52 + 2\sqrt{574} \approx 99.92 < 128$), proving the universal $O^\varepsilon(4m-2,2)$ bidiagonal projection and permanent $C_2 > 0$ sign flip for $t \ge 16$, and presenting exact $k_{\mathrm{Sym}}\le 2$ and Monte Carlo evidence for a single-exponential threshold $d_0(4m,2m) = \Theta(2^{4m})$ with super-exponentially suppressed weight $p_0 = 2^{-8m^2 + O(m\log m)}$.
+  \item \textbf{Pauli-slicing renormalization ($n \to n-1$) and $\frac{17}{8} > 2$ lower-bound limits for structured slices:} Exploiting the unique $k = 1$ positive-definite slicing identity (zero $4$-body cancellation), we prove $F_{m+1}^* \ge (1 - (2^{m+1}+1)^{-1/2})^4 \Jfunc_m^*$, with self-dual $\Jfunc_m(\phi_+, \phi_-) = \frac{1}{8}(F_m(\phi_+) + F_m(\phi_-)) + \frac{5}{4}G_m(\phi_+, \phi_-)$. Via hyperplane, quadric, and arbitrary additive-subgroup concentration, we prove explicit finite-dimensional lower bounds on $\Jfunc_m(\phi_+, \phi_-)$ converging to $\frac{17}{8} = 2.125 > 2$ as $m \to \infty$ (strictly $> 2$ for all $m \ge 4$) whenever at least one unit slice either has a unit complex-symmetric Pauli weight (Clifford-realness) or possesses a non-identity Pauli stabilizer. We analyze $C = 0$ support-disjoint pairs ($m = 2$ rigidity vs.\ an $m = 2k+1 \ge 5$ bent family phase-locked to Clifford-realness), prove a conditional indefinite $(1,1)$-spread reduction, and close its unconstrained Boolean threshold via an explicit rank-$2$ arrowhead construction proving $\beta_m^* \to 1$.
   \item \textbf{Cross-group harmonic analysis, $14$-barrier atlas, and three open conjectures:} Empirical tests show $\Jfunc_{\Z_D}^* > 2$ persists on $\Z_D$ (primes $p \ge 11$, with $SL(2,\F_p)$ Singer-torus eigenstates equidistributing to $\Jfunc \to 3$), yielding a reverse two-state uncertainty principle dual to Lieb's inequality. Finally, our $14$-barrier atlas---combining half-MUB convex barriers, sliced-$y_H(2D)$ $t \le 8$ PPT/SoS/convolution barriers (with heuristic fixed-$t \ge 12$ extension), and the rank-$2$ arrowhead disproof of $\beta_m^* < 1$---isolates three sharp open conjectures in harmonic analysis and additive combinatorics.
 \end{enumerate}
 \end{abstract}
@@ -173,7 +173,7 @@ This manuscript is \textbf{Paper~4} of a four-part research program on Open Quan
   \item \textbf{Paper~1 (\lean{two-qubit-maximal-magic})~\cite{ye2026twoqubit}} (Zenodo \nolinkurl{10.5281/zenodo.24565157}; Palomar \nolinkurl{PALOMAR-2026-11-27-000019} v1): Completely resolves $n = 2$ across all R\'enyi orders $\alpha \ge 2$ via $\mathrm{SU}(4) \cong \mathrm{Spin}(6)$ geometry and a $B_6^+$-equivariant sum-of-squares certificate ($F_2^* = 7/4$, unique $480$-state Clifford orbit of $5$-MUB fiducials, exact $192/288$ Wootters concurrence split).
   \item \textbf{Paper~2 (\lean{multi-qubit-mub-nonexistence})~\cite{ye2026mub}} (Zenodo \nolinkurl{10.5281/zenodo.24566133}; Palomar \nolinkurl{PALOMAR-2026-11-27-000023} v1): Proves that no Alltop phase function~\cite{alltop1980complex} on $\F_2^n$ and no unrestricted Pauli-covariant MUB fiducial exists for any $n \ge 3$ (resolving Conjecture~1 of Damski et~al.~\cite{damski2026product} and refuting the product WH-MUB magic mechanism conjectured by Liu, Low, and Yin~\cite{liu2026maximal}), while proving $F_n(\ket{\psi}) > 2 - 2^{-n}$ for all phase and Lagrangian-annihilated states and introducing the $n = 4$ cubic spike state ($F_4 \approx 2.150520$).
   \item \textbf{Paper~3 (\lean{four-qubit-contextuality-magic})~\cite{ye2026fourqubit}}: Proves the unconditional $4$-qubit separation $F_4(\ket{\psi}) > 31/16$ across all of $\CP^{15}$, determines the exact $4$-qubit contextuality degrees $\CD(\mathcal{Q}^-(7,2)) = 315$ and $\CD(W(7,2)) = 1575$ ($\max_\sigma \mathrm{signCubeSum}_4 = 6615$), lifts this to $\rho_n \ge 5/17$ for all $n \ge 4$, and calibrates the degree-$8$ Gross--Nezami--Walter (GNW)~\cite{gross2021schur} moment-matrix SOS hierarchy on $F_2^* = 7/4$.
-  \item \textbf{Paper~4 (this work, \lean{asymptotic-multiqubit-magic}):} Completely decouples from finite-$n$ search certificates ($10$ pure general-$n$/$m$ Lean~4 modules, $13{,}461$ lines, $91/91$ audited theorems) to map the full asymptotic theory: exact $\Theta(2^{-n/2})$ contextuality scaling, twin-star complex/real Pauli-SIC classifications, exact ceilings of polynomial/LP/Clifford-PPT hierarchies, our new $k = 1$ Pauli-slicing renormalization proving the first unconditional $\frac{17}{8} > 2$ constant-gap theorems, and a $14$-barrier atlas culminating in three sharp cross-disciplinary open conjectures.
+  \item \textbf{Paper~4 (this work, \lean{asymptotic-multiqubit-magic}):} Completely decouples from finite-$n$ search certificates ($10$ pure general-$n$/$m$ Lean~4 modules, $13{,}461$ lines, $91/91$ audited theorems) to map the asymptotic theory: two-sided $\Theta(2^{-n/2})$ contextuality scaling, twin-star complex/real Pauli-SIC exclusions, ceilings of polynomial/LP/Clifford-PPT hierarchies, $k = 1$ Pauli-slicing renormalization with finite-dimensional lower bounds converging to $\frac{17}{8} > 2$ for Clifford-real or stabilizer-sliced pairs, and a $14$-barrier atlas culminating in three cross-disciplinary open conjectures.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -217,16 +217,16 @@ Because asymptotic research naturally blends machine-checked algebra, analytic s
   % Row 1 (y = 0)
   \node[tierA, text width=4.45cm] (ctx)   at (0, 0)     {\textbf{\S3.1 Contextuality Scaling}\\ $\frac{1}{7}2^{-n/2} \le 1-2\rho_n^* < \frac{2\sqrt{d+1}}{d+2}$ ($n\!\ge\!4$)\\ \leantab{AsymptoticContextuality} (14)};
   \node[tierA, text width=4.45cm] (equiv) at (5.15, 0)  {\textbf{\S3.2 Double Equivalence}\\ $F_n^*\!\to\!2 \Rightarrow \alpha_n^*\!\to\!1 \Leftrightarrow c_n^*\!\to\!2$\\ + Sparse-Spike Gap (5)};
-  \node[tierA, text width=4.45cm] (sic)   at (10.30, 0) {\textbf{\S3.3 Twin-Star Pauli-SICs}\\ Complex $n\!\in\!\{1,3\}$, Real $m\!\in\!\{1,4\}$\\ from $2^k+1=s^2$ (7)};
+  \node[tierA, text width=4.45cm] (sic)   at (10.30, 0) {\textbf{\S3.3 Twin-Star Pauli-SICs}\\ Exclusions: Complex $n\!\notin\!\{1,3\}$,\\ Real $m\!\notin\!\{1,4\}$ from $2^k\!+\!1\!=\!s^2$ (7)};
 
   % Row 2 (y = -2.35)
-  \node[tierA, text width=4.45cm] (lp)    at (0, -2.35)     {\textbf{\S4.1--4.2 LP \& Congruence}\\ Pure-$c_p^2$ LP $\le$ Welch;\\ $(S+I)/2 \in M_d(\Zi)$, $I_2\!\to\!2$ (11)};
+  \node[tierA, text width=4.45cm] (lp)    at (0, -2.35)     {\textbf{\S4.1--4.2 LP \& Congruence}\\ $q_{\mathrm{SIC}}$ LP barrier; $(S+I)/2 \in M_d(\Zi)$,\\ $(I_2-\Welch_n)^2 \le (d-1)\Delta F_n$ (11)};
   \node[tierA, text width=4.45cm] (char2) at (5.15, -2.35)  {\textbf{\S4.3 Char-2 Gowers-$U^3$}\\ Thms.~A, B, C \& 3B Sandwich\\ $(\alpha_n^*)^4 \le \frac{\Tr(S^4)}{T_2^2} \le (\alpha_n^*)^2$ (21)};
   \node[tierB, text width=4.45cm] (ppt)   at (10.30, -2.35) {\textbf{\S4.4 $R_{4m}$-PPT Ceiling}\\ $t=8$: $d_0=52+2\sqrt{574}$; $C_2>0$ ($t\!\ge\!16$);\\ $t=12,16$ scaling (5 Lean + B/C)};
 
   % Row 3 (y = -4.85)
   \node[tierA, text width=4.45cm, minimum height=1.80cm] (slice)  at (0, -4.85)     {\textbf{\S5.1 $k=1$ Pauli Slicing}\\ $F_{m+1}^* \ge (1-(d+1)^{-1/2})^4 \Jfunc_m^*$\\ Self-dual $\Jfunc_m$ (8)};
-  \node[tierA, text width=4.45cm, minimum height=1.80cm] (gap)    at (5.15, -4.85)  {\textbf{\S5.2 Unconditional $\frac{17}{8} > 2$ Gaps}\\ Hyperplane, Quadric \& All-$k$ Subgroup\\ $\Jfunc_m \ge 2 + \frac{\Lambda^2}{8} - O(D^{-1})$ (13)};
+  \node[tierA, text width=4.45cm, minimum height=1.80cm] (gap)    at (5.15, -4.85)  {\textbf{\S5.2 Structured $\frac{17}{8} > 2$ Limits}\\ Real/Stab Slices \& All-$k$ Subgroup\\ $\Jfunc_m \ge 2 + \frac{\Lambda^2}{8} - O(D^{-1})$ (13)};
   \node[tierA, text width=4.45cm, minimum height=1.80cm] (spread) at (10.30, -4.85) {\textbf{\S5.3--5.4 $C=0$ \& Spread $\beta_m^*$}\\ Self-dual Identities I--II;\\ Indef.\ spread + Arrowhead $\beta_m^*\!\to\!1$ (7 Lean + B)};
 
   % Row 4 (y = -7.65)
@@ -258,7 +258,7 @@ Because asymptotic research naturally blends machine-checked algebra, analytic s
 \caption{Logical architecture of the paper and strict three-tier epistemic separation across Sections~\ref{sec:contextuality}--\ref{sec:frontier}. Numbers in parentheses indicate audited Lean~4 theorems per block (summing to $91/91$ in \lean{Audit.lean}).}\label{fig:architecture}
 \end{figure}
 
-Our narrative follows a clear progression (\Cref{fig:architecture}): \Cref{sec:prelim} establishes conventions and the two \emph{Golden Litmus Tests} that any valid asymptotic proof technique must pass; \Cref{sec:contextuality} proves the exact $\Theta(2^{-n/2})$ contextuality scaling, quantitative double equivalence, and twin-star complex/real Pauli-SIC classifications; \Cref{sec:barriers} maps the structural ceilings of Delsarte LPs, spectral quantization, characteristic-$2$ Gowers-$U^3$ methods, and the $R_{4m}$-ideal Clifford-PPT hierarchy; \Cref{sec:slicing} introduces $k = 1$ Pauli-slicing renormalization, proves the first unconditional $\frac{17}{8} > 2$ constant-gap theorems, dissects exact $C = 0$ support-disjoint pairs, derives the conditional indefinite $(1,1)$-spread reduction, and closes its unconstrained Boolean threshold via an explicit rank-$2$ arrowhead construction; \Cref{sec:frontier} develops the cross-group $\Z_D$ harmonic-analysis perspective, establishes Meta-Obstructions~\#11--\#14 in a unified $14$-barrier atlas, and states three surviving sharp open conjectures; finally, \Cref{sec:lean} documents the pure-kernel Lean~4 architecture and verification workflow.
+Our narrative follows a clear progression (\Cref{fig:architecture}): \Cref{sec:prelim} establishes conventions and the two \emph{Golden Litmus Tests} that any valid asymptotic proof technique must pass; \Cref{sec:contextuality} proves the $\Theta(2^{-n/2})$ contextuality scaling, quantitative double equivalence, and twin-star complex/real Pauli-SIC exclusions; \Cref{sec:barriers} maps the structural ceilings of Delsarte LPs, spectral quantization, characteristic-$2$ Gowers-$U^3$ methods, and the $R_{4m}$-ideal Clifford-PPT hierarchy; \Cref{sec:slicing} develops $k = 1$ Pauli-slicing renormalization, proves finite-dimensional lower bounds converging to $\frac{17}{8} > 2$ for Clifford-real or stabilizer-sliced pairs, dissects exact $C = 0$ support-disjoint pairs, derives the conditional indefinite $(1,1)$-spread reduction, and closes its unconstrained Boolean threshold via an explicit rank-$2$ arrowhead construction; \Cref{sec:frontier} develops the cross-group $\Z_D$ harmonic-analysis perspective, establishes Meta-Obstructions~\#11--\#14 in a unified $14$-barrier atlas, and states three surviving sharp open conjectures; finally, \Cref{sec:lean} documents the pure-kernel Lean~4 architecture and verification workflow.
 
 % ==============================================================================
 \section{Preliminaries, Conventions, and the Two Golden Litmus Tests}\label{sec:prelim}
@@ -278,7 +278,7 @@ Here $a \cdot b$ denotes the integer Hamming weight of the bitwise overlap (modu
 \end{equation}
 Notice that $P_p$ is real symmetric ($P_p^T = P_p$) if and only if $Q_0(p) = 0$, and purely imaginary skew-symmetric ($P_p^T = -P_p$) if and only if $Q_0(p) = 1$. The translates $Q_p(q) := Q_0(q) + \omega(p, q) \pmod 2$ parameterize the $2^{2n}$ quadratic forms polarizing to $\omega$: the $d(d+1)/2$ forms with $Q_0(p) = 0$ are \emph{hyperbolic} (Arf invariant $+1$, having $d(d+1)/2$ zeros), while the $d(d-1)/2$ forms with $Q_0(p) = 1$ are \emph{elliptic} (Arf invariant $-1$, having $d(d-1)/2$ zeros). In projective notation, $\F_2^{2n} \setminus \{0\}$ with isotropic lines $\{p, q, p \oplus q\}$ ($\omega(p,q) = 0$) is the binary symplectic polar space $W(2n-1, 2)$, and for any $c_0$ with $Q_0(c_0) = 1$ the set $\mathcal{Q}^-(2n-1, 2) := \{p \neq 0 : Q_{c_0}(p) = 0\}$ is an elliptic quadric of size $(2^{n-1}-1)(2^n+1)$.
 
-Two Pauli operators satisfy $P_p P_q = (-1)^{\omega(p,q)} P_q P_p = \gamma(p,q) P_{p\oplus q}$, where $\gamma(p, q) \in \{\pm 1\}$ whenever $\omega(p, q) = 0$ (and $\gamma(p, q) \in \{\pm i\}$ when $\omega(p, q) = 1$). Explicitly, for $p = (a, b)$ and $q = (c, d)$, $\gamma(p, q) = i^{a\cdot b + c\cdot d - (a\oplus c)\cdot(b\oplus d)}(-1)^{a\cdot d}$, which on commuting pairs ($\omega(p, q) = 0$) reduces to $(-1)^{(n_+ - n_-)/2}$, where $n_+$ (resp.\ $n_-$) counts qubit positions where $(P_p, P_q)$ forms a cyclically positive pair $(X,Y), (Y,Z), (Z,X)$ (resp.\ negative pair $(Y,X), (Z,Y), (X,Z)$).
+Two Pauli operators satisfy $P_p P_q = (-1)^{\omega(p,q)} P_q P_p = \gamma(p,q) P_{p\oplus q}$, where $\gamma(p, q) \in \{\pm 1\}$ whenever $\omega(p, q) = 0$ (and $\gamma(p, q) \in \{\pm i\}$ when $\omega(p, q) = 1$). Explicitly, in the tensor-product convention~\eqref{eq:pauli-action} ($P_p = P_p^\otimes := i^{\abs{a\wedge b} \bmod 4} Z^b X^a$ with integer overlap $\abs{a\wedge b} = \sum_j a_j b_j$), for $p = (a, b)$ and $q = (c, d)$ we have $\gamma^\otimes(p, q) = i^{\abs{a\wedge b} + \abs{c\wedge d} - \abs{(a\oplus c)\wedge(b\oplus d)}}(-1)^{a\cdot d}$, which on commuting pairs ($\omega(p, q) = 0$) reduces to $(-1)^{(n_+ - n_-)/2}$, where $n_+$ (resp.\ $n_-$) counts qubit positions where $(P_p^\otimes, P_q^\otimes)$ forms a cyclically positive pair $(X,Y), (Y,Z), (Z,X)$ (resp.\ negative pair $(Y,X), (Z,Y), (X,Z)$). In the Lean~4 library (\lean{AsymptoticMagic/PauliGroup.lean} and \lean{Challenge.lean}), the Hermitian involutive Pauli basis reduces the phase exponent modulo~$2$, setting $P_p^{\mathrm{Lean}} := i^{(a\cdot b)\bmod 2} Z^b X^a$ with commuting product sign $\gamma^{\mathrm{Lean}}(p, q) = (-1)^{Q_0(p) Q_0(q) + a\cdot d}$. The two Hermitian bases differ solely by the diagonal sign gauge $\eta(a, b) := (-1)^{\lfloor \abs{a\wedge b}/2 \rfloor} \in \{\pm 1\}$, namely $P_{a,b}^\otimes = \eta(a,b)\,P_{a,b}^{\mathrm{Lean}}$. Consequently, every sign-gauge-invariant quantity ($F_n$, $c_p^2$, $w_p$, $\alpha_n$, $\rho_n^*$, $\Jfunc_m$, and the family of operators $\{S(\sigma)\}_\sigma$) is identical in both conventions, while any fixed sign assignment $\sigma$ in Lean's $\bmod\,2$ convention transports to $\widetilde{\sigma}_{a,b} := \eta(a,b)\,\sigma_{a,b}$ in the tensor-product $\bmod\,4$ convention with identical operator $S(\widetilde{\sigma}) = S^{\mathrm{Lean}}(\sigma)$ and identical frustration count on every commuting pair.
 
 \subsection{Pauli expectations, sign operators, and complex-symmetric coupling}
 
@@ -318,10 +318,10 @@ A central methodological lesson of this study is that almost every generic analy
 \end{itemize}
 
 % ==============================================================================
-\section{Asymptotic Contextuality Scaling, Double Equivalence, and Twin-Star Pauli-SIC Classifications}\label{sec:contextuality}
+\section{Asymptotic Contextuality Scaling, Double Equivalence, and Twin-Star Pauli-SIC Exclusions}\label{sec:contextuality}
 % ==============================================================================
 
-We first establish the exact asymptotic scaling of Pauli contextuality on $W(2n-1, 2)$ and $\mathcal{Q}^-(2n-1, 2)$, formalize its quantitative equivalence with Pauli $\ell_1$-flatness and fourth moments, and derive the unified three-line classifications of complex and real Pauli-SICs.
+We first establish the asymptotic scaling of Pauli contextuality on $W(2n-1, 2)$ and $\mathcal{Q}^-(2n-1, 2)$, formalize its quantitative equivalence with Pauli $\ell_1$-flatness and fourth moments, and derive unified three-line exclusion theorems for complex and real Pauli-SICs.
 
 \subsection{Exact asymptotic contextuality law: \texorpdfstring{$1 - 2\rho_n^* = \Theta(2^{-n/2})$}{1 - 2 rho\_n* = Theta(2\^{}(-n/2))}}\label{sec:ctx-scaling}
 
@@ -352,11 +352,11 @@ Let $n \ge 2$ and $d = 2^n$.
     1 - 2\rho_n(\sigma) \ge \frac{1}{7}\,2^{-n/2}
   \end{equation}
   (\lean{exists\_signAssign\_omega\_inv\_sqrt}).
-  \item \textbf{Exact all-$n$ \lean{spike} frustration formula and asymptotic suboptimality:} For the $\mathrm{GL}(n, \F_2)$-invariant spike sign assignment $\sigma^{\mathrm{spike}}_n$ (which attains $\CD(W(7,2)) = 1575$ at $n = 4$~\cite{ye2026fourqubit}), every $n \ge 2$ satisfies
+  \item \textbf{Exact all-$n$ \lean{spike} frustration formula and asymptotic suboptimality:} Under Lean's $\bmod\,2$ Pauli phase convention ($\gamma^{\mathrm{Lean}}(p,q) = (-1)^{Q_0(p)Q_0(q)+a\cdot d}$, \Cref{sec:prelim}), the $\mathrm{GL}(n, \F_2)$-invariant spike sign assignment $\sigma^{\mathrm{spike}}_n$ ($+1$ when $a = 0$ or $b = 0$, $-1$ otherwise; attaining $18/90$ frustrated ordered pairs at $n = 2$ and $\CD(W(7,2)) = 1575$ at $n = 4$~\cite{ye2026fourqubit}) satisfies for every $n \ge 2$
   \begin{equation}\label{eq:spike-frust}
     1 - 2\rho_n(\sigma^{\mathrm{spike}}_n) = \frac{9(d - 2)}{(d+1)(d+2)} = \Theta(2^{-n})
   \end{equation}
-  (\lean{frustPairs\_spikeSign\_all}, \lean{spikeSign\_frust\_gap\_eq}). Thus $\sigma^{\mathrm{spike}}_n$ is strictly suboptimal for all $n \ge 12$ (\lean{spikeSign\_strictly\_suboptimal\_asymptotic}), and empirically already at $n = 5$.
+  (\lean{frustPairs\_spikeSign\_all}, \lean{spikeSign\_frust\_gap\_eq}); in the tensor-product $\bmod\,4$ convention~\eqref{eq:pauli-action}, the gauge-transported assignment $\widetilde{\sigma}^{\mathrm{spike}}_{a,b} := (-1)^{\lfloor\abs{a\wedge b}/2\rfloor}\sigma^{\mathrm{spike}}_{a,b}$ obeys the identical formula~\eqref{eq:spike-frust}. Thus $\sigma^{\mathrm{spike}}_n$ (and equivalently $\widetilde{\sigma}^{\mathrm{spike}}_n$) is strictly suboptimal for all $n \ge 12$ (\lean{spikeSign\_strictly\_suboptimal\_asymptotic}), and empirically already at $n = 5$.
 \end{enumerate}
 \end{theorem}
 
@@ -408,26 +408,26 @@ Combining \textup{(i)--(iii)} gives the exact asymptotic chain
 The left implication in~\eqref{eq:equiv-chain} is strictly one-way. Frobenius proximity $\norm{r_t - \ketbra{\psi}{\psi}}_F^2 = o(1)$ controls only the $\ell_2$ perturbation $\sum_{p \neq 0} e_p^2 = o(d)$ where $c_p(\psi) = \sigma_p/\sqrt{d+1} + e_p$. A sparse subset of $O(d)$ Pauli operators with expectations of size $\Omega(d^{-1/4})$ contributes $O(d^{1/2}) = o(d)$ to $\sum e_p^2$ (leaving $\alpha_n \to 1$ and $c_n \to 2$ unharmed), while contributing $\Omega(d \cdot (d^{-1/4})^4) = \Omega(1)$ to $F_n = 1 + \sum c_p^4$! Empirically (\Cref{tab:3B-calib}), this gap appears sharply at $n = 6$ ($\ket{\mathrm{Hoggar}}^{\otimes 2}$ raises $c_6$ by $+0.19$ over min-$F_6$ while jumping to $F_6 = 256/81 \approx 3.1605$) and at $n = 9$ (the $5$-block $(3+6)$ Kerdock state maintains $\alpha_9 = 0.93554$ while $F_9 = 4.1489$). Strategically, \textbf{proving $\liminf F_n^* > 2$ directly is strictly weaker---and potentially strictly more accessible---than proving $\limsup c_n^* < 2$}.
 \end{remark}
 
-\subsection{Twin-star three-line cubic-trace classifications of Complex and Real Pauli-SICs}\label{sec:twinstar}
+\subsection{Twin-star three-line cubic-trace exclusions of Complex and Real Pauli-SICs}\label{sec:twinstar}
 
-A striking unification emerges when comparing complex Pauli-SICs ($F_n = \frac{2d}{d+1}$) with real Pauli-SICs ($F_m = \frac{3D}{D+2}$): both reduce in three elementary lines, with zero Galois theory, to the \emph{exact same} Diophantine equation $2^k + 1 = s^2 \iff k = 3$, shifted by one qubit.
+A striking unification emerges when comparing complex Pauli-SICs ($F_n = \frac{2d}{d+1}$) with real Pauli-SICs ($F_m = \frac{3D}{D+2}$): both exclusion proofs reduce in three elementary lines, with zero Galois theory, to the \emph{exact same} Diophantine equation $2^k + 1 = s^2 \iff k = 3$, shifted by one qubit.
 
-\begin{theorem}[Twin-Star Elementary Classifications of Complex and Real Pauli-SICs \tierA]\label{thm:twinstar}
+\begin{theorem}[Twin-Star Elementary Exclusions of Complex and Real Pauli-SICs \tierA]\label{thm:twinstar}
 \leavevmode
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
   \item \textbf{Diophantine core:} For every natural number $k \neq 3$, $2^k + 1$ is never a perfect square and $\sqrt{2^k + 1} \notin \Q$ (\lean{pow\_two\_add\_one\_ne\_sq}, \lean{sqrt\_pow\_two\_add\_one\_ne\_rat}).
-  \item \textbf{Complex Pauli-SICs ($n \in \{1, 3\}$):} For every $n \ge 2$ with $n \neq 3$ ($d = 2^n$), every sign assignment $\sigma$ and every unit state $\ket{\psi} \in (\C^2)^{\otimes n}$ obey the strict inequalities
+  \item \textbf{Complex Pauli-SIC exclusion ($n \ge 2,\, n \neq 3$):} For every $n \ge 2$ with $n \neq 3$ ($d = 2^n$), every sign assignment $\sigma$ and every unit state $\ket{\psi} \in (\C^2)^{\otimes n}$ obey the strict inequalities
   \begin{equation}\label{eq:no-complex-sic}
     1 - 2\rho_n(\sigma) < \frac{2\sqrt{d+1}}{d+2},
     \qquad
     F_n(\ket{\psi}) > \frac{2d}{d+1}
   \end{equation}
   (\lean{signCubeSum\_lt\_spectral}, \lean{frustPairs\_gt\_spectral}, \lean{no\_pauli\_sic\_via\_cubic\_trace}).
-  \item \textbf{Real Pauli-SICs ($m \in \{1, 4\}$):} For every $m \ge 1$ ($D = 2^m$) and every real unit state $\ket{\phi} \in \R^D$ ($\ImPart(\phi(x)) = 0$ for all $x$), $c_p(\phi) = 0$ on all $D(D-1)/2$ antisymmetric Paulis ($Q_0(p) = 1$, \lean{pauliExpect\_eq\_zero\_of\_real\_antisym}) and $F_m(\ket{\phi}) \ge \frac{3D}{D+2}$ (\lean{pauliMoment4\_real\_state\_ge}). Moreover, for every $m \ge 2$ with $m \neq 4$, every real unit state obeys the strict separation
+  \item \textbf{Real Pauli-SIC exclusion ($m \ge 2,\, m \neq 4$):} For every $m \ge 1$ ($D = 2^m$) and every real unit state $\ket{\phi} \in \R^D$ ($\ImPart(\phi(x)) = 0$ for all $x$), $c_p(\phi) = 0$ on all $D(D-1)/2$ antisymmetric Paulis ($Q_0(p) = 1$, \lean{pauliExpect\_eq\_zero\_of\_real\_antisym}) and $F_m(\ket{\phi}) \ge \frac{3D}{D+2}$ (\lean{pauliMoment4\_real\_state\_ge}). Moreover, for every $m \ge 2$ with $m \neq 4$, every real unit state obeys the strict separation
   \begin{equation}\label{eq:no-real-sic}
     F_m(\ket{\phi}) > \frac{3D}{D+2} = 3 - \frac{6}{D+2}
   \end{equation}
-  (\lean{no\_real\_pauli\_sic\_all}).
+  (\lean{no\_real\_pauli\_sic\_all}). Attainability at the two unexcluded cases $m = 1$ ($\ket{H} = (\cos\frac{\pi}{8}, \sin\frac{\pi}{8})$) and $m = 4$ is addressed in \Cref{rem:real-sic} and \Cref{tab:real-sic} rather than as a compared Lean existence declaration.
 \end{enumerate}
 \end{theorem}
 
@@ -488,12 +488,12 @@ For every $n \ge 1$ ($d = 2^n$), define the flat hypothetical SIC distribution $
   \item $\widehat{q_{\mathrm{SIC}}^k}(r) \ge 0$ for every integer $k \ge 0$ and every $r \in \F_2^{2n}$ (\lean{sympWHT\_qSIC\_pow\_nonneg});
   \item $d^2 \sum_p q_{\mathrm{SIC}}(p)^2 = \frac{2d}{d+1} = \Welch_n$ (\lean{qSIC\_moment4\_eq\_welch}).
 \end{enumerate}
-Consequently, no sign-blind linear program depending solely on $\{c_p^2\}$ (including all Bell-difference-sampling and Delsarte constraints $\widehat{q^k} \ge 0$) can beat the Welch bound for any $n$.
+Consequently, no linear program over distributions $q : \F_2^{2n} \to \R$ whose constraints are satisfied by $q_{\mathrm{SIC}}$---in particular, nonnegativity, normalization, $q(0) = 1/d$, symplectic WHT self-duality $\widehat{q} = d\,q$, and all Delsarte power-positivity constraints $\widehat{q^k} \ge 0$ ($k \ge 0$)---can certify a bound strictly above the Welch bound $\frac{2d}{d+1}$ for any $n$.
 \end{proposition}
 
-\subsection{Gaussian-integer congruence, stabilizer-basis IPR \texorpdfstring{$I_2 \to 2$}{I\_2 -> 2}, and sign spectra}\label{sec:gauss-ipr}
+\subsection{Gaussian-integer congruence, finite-dimensional IPR estimate, and sign spectra}\label{sec:gauss-ipr}
 
-Since sign-blind LPs fail, a natural next avenue examines the discrete arithmetic of the signed operator $S(\sigma)$ and the computational-basis inverse participation ratio (IPR) $I_2(\psi) := d\sum_{x \in \F_2^n} \abs{\psi(x)}^4$.
+Since sign-blind LPs constrained only by the above Delsarte/Bell-sampling conditions fail, a natural next avenue examines the discrete arithmetic of the signed operator $S(\sigma)$ and the computational-basis inverse participation ratio (IPR) $I_2(\psi) := d\sum_{x \in \F_2^n} \abs{\psi(x)}^4$.
 
 \begin{proposition}[Gaussian-Integer Congruence and Stabilizer-Basis IPR \tierA]\label{prop:gauss-ipr}
 Let $n \ge 2$ ($d = 2^n$).
@@ -503,17 +503,17 @@ Let $n \ge 2$ ($d = 2^n$).
     \frac{S(\sigma) + I}{2} \in M_d(\Zi)
   \end{equation}
   (\lean{signMat\_add\_id\_half\_gaussInt}).
-  \item \textbf{Welch-regime IPR $I_2 \to 2$:} Every unit state $\ket{\psi}$ satisfies $I_2(\psi) = \sum_{b \in \F_2^n} c_{0,b}(\psi)^2$ (\lean{compBasisIPR\_eq\_sum\_Z\_pauliSq}). Whenever $c_{0,b}(\psi)^2 = \frac{1}{d+1}$ for all $b \neq 0$, $I_2(\psi) = \frac{2d}{d+1}$ (\lean{compBasisIPR\_eq\_welch\_of\_flat\_pauli}); in general,
+  \item \textbf{Finite-dimensional IPR estimate ($I_2 \to 2$ when Welch surplus is $o(1/d)$):} Every unit state $\ket{\psi}$ satisfies $I_2(\psi) = \sum_{b \in \F_2^n} c_{0,b}(\psi)^2$ (\lean{compBasisIPR\_eq\_sum\_Z\_pauliSq}). Whenever $c_{0,b}(\psi)^2 = \frac{1}{d+1}$ for all $b \neq 0$, $I_2(\psi) = \frac{2d}{d+1}$ (\lean{compBasisIPR\_eq\_welch\_of\_flat\_pauli}); in general,
   \begin{equation}\label{eq:ipr-stability}
     \left(I_2(\psi) - \frac{2d}{d+1}\right)^{\!2} \le (d - 1)\!\left(F_n(\ket{\psi}) - \frac{2d}{d+1}\right)
   \end{equation}
-  (\lean{compBasisIPR\_sub\_welch\_sq\_le}).
+  (\lean{compBasisIPR\_sub\_welch\_sq\_le}), which implies $I_2(\psi) \to 2$ whenever the Welch surplus vanishes at rate $F_n(\ket{\psi}) - \frac{2d}{d+1} = o(1/d)$.
 \end{enumerate}
 \end{proposition}
 
-\Cref{prop:gauss-ipr} immediately refutes two naive strategies:
+\Cref{prop:gauss-ipr} clarifies two concrete structural points:
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt]
-  \item \textbf{Why flat-amplitude Alltop stability does not obstruct $F_n^* \to 2$:} Paper~2~\cite{ye2026mub} proves $F_n > 2 - 2^{-n}$ on the flat-amplitude hyperplane $I_2 = 1$ ($c_{0,b} = 0$ for all $b \neq 0$). By~\eqref{eq:ipr-stability}, however, any sequence approaching Welch must live in the Porter--Thomas regime $I_2(L; \psi) \to 2$ in \emph{every} stabilizer basis $L$, with off-diagonal kurtosis $\kappa_{\mathrm{off}}(S_{\mathrm{ideal}}) \approx I_2^2 \to 4$ rather than~$1$.
+  \item \textbf{Why flat-amplitude Alltop stability does not obstruct $F_n^* \to 2$:} Paper~2~\cite{ye2026mub} proves $F_n > 2 - 2^{-n}$ on the flat-amplitude hyperplane $I_2 = 1$ ($c_{0,b} = 0$ for all $b \neq 0$). By~\eqref{eq:ipr-stability}, however, any sequence approaching Welch with surplus $o(1/d)$ (in particular, exact Pauli-SICs) must live in the Porter--Thomas regime $I_2(L; \psi) \to 2$ in \emph{every} stabilizer basis $L$, with off-diagonal kurtosis $\kappa_{\mathrm{off}}(S_{\mathrm{ideal}}) \approx I_2^2 \to 4$ rather than~$1$.
   \item \textbf{Refutation of bulk $-3$ eigenvalue quantization \tierC:} Because $S(\sigma)$ has odd-integer diagonal entries and even off-diagonal real/imaginary parts (equivalently $(S(\sigma)+I)/2 \in M_d(\Zi)$), any integer eigenvalue of $S(\sigma)$ must be odd ($\lambda \equiv 1 \pmod 2$). Empirically, the extremal bulk clusters in \Cref{tab:sign-spectra} concentrate on the tighter residue class $\lambda \equiv 1 \pmod 4$ ($-3, -7, -11, -15, \dots$); at $n = 3, 4, 5$, they sit entirely at $-3$, raising the question of whether $-3$ quantization blocks tracking $-\sqrt{d+1}$. Full exact diagonalization of $S(\sigma_n^*)$ for $n = 3..8$ (\Cref{tab:sign-spectra}, \lean{scripts/sign\_spectrum\_n3\_to\_n8.c}) decisively refutes this: at $n = 7$, $125/128$ eigenvalues are exact integers $\equiv 1 \pmod 4$ with $-7$ ($\times 60$) overtaking $-3$ ($\times 48$), and at $n = 8$ (\lean{seed 0}, a $9$-block CCKS Kerdock real-MUB superposition~\cite{calderbank1997z4kerdock}), $177/256$ eigenvalues are exact $\equiv 1 \pmod 4$ integers with a large cluster at $-15$ ($\times 66$) right beside $-\sqrt{257} \approx -16.03$.
 \end{itemize}
 
@@ -571,9 +571,9 @@ Let $n \ge 1$, $d = 2^n$, $S := \F_2^n \setminus \{0\}$, and $\ket{\psi} \in (\C
   \end{align}
   (\lean{indivCosetReEnergy\_eq}, \lean{indivCosetReEnergy\_ge}). At Welch IPR $r_0 = \frac{2}{d+1}$,
   \begin{equation}\label{eq:welch-coset-floor}
-    S_{\mathrm{indiv,Re}} \ge \frac{2d(d - 17)}{(d+1)^2} \xrightarrow{n \to \infty} 2
+    S_{\mathrm{indiv,Re}} \ge \frac{2d(d - 17)}{(d+1)^2}, \qquad \text{with lower bound } \frac{2d(d - 17)}{(d+1)^2} \xrightarrow{n \to \infty} 2
   \end{equation}
-  (\lean{indivCosetReEnergy\_ge\_welch\_floor}). This passes Golden Litmus Test~1 sharply: at $n = 3$ ($d = 8$), $d - 17 = -9 < 0$ allows the Hoggar SIC to annihilate $S_{\mathrm{indiv,Re}} = 0$ coset-by-coset in its canonical basis, whereas for all $n \ge 5$ ($d \ge 32 > 17$) coset-by-coset cancellation is impossible in every Clifford basis.
+  (\lean{indivCosetReEnergy\_ge\_welch\_floor}). This passes Golden Litmus Test~1: at $n = 3$ ($d = 8$), $d - 17 = -9 < 0$ makes the lower bound~\eqref{eq:welch-coset-floor} negative and non-binding. For the canonical Hoggar vector proportional to $(-1 + 2i, 1, \dots, 1)$, the two cosets of each $2$-plane carry opposite real contributions that cancel to $H(a, u) = 0$ in the summed box while producing strictly positive single-coset energy $S_{\mathrm{indiv,Re}} = 14/27 \approx 0.5185$ (\Cref{tab:gowers-flow}). Conversely, for every $n \ge 5$ ($d \ge 32 > 17$), the lower bound~\eqref{eq:welch-coset-floor} is strictly positive and tends to $2$ as $n \to \infty$, ruling out $S_{\mathrm{indiv,Re}} = 0$ and forcing $S_{\mathrm{indiv,Re}} \ge 2 - o(1)$ in every Clifford basis with $r_0 = 2/(d+1)$ (note that the expression tending to $2$ is the lower bound rather than $S_{\mathrm{indiv,Re}}$ itself, which can remain strictly larger---for example, tending to $8$ on hyperplane-concentrated Born probabilities satisfying $r_0 = 2/(d+1)$).
   \item \textbf{Theorem~B (Complex-symmetric $\Sigma = \ketbra{\psi}{\psi^*}$ Parseval duality and Takagi bound):} Recall $\tilde{c}_p = \bra{\psi^*}P_p\ket{\psi}$ and $w_p = \abs{\tilde{c}_p}^2$. Then $\tilde{c}_p = 0$ for all $Q_0(p) = 1$ (\lean{symPauliExpect\_eq\_zero\_of\_antisym}), and on the $d(d+1)/2$ symmetric Paulis $\mathrm{Sym}_n := \{p : Q_0(p) = 0\}$:
   \begin{equation}\label{eq:thmB-identities}
     w_p = \frac{1}{d}\sum_{q \in \F_2^{2n}} (-1)^{Q_p(q)}\, c_q^2,
@@ -607,7 +607,7 @@ For an even-$n = 2m$ ($d = 4^m$) Pauli-MUB fiducial in a stabilizer basis where 
 \end{remark}
 
 \paragraph{Empirical diagnostics and why Gowers-$U^3$ / Path~3B stall before $O(1)$ \tierC.}
-\Cref{tab:gowers-flow} (\lean{scripts/gowers\_u3\_clifford\_flow.c}, \lean{scripts/phase\_states\_f2n.c}) shows that under random Clifford bases, $96.8\%$--$98.5\%$ of the Welch surplus sits in $E_H$ as a diffuse bulk floor (participation ratio $\mathrm{PR}_{\mathrm{frac}} \in [0.15, 0.26]$ across all $(d-1)(d-2)/2$ pairs), while $\Z_4, \Z_8$ Zauner SICs achieve $F_{\Z_d} = \Welch_d$ to $10^{-15}$ yet exhibit strictly positive characteristic-$2$-style squared-amplitude energy ($0.08000$ at $d = 4$, $0.07723$ at $d = 8$), confirming Litmus Test~2. However, although \Cref{thm:char2-suite}(ii) forces $S_{\mathrm{indiv,Re}} \to 2$ (requiring cross-coset $3$-cubes to cancel by $-2$), the $\Theta(d^4)$ affine $3$-cubes carry total $\ell_1$ budget $\Theta(d) \gg 2$, blocking naive amplitude-budget proofs. Likewise, \Cref{tab:3B-calib} (\lean{scripts/max\_alpha\_cn\_n3\_to\_n8.c}, \lean{scripts/kerdock\_n7\_n8\_n9\_check.c}, \lean{scripts/complex\_sym\_alpha\_tilde.c}) confirms that $c_n^*$ peaks at the low-dimensional $n = 7$ Kerdock sweet spot ($c_7 = 1.79675$) before dropping back at $n = 8, 9$ ($1.62881 \to 1.59078$), while $\tilde{\alpha}_n^*$ shares the sparse-spike loophole ($\tilde{\alpha}_n^* \in [0.954, 0.990]$ for $n = 4..9$).
+\Cref{tab:gowers-flow} (\lean{scripts/gowers\_u3\_clifford\_flow.c}, \lean{scripts/phase\_states\_f2n.c}) shows that under random Clifford bases, $96.8\%$--$98.5\%$ of the Welch surplus sits in $E_H$ as a diffuse bulk floor (participation ratio $\mathrm{PR}_{\mathrm{frac}} \in [0.15, 0.26]$ across all $(d-1)(d-2)/2$ pairs), while $\Z_4, \Z_8$ Zauner SICs achieve $F_{\Z_d} = \Welch_d$ to $10^{-15}$ yet exhibit strictly positive characteristic-$2$-style squared-amplitude energy ($0.08000$ at $d = 4$, $0.07723$ at $d = 8$), confirming Litmus Test~2. However, although \Cref{thm:char2-suite}(ii) gives a Welch lower bound tending to $2$ on $S_{\mathrm{indiv,Re}}$ (requiring cross-coset $3$-cubes to cancel at least $2 - o(1)$ whenever $E_H \to 0$), the $\Theta(d^4)$ affine $3$-cubes carry total $\ell_1$ budget $\Theta(d) \gg 2$, blocking naive amplitude-budget proofs. Likewise, \Cref{tab:3B-calib} (\lean{scripts/max\_alpha\_cn\_n3\_to\_n8.c}, \lean{scripts/kerdock\_n7\_n8\_n9\_check.c}, \lean{scripts/complex\_sym\_alpha\_tilde.c}) confirms that $c_n^*$ peaks at the low-dimensional $n = 7$ Kerdock sweet spot ($c_7 = 1.79675$) before dropping back at $n = 8, 9$ ($1.62881 \to 1.59078$), while $\tilde{\alpha}_n^*$ shares the sparse-spike loophole ($\tilde{\alpha}_n^* \in [0.954, 0.990]$ for $n = 4..9$).
 
 \begin{table}[htbp]
 \centering
@@ -842,10 +842,10 @@ $16$ & $\tau_8$ ($8:8$)  & $O^+(14, 2)$            & $+4648$ & $d_0 \lesssim 7.5
 \end{figure}
 
 % ==============================================================================
-\section{Pauli-Slicing Renormalization and \texorpdfstring{$\frac{17}{8} > 2$}{17/8 > 2} Constant-Gap Theorems}\label{sec:slicing}
+\section{Pauli-Slicing Renormalization and \texorpdfstring{$\frac{17}{8} > 2$}{17/8 > 2} Lower-Bound Limits for Structured Slices}\label{sec:slicing}
 % ==============================================================================
 
-The barriers of \Cref{sec:barriers} diagnose why off-the-shelf tools fail to break~$2$ uniformly as $n \to \infty$: low-degree Clifford-PPT moments are blind to characteristic~$2$ until $t = \Omega(n)$, Gowers-$U^3$ amplitude budgets face $\Theta(d)$ slack, and pure integrality yields only $\mathrm{poly}(1/d)$ stability. We now introduce a bespoke recursive mechanism---$k = 1$ \textbf{Pauli-slicing renormalization ($n \to n - 1$)}---that consumes characteristic~$2$ at the very first step, passes both Golden Litmus Tests cleanly, and yields the first unconditional $O(1)$ constant-gap theorems strictly above~$2$.
+The barriers of \Cref{sec:barriers} diagnose why off-the-shelf tools fail to break~$2$ uniformly as $n \to \infty$: low-degree Clifford-PPT moments are blind to characteristic~$2$ until $t = \Omega(n)$, Gowers-$U^3$ amplitude budgets face $\Theta(d)$ slack, and pure integrality yields only $\mathrm{poly}(1/d)$ stability. We now develop a recursive mechanism---$k = 1$ \textbf{Pauli-slicing renormalization ($n \to n - 1$)}---that consumes characteristic~$2$ at the first step, passes both Golden Litmus Tests cleanly, and yields explicit finite-dimensional lower bounds converging to $\frac{17}{8} = 2.125 > 2$ (strictly $> 2$ for all $m \ge 4$) whenever at least one unit slice is Clifford-real or has a non-identity Pauli stabilizer.
 
 \subsection{Exact \texorpdfstring{$k = 1$}{k = 1} Pauli-slicing identity, universal reduction, and self-duality}\label{sec:slicing-core}
 
@@ -909,9 +909,9 @@ Partitioning the $4^{m+1}$ Paulis into $\{I, Z\}\otimes P_r$ and $\{X, Y\}\otime
 \end{enumerate}
 \end{remark}
 
-\subsection{Hyperplane, quadric, and arbitrary additive-subgroup concentration: unconditional \texorpdfstring{$\frac{17}{8} > 2$}{17/8 > 2} constant gaps}\label{sec:seventeen-eighths}
+\subsection{Hyperplane, quadric, and arbitrary additive-subgroup concentration: \texorpdfstring{$\frac{17}{8} > 2$}{17/8 > 2} lower-bound limits for structured slices}\label{sec:seventeen-eighths}
 
-Applying symplectic self-duality~\eqref{eq:symp-selfdual} and Theorem~B~\eqref{eq:thmB-identities} to partitions of $\F_2^{2m} \setminus \{0\}$ yields closed-form lower bounds on $\Jfunc_m$ that break the barrier~$2$ by an unconditional macroscopic constant $\frac{1}{8}$ whenever \emph{either} slice possesses any nontrivial stabilizer, Clifford-realness, or additive-subgroup concentration.
+Applying symplectic self-duality~\eqref{eq:symp-selfdual} and Theorem~B~\eqref{eq:thmB-identities} to partitions of $\F_2^{2m} \setminus \{0\}$ yields closed-form finite-dimensional lower bounds on $\Jfunc_m(\phi_1, \phi_2)$ converging to $\frac{17}{8} = 2.125 > 2$ as $m \to \infty$ (and strictly $> 2$ for all $m \ge 4$) whenever \emph{either} unit slice possesses a non-identity Pauli stabilizer, has unit complex-symmetric Pauli weight (Clifford-realness), or exhibits additive-subgroup concentration.
 
 \begin{theorem}[Hyperplane, Quadric, and All-$k$ Additive-Subgroup Mass Concentration \tierA]\label{thm:subspace-gaps}
 Let $m \ge 1$ ($D = 2^m$) and let $\phi, \phi_1, \phi_2 \in (\C^2)^{\otimes m}$ be unit states.
@@ -930,14 +930,14 @@ Let $m \ge 1$ ($D = 2^m$) and let $\phi, \phi_1, \phi_2 \in (\C^2)^{\otimes m}$ 
     \Jfunc_m(\phi_1, \phi_2) &\ge \frac{3}{2} + \frac{1}{8}\!\left(\frac{(D - 2 + D S_q)^2}{D^2/2 - 1} + \frac{(D - D S_q)^2}{D^2/2}\right) \qquad\text{(\lean{twoStateJ\_ge\_of\_hyperplane})},\label{eq:J-hyperplane}\\
     \Jfunc_m(\phi_1, \phi_2) &\ge \frac{3}{2} + \frac{1}{8}\!\left(\frac{(D - 2 + D W_p)^2}{(D-1)(D+2)/2} + \frac{(D - D W_p)^2}{D(D-1)/2}\right) \qquad\text{(\lean{twoStateJ\_ge\_of\_quadric})}.\label{eq:J-quadric}
   \end{align}
-  \item \textbf{Unconditional $\frac{17}{8} = 2.125 > 2$ constant-gap theorems (Theorem~17.4):} For every $m \ge 2$:
+  \item \textbf{Finite-dimensional lower bounds converging to $\frac{17}{8} = 2.125 > 2$ for Clifford-real and stabilizer slices (Theorem~17.4):} For every $m \ge 2$:
   \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
-    \item If either slice is \emph{Clifford-real} ($\exists p,\, w_p(\phi_1) = 1 \lor w_p(\phi_2) = 1$), then
+    \item If either unit slice has a unit complex-symmetric Pauli weight ($\exists p,\, w_p(\phi_1) = 1 \lor w_p(\phi_2) = 1$, i.e., is \emph{Clifford-real}), then
     \begin{equation}\label{eq:17-8-real}
       \Jfunc_m(\phi_1, \phi_2) \;\ge\; \frac{17}{8} - \frac{16D - 18}{8(D - 1)(D + 2)} \;\xrightarrow{m\to\infty}\; \frac{17}{8} = 2.125,
     \end{equation}
     which is strictly $> 2$ for every $m \ge 4$ (\lean{twoStateJ\_ge\_seventeen\_eighths\_of\_real}, \lean{twoStateJ\_gt\_two\_of\_real}).
-    \item If either slice has \emph{any nontrivial Pauli stabilizer} ($\exists q \neq 0,\, c_q(\phi_1)^2 = 1 \lor c_q(\phi_2)^2 = 1$), then
+    \item If either unit slice has \emph{any non-identity Pauli stabilizer} ($\exists q \neq 0,\, c_q(\phi_1)^2 = 1 \lor c_q(\phi_2)^2 = 1$), then
     \begin{equation}\label{eq:17-8-stab}
       \Jfunc_m(\phi_1, \phi_2) \;\ge\; \frac{17}{8} - \frac{12D - 17}{8(D^2 - 2)} \;\xrightarrow{m\to\infty}\; \frac{17}{8} = 2.125,
     \end{equation}
@@ -1035,11 +1035,11 @@ Let $m \ge 1$ ($D = 2^m$, $T_2 = D(D^2-1)$) and let $\phi_1, \phi_2 \in (\C^2)^{
     \frac{\bigl(\expval{\phi_1}{S(\tau)} - \expval{\phi_2}{S(\tau)}\bigr)^2}{2 T_2}\, M_4(\phi_1, \phi_2)
     \;\ge\; \frac{D^2}{D^2 - 1}\cdot 4(1 - \gamma^2)^3
   \end{equation}
-  (\lean{twoState\_indefiniteSpread\_ge}). Furthermore, if every Boolean sign operator $S(\tau)$ obeys a bulk-eigenvalue floor $\frac{1}{T_2}\sum_{j \notin \{i_{\max}, i_{\min}\}} \lambda_j(S(\tau))^2 \ge c_0$, then for every pair of unit states $e_1, e_2$,
+  (\lean{twoState\_indefiniteSpread\_ge}). Furthermore, if a Boolean sign operator $S(\tau)$ obeys the all-distinct-pairs bulk-eigenvalue floor $\frac{1}{T_2}\sum_{j \notin \{i_{\max}, i_{\min}\}} \lambda_j(S(\tau))^2 \ge c_0$ for \emph{every} pair of distinct eigenvalue indices $i_{\max} \neq i_{\min}$, then for every pair of unit states $e_1, e_2$,
   \begin{equation}\label{eq:thm18-bulk}
     \bigl(\expval{e_1}{S(\tau)} - \expval{e_2}{S(\tau)}\bigr)^2 \le 2(1 - c_0) T_2
   \end{equation}
-  (\lean{twoState\_indefiniteSpread\_le\_of\_bulkFloor}).
+  (\lean{twoState\_indefiniteSpread\_le\_of\_bulkFloor}). (Note that quantifying over all distinct index pairs $i_{\max} \neq i_{\min}$ is strictly stronger in general than removing only a largest and a smallest eigenvalue---since the two eigenvalues of largest magnitude of $S(\tau)$ can share the same sign---and implies~\eqref{eq:thm18-bulk} in one direction via the spectral extrema.)
   \item \textbf{Diagonalized analytic refinement (numerator $4(1 - \gamma^2)^2$) \tierB:} Diagonalizing the rank-$2$ indefinite difference operator $\Delta := \ketbra{\phi_1}{\phi_1} - \ketbra{\phi_2}{\phi_2}$ (whose exact spectrum is $+\sqrt{1-\gamma^2}$, $-\sqrt{1-\gamma^2}$, and $0$ with multiplicity $D - 2$) strengthens~\eqref{eq:thm18-lean} by one factor of $(1 - \gamma^2)^{-1}$ against the spectral spread $\beta(\tau)$:
   \begin{equation}\label{eq:thm18-prose}
     (\beta_m^*)^2 \;\ge\; \beta(\tau)^2 \;\ge\; \frac{D^2}{D^2 - 1}\,\frac{4(1 - \gamma^2)^2}{\sum_{r\neq 0}(c_r(\phi_1) - c_r(\phi_2))^4}
@@ -1151,9 +1151,9 @@ $7$ & $128$ & $8$ & $2.815825$ & ---        & $3.445 / 3.489$ & $0.55918$ & $3.4
   \addplot[domain=1:8, samples=60, dotted, Slate, thick] {4*(2^x)/(2^x + 3)};
   \addlegendentry{Haar average $\mathrm{E}(F_n) = 4d/(d+3) \rightarrow 4$}
 
-  % Unconditional 17/8 = 2.125 constant gap
+  % Asymptotic 17/8 = 2.125 lower-bound limit for real/stabilizer slices
   \addplot[domain=1:8, samples=10, dashdotted, Teal, very thick] {2.125};
-  \addlegendentry{Unconditional gap $\frac{17}{8} = 2.125$ (Thm.~\ref{thm:subspace-gaps})}
+  \addlegendentry{Real/stab.\ slice limit $\frac{17}{8} = 2.125$ (Thm.~\ref{thm:subspace-gaps})}
 
   % Barrier 2.0
   \addplot[domain=1:8, samples=10, dashed, Crimson, thick] {2.0};
@@ -1193,7 +1193,7 @@ $7$ & $128$ & $8$ & $2.815825$ & ---        & $3.445 / 3.489$ & $0.55918$ & $3.4
   \node[font=\scriptsize, Navy, anchor=south] at (axis cs:7.00, 2.47) {Kerdock dip};
 \end{axis}
 \end{tikzpicture}
-\caption{Landscape of multi-qubit magic $F_n^*$ versus the decoupled Pauli-slicing functional $\Jfunc_{n-1}^*$ (\Cref{tab:Jm-table}) alongside the Welch floor, the asymptotic ceiling~$2$, the unconditional $\frac{17}{8} = 2.125$ constant gap of \Cref{thm:subspace-gaps}, and the Haar expectation $4d/(d+3)$.}\label{fig:slicing-landscape}
+\caption{Landscape of multi-qubit magic $F_n^*$ versus the decoupled Pauli-slicing functional $\Jfunc_{n-1}^*$ (\Cref{tab:Jm-table}) alongside the Welch floor, the asymptotic ceiling~$2$, the asymptotic $\frac{17}{8} = 2.125$ lower-bound limit for Clifford-real or stabilizer-sliced pairs (\Cref{thm:subspace-gaps}), and the Haar expectation $4d/(d+3)$.}\label{fig:slicing-landscape}
 \end{figure}
 
 \begin{table}[htbp]
@@ -1423,10 +1423,10 @@ Let $m \ge 1$ ($D = 2^m$).
 \midrule
 1 & Continuous spectral moments of $S(\sigma)$ & A & $\Tr(r_t^3) \le 1$ and $\Tr(S^4)$ Cauchy--Schwarz collapse identically to $c \le 2$ (\S\ref{sec:ctx-scaling}) \\
 2 & Classical single-MUB additive energy & B & Tight at Welch via $1$-spike classical probability distributions \\
-3 & Pure-$c_p^2$ / Bell-sampling Delsarte LPs & A & $q_{\mathrm{SIC}}$ satisfies $\widehat{q^k} \ge 0$ ($\forall k$) while attaining $\Welch_n$ (\Cref{prop:lp-barrier}) \\
+3 & Sign-blind LPs satisfied by $q_{\mathrm{SIC}}$ & A & $q_{\mathrm{SIC}}$ satisfies $q \ge 0$, $\sum q = 1$, $q(0)=1/d$, $\widehat{q}=dq$, and $\widehat{q^k} \ge 0$ ($\forall k$) at $\Welch_n$ (\Cref{prop:lp-barrier}) \\
 4 & Fixed $t = 8$ Clifford-PPT SDP ($n \ge 7$) & B/C & All $5$ cones turn PSD on $y_H(d)$ for $d > 52 + 2\sqrt{574} \approx 99.92 < 128$ (\Cref{prop:t8-witnesses}) \\
 5 & Multi-block MUB/Kerdock ansatz for $F_n \to 2$ & C & Two-horned obstruction: few blocks blow up intra-block $F$; many blocks trigger cross-interference (\Cref{tab:3B-calib}) \\
-6 & Bulk $-3$ quantization \& flat $I_2 = 1$ stability & A/C & Bulk tracks $-\sqrt{d+1}$ in $\equiv 1\pmod 4$ steps ($-3 \to -7 \to -15$) and $I_2 \to 2$ (\Cref{prop:gauss-ipr}, \Cref{tab:sign-spectra}) \\
+6 & Bulk $-3$ quantization \& flat $I_2 = 1$ stability & A/C & Bulk tracks $-\sqrt{d+1}$ in $\equiv 1\pmod 4$ steps ($-3 \to -7 \to -15$); $(I_2-\Welch_n)^2 \le (d-1)(F_n-\Welch_n)$ gives $I_2 \to 2$ for $o(1/d)$ surplus (\Cref{prop:gauss-ipr}, \Cref{tab:sign-spectra}) \\
 7 & Heavy finite-$n$ certificate scaling & B & Finite DPLL / $381$-dim SDP certificates cannot cross $n \to \infty$ \\
 8 & General $t = 4m$ $R_{4m}$-ideal Clifford-PPT & A/B/C & $C_2 > 0$ permanently ($t \ge 16$, Tier~A/B), $p_0 = 2^{-8m^2+O(m\log m)}$ (Tier~B), empirical $d_0(4m,2m) = \Theta(2^{4m})$ (Tier~C; \Cref{thm:r4m-core}) \\
 9 & Single-MUB WHT \& single-stab $4$th moment & B & Porter--Thomas moments $(1,2,6,24)$ feasible inside a single MUB; overlap $4$th moment $24 > 20$ gives zero gap \\
