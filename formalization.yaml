@@ -21,8 +21,10 @@ project:
     ingredients of the asymptotic chain linking F_n*, α_n*, and c_n* (bounding F_n from a
     contextuality cap c < 2, bounding α_n from F_n, and extracting a unit state satisfying
     α_n(ψ) >= √((d - 1)/d) · (d + 2)/(2√(d(d + 1))) · c_n(σ) where c_n(σ) = √d(1 - 2 ρ_n(σ))
-    (prefactor tending to 1/2 as n -> ∞), while the separate forward Rayleigh cubic step
-    α_n* -> 1 => c_n* -> 2 is proved in Audit.lean and the manuscript), the universal real-state
+    (prefactor tending to 1/2 as n -> ∞), while the two finite-dimensional forward Rayleigh cubic
+    inequalities (matTr_cube_ge_of_rayleigh and signCubeSum_ge_of_L1) are proved in
+    AsymptoticContextuality.lean and included in Audit.lean's axiom-audit list, from which the
+    companion manuscript deduces the limiting implication α_n* -> 1 => c_n* -> 2), the universal real-state
     lower bound 3D/(D+2) together with the real Pauli-SIC exclusion theorem (ruling out equality
     F_m(φ) = 3D/(D+2) for all real unit states with m >= 2, m != 4; attainability at m = 1 and
     m = 4 is outside the compared Lean declarations), the sign-blind LP barrier over the normalized
@@ -44,11 +46,13 @@ project:
     converging to 17/8 = 2.125 as m -> ∞ (and strictly > 2 for all m >= 4) whenever at least one
     unit slice either has a unit complex-symmetric Pauli weight (∃ p, symPauliNormSq φ p = 1, i.e.,
     Clifford-realness) or has a non-identity Pauli stabilizer (∃ q != 0, c_q(φ)^2 = 1), together
-    with arbitrary additive-subgroup concentration bounds, twisted autocorrelation Identities I & II,
+    with the quantitative additive-subgroup concentration bound 2 + S_H^2/(2(K - 1)) - (1 + S_H)/D
+    (and 2 + (K - 1)/8 - K/D for H-stabilized slices), twisted autocorrelation Identities I & II,
     and the matrix-free indefinite (1,1)-spread reduction paired with an all-distinct-pairs
     bulk-eigenvalue floor implication.
-    In addition, Audit.lean independently audits all 91/91 declarations in AsymptoticMagic (zero
-    sorry, zero native_decide, standard foundational axioms only). Epistemic boundary: the
+    In addition, Audit.lean runs #print axioms on a curated audit list of 91 named declarations in
+    AsymptoticMagic (all 91/91 check cleanly with zero sorry, zero native_decide, and standard
+    foundational axioms only). Epistemic boundary: the
     manuscript's Tier B results (complete analytic proofs in prose: exact t = 8 Clifford-PPT
     witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock, diagonalized
     4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead disproof of unconstrained β_m* < 1,
@@ -213,13 +217,16 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalizes all Tier A results of Paper 4 across 10 decoupled Lean 4 modules (91/91 declarations
-    in Audit.lean), with 40 headline Tier A theorems spanning all four pillars verified in
-    Challenge.lean / comparator.json: two-sided Θ(2^(-n/2)) Pauli contextuality scaling on
-    W(2n-1, 2) and the matching spectral upper bound 1 - 2 ρ <= 2√(2^n+1)/(2^n+2) on every elliptic
-    quadric Q^-(2n-1, 2), three quantitative ingredients of the asymptotic chain linking F_n*, α_n*,
-    and c_n* (with the separate forward Rayleigh cubic step audited in Audit.lean and proved in the
-    manuscript), an independent three-line proof of Godsil–Roy's complex Pauli-SIC obstruction
+    Formalizes all Tier A results of Paper 4 across 10 decoupled Lean 4 modules (with a curated
+    audit list of 91 named declarations checked in Audit.lean), with 40 headline Tier A theorems
+    spanning all four pillars verified in Challenge.lean / comparator.json: two-sided Θ(2^(-n/2))
+    Pauli contextuality scaling on W(2n-1, 2) and the matching spectral upper bound
+    1 - 2 ρ <= 2√(2^n+1)/(2^n+2) on every elliptic quadric Q^-(2n-1, 2), three quantitative
+    ingredients of the asymptotic chain linking F_n*, α_n*, and c_n* (with the two
+    finite-dimensional forward Rayleigh cubic inequalities matTr_cube_ge_of_rayleigh and
+    signCubeSum_ge_of_L1 proved in AsymptoticContextuality.lean and included in Audit.lean, from
+    which the companion manuscript deduces the limiting implication α_n* -> 1 => c_n* -> 2), an
+    independent three-line proof of Godsil–Roy's complex Pauli-SIC obstruction
     alongside the universal real-state lower bound 3D/(D+2) and real Pauli-SIC exclusion theorem
     (m >= 2, m != 4; attainability at m = 1 and m = 4 is outside Challenge.lean), the sign-blind
     LP barrier over normalized squared Pauli expectation distributions for relaxations whose
@@ -236,7 +243,8 @@ status:
     φ_1) <= F_{m+1}(ψ), explicit finite-dimensional lower bounds on J_m(φ_1, φ_2) converging to
     17/8 = 2.125 as m -> ∞ (and strictly > 2 for all m >= 4) whenever at least one unit slice has
     unit complex-symmetric Pauli weight (Clifford-realness) or a non-identity Pauli stabilizer,
-    arbitrary additive-subgroup concentration bounds, self-dual twisted autocorrelation Identities
+    the quantitative additive-subgroup concentration bound 2 + S_H^2/(2(K - 1)) - (1 + S_H)/D
+    (and 2 + (K - 1)/8 - K/D for H-stabilized slices), self-dual twisted autocorrelation Identities
     I & II, and the matrix-free indefinite (1,1)-spread reduction paired with an all-distinct-pairs
     bulk-eigenvalue floor implication. The manuscript's Tier B analytic prose proofs (t = 8
     Clifford-PPT witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock,

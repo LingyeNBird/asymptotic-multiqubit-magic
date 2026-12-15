@@ -201,14 +201,14 @@ with Witt index $\nu = s = 2m - 1$ when $\varepsilon = +1$ and $\nu = s - 1 = 2m
 
 #### (2) Universal Closed-Form Orthogonal Projection & Stabilizer Identity ($\forall m \ge 1, \forall 0 \le r \le 2m, \forall d = 2^n$)
 Inside the $R_{4m}$-ideal, the $\dim(L) \ge 2$ subspaces form a two-sided *-ideal $\mathcal{I}_{\ge 2}$. For each $j \in \{0, \dots, \nu\}$, let $M_j^{(4m, 2r)}$ be the uniform average of $A_{\bar{T}} := \frac{1}{d} r(T)^{\otimes n}$ over all Lagrangians $\bar{T} \subset V_t \oplus V_t$ of kernel dimension $j$ (so $M_0$ averages over the graphs of $O^\varepsilon(2s, 2)$). By Witt's theorem, the $(\nu + 1)$-dimensional $O^\varepsilon(2s, 2)$-bi-invariant commutative algebra $\mathcal{A}(s, \varepsilon) = \mathrm{span}\{M_0, \dots, M_\nu\}$ obeys the exact upper-bidiagonal multiplication law:
-$$N_1 M_1 M_i = (2^i - 1)\bigl(d + 2^{2s - i - 1}\bigr) M_i + 2^i(2^{s-i} - \varepsilon)(2^{s-i-1} + \varepsilon) M_{i+1} \qquad (0 \le i \le \nu),$$
-where $N_j(s, \varepsilon) := \prod_{i=1}^{j} \frac{(2^{s-i+1} - \varepsilon)(2^{s-i} + \varepsilon)}{2^i - 1}$ is the number of $j$-dimensional totally singular subspaces of $(V_t, q_{2r})$.
+$$N_1 M_1 M_j = (2^j - 1)\bigl(d + 2^{2s - 1 - j}\bigr) M_j + 2^j(2^{s-j} - \varepsilon)(2^{s-1-j} + \varepsilon) M_{j+1} \qquad (0 \le j \le \nu),$$
+where $N_j(s, \varepsilon) := \prod_{i=0}^{j-1} \frac{(2^{s-i} - \varepsilon)(2^{s-1-i} + \varepsilon)}{2^{i+1} - 1}$ is the number of $j$-dimensional totally singular subspaces of $(V_t, q_{2r})$.
 
 **Theorem 3.1 (Universal Closed-Form $R_{4m}$-Ideal PPT Projection).**  
 Solving $M_1 Q = 0$ uniquely determines the exact orthogonal projector $Q_{\mathrm{orth}}^{(4m, 2r)}(d)$ onto $\mathcal{I}_{\ge 2}^\perp$ inside $\mathcal{A}(s, \varepsilon)$ ($Q^2 = Q = Q^\dagger \succeq 0$, $M_j Q = 0\;\forall j \ge 1$):
-$$Q_{\mathrm{orth}}^{(4m, 2r)}(d) = \sum_{j=0}^{\nu} (-1)^j \frac{2^{\binom{j}{2}} N_j(2m - 1, \varepsilon)}{\prod_{i=1}^{j}\bigl(d + 2^{4m - 3 - i}\bigr)} M_j^{(4m, 2r)}.$$
+$$Q_{\mathrm{orth}}^{(4m, 2r)}(d) = \sum_{j=0}^{\nu} (-1)^j \frac{2^{\binom{j}{2}} N_j(2m - 1, \varepsilon)}{\prod_{i=0}^{j-1}\bigl(d + 2^{4m - 4 - i}\bigr)} M_j^{(4m, 2r)}.$$
 Consequently, every $n$-qubit PPT state (in particular every pure state $|\psi\rangle^{\otimes 4m}$) satisfies $\mathrm{Tr}\bigl(\tau_{2r}(Q_{\mathrm{orth}}^{(4m,2r)}(d))\,\rho^{\otimes 4m}\bigr) \ge 0$, with exact universal stabilizer evaluation ($\forall d = 2^n \ge 1$):
-$$\mathrm{Tr}\!\left(\tau_{2r}\bigl(Q_{\mathrm{orth}}^{(4m, 2r)}(d)\bigr)|0^n\rangle\langle 0^n|^{\otimes 4m}\right) = \frac{1}{d}\cdot\frac{\prod_{i=0}^{\nu - 1}(d - 2^i)}{\prod_{i=1}^{\nu}\bigl(d + 2^{4m - 3 - i}\bigr)} \ge 0.$$
+$$\mathrm{Tr}\!\left(\tau_{2r}\bigl(Q_{\mathrm{orth}}^{(4m, 2r)}(d)\bigr)|0^n\rangle\langle 0^n|^{\otimes 4m}\right) = \frac{1}{d}\cdot\prod_{i=0}^{\nu - 1}\frac{d - 2^i}{d + 2^{4m - 4 - i}} \ge 0.$$
 - **Exact unification of $t = 4$ and $t = 8$:**
   - At $t = 4, \tau_2$ ($s = 1, \varepsilon = +1, \nu = 1, N_1 = 2$): $Q_{\mathrm{orth}}^{(4,2)}(d) = M_0 - \frac{2}{d+1}M_1$ evaluates on any pure $|\psi\rangle$ to $\frac{1}{d^2}\bigl(F_n(\psi) - \frac{2d}{d+1}\bigr) \ge 0$, recovering the **exact Welch bound**!
   - At $t = 8, \tau_2$ ($s = 3, \varepsilon = -1$) and $t = 8, \tau_4$ ($s = 3, \varepsilon = +1$): $Q_{\mathrm{orth}}^{(8,2)}$ and $Q_{\mathrm{orth}}^{(8,4)}$ reproduce **100% identically** both 13-term rational witnesses of Section 3.2 (in $\tau_4$, the unnormalized projection has denominator $(d+4)(d+8)(d+16)$ and simplifies on $y_H(d)$ via $(d+8)$ cancellation to $\frac{(d-1)(d-8)(d^2 - 104d + 408)}{70(d+1)^3(d+4)(d+16)}$; the factor $d^2 + 24d + 512$ in Section 3.2 arose solely from dividing by $\alpha_2^{(\tau_4)}$).
