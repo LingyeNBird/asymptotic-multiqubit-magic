@@ -390,6 +390,7 @@ Let $n \ge 2$ and $d = 2^n$.
   \item \textbf{Linear converse ($c_n^* \to 2 \Rightarrow \alpha_n^* \to 1$):} Every Hermitian matrix $A$ admits a unit state $\ket{\psi}$ with $\Tr(A^3) \le \expval{\psi}{A}\Tr(A^2)$ (\lean{exists\_unit\_state\_rayleigh\_ge\_cube}). Applied to $r_t = \frac{1}{d}I + \frac{1}{d\sqrt{d+1}}S(\sigma)$, every sign assignment $\sigma$ produces a unit state $\ket{\psi}$ satisfying both Frobenius proximity $\norm{r_t - \ketbra{\psi}{\psi}}_F^2 \le 2(1 - \Tr(r_t^3))$ (\lean{exists\_unit\_state\_pauliL1\_ge\_of\_signCubeSum}) and
   \begin{equation}\label{eq:alpha-from-c}
     \alpha_n(\psi) \ge \sqrt{\frac{d-1}{d}}\,\frac{d+2}{2\sqrt{d+1}}\bigl(1 - 2\rho_n(\sigma)\bigr)
+    = \sqrt{\frac{d-1}{d}}\,\frac{d+2}{2\sqrt{d(d+1)}}\,c_n(\sigma)
     = \left(\frac{1}{2} + O(d^{-1})\right) c_n(\sigma)
   \end{equation}
   (\lean{exists\_unit\_state\_pauliAlpha\_ge\_of\_frustPairs}).
@@ -476,24 +477,24 @@ $6$ & $64$ & $32/11 \approx 2.909091$ & $4.281466$ & $+1.372376$ & Strictly forb
 
 Before introducing Pauli-slicing renormalization, we systematically map why standard convex, spectral, harmonic-analytic, and polynomial-hierarchy techniques fail to yield a uniform $O(1)$ gap $\liminf F_n^* > 2$.
 
-\subsection{Pure-\texorpdfstring{$c_p^2$}{c\_p\^{}2} / Bell-difference-sampling Delsarte LP barrier}\label{sec:lp-barrier}
+\subsection{Pure-\texorpdfstring{$c_p^2$}{c\_p\^{}2} Delsarte LP barrier for the squared-Pauli distribution}\label{sec:lp-barrier}
 
-For any pure state $\ket{\psi}$, the Bell-difference-sampling probability distribution $q(p) := c_p(\psi)^2 / d$ on $\F_2^{2n}$ satisfies $q \ge 0$, $\sum_p q(p) = 1$, $q(0) = 1/d$, and symplectic Walsh--Hadamard self-duality $\widehat{q}(r) := \sum_p (-1)^{\omega(r, p)} q(p) = d\, q(r)$. Because entrywise multiplication corresponds to symplectic convolution ($\widehat{f\cdot g} = d^{-2}(\widehat{f} * \widehat{g})$), every entrywise power $q^k$ ($k \ge 1$) also satisfies $\widehat{q^k} = d^{2-k}(q^{*k}) \ge 0$, while $F_n(\ket{\psi}) = d^2 \sum_p q(p)^2$.
+For any pure state $\ket{\psi}$, define the \emph{normalized squared Pauli expectation distribution} $p(r) := c_r(\psi)^2 / d$ on $\F_2^{2n}$, which satisfies $p \ge 0$, $\sum_r p(r) = 1$, $p(0) = 1/d$, and symplectic Walsh--Hadamard self-duality $\widehat{p}(s) := \sum_r (-1)^{\omega(s, r)} p(r) = d\, p(s)$. Because entrywise multiplication corresponds to symplectic convolution ($\widehat{f\cdot g} = d^{-2}(\widehat{f} * \widehat{g})$), every entrywise power $p^k$ ($k \ge 1$) also satisfies $\widehat{p^k} = d^{2-k}(p^{*k}) \ge 0$, while $F_n(\ket{\psi}) = d^2 \sum_r p(r)^2$. By contrast, the $4$-copy \emph{Bell-difference-sampling} outcome law of a pure state $\ket{\psi}$ is the symplectic convolution $P_{\mathrm{BDS}} := p * p$, whose mass at zero is $(p * p)(0) = \sum_r p(r)^2 = F_n(\ket{\psi})/d^2$ (rather than $1/d$) and whose symplectic WHT is $\widehat{p * p}(r) = \widehat{p}(r)^2 = d^2 p(r)^2 \ge 0$.
 
 \begin{proposition}[Pure-$c_p^2$ Delsarte LP Barrier \tierA]\label{prop:lp-barrier}
-For every $n \ge 1$ ($d = 2^n$), define the flat hypothetical SIC distribution $q_{\mathrm{SIC}}(0) := \frac{1}{d}$ and $q_{\mathrm{SIC}}(p) := \frac{1}{d(d+1)}$ for $p \neq 0$. Then:
+For every $n \ge 1$ ($d = 2^n$), define the flat hypothetical SIC distribution $q_{\mathrm{SIC}}(0) := \frac{1}{d}$ and $q_{\mathrm{SIC}}(r) := \frac{1}{d(d+1)}$ for $r \neq 0$. Then:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt]
-  \item $q_{\mathrm{SIC}}(p) \ge 0$ for all $p$ (\lean{qSIC\_nonneg}) and $\sum_p q_{\mathrm{SIC}}(p) = 1$ (\lean{sum\_qSIC\_eq\_one});
-  \item $\widehat{q_{\mathrm{SIC}}}(r) = d\, q_{\mathrm{SIC}}(r)$ for all $r$ (\lean{sympWHT\_qSIC\_eq});
-  \item $\widehat{q_{\mathrm{SIC}}^k}(r) \ge 0$ for every integer $k \ge 0$ and every $r \in \F_2^{2n}$ (\lean{sympWHT\_qSIC\_pow\_nonneg});
-  \item $d^2 \sum_p q_{\mathrm{SIC}}(p)^2 = \frac{2d}{d+1} = \Welch_n$ (\lean{qSIC\_moment4\_eq\_welch}).
+  \item $q_{\mathrm{SIC}}(r) \ge 0$ for all $r$ (\lean{qSIC\_nonneg}) and $\sum_r q_{\mathrm{SIC}}(r) = 1$ (\lean{sum\_qSIC\_eq\_one});
+  \item $\widehat{q_{\mathrm{SIC}}}(s) = d\, q_{\mathrm{SIC}}(s)$ for all $s$ (\lean{sympWHT\_qSIC\_eq});
+  \item $\widehat{q_{\mathrm{SIC}}^k}(s) \ge 0$ for every integer $k \ge 0$ and every $s \in \F_2^{2n}$ (\lean{sympWHT\_qSIC\_pow\_nonneg});
+  \item $d^2 \sum_r q_{\mathrm{SIC}}(r)^2 = \frac{2d}{d+1} = \Welch_n$ (\lean{qSIC\_moment4\_eq\_welch}).
 \end{enumerate}
-Consequently, no linear program over distributions $q : \F_2^{2n} \to \R$ whose constraints are satisfied by $q_{\mathrm{SIC}}$---in particular, nonnegativity, normalization, $q(0) = 1/d$, symplectic WHT self-duality $\widehat{q} = d\,q$, and all Delsarte power-positivity constraints $\widehat{q^k} \ge 0$ ($k \ge 0$)---can certify a bound strictly above the Welch bound $\frac{2d}{d+1}$ for any $n$.
+Consequently, no linear program over normalized squared Pauli expectation distributions $p : \F_2^{2n} \to \R$ whose constraints are satisfied by $q_{\mathrm{SIC}}$---in particular, nonnegativity, normalization, $p(0) = 1/d$, symplectic WHT self-duality $\widehat{p} = d\,p$, and all Delsarte power-positivity constraints $\widehat{p^k} \ge 0$ ($k \ge 0$)---can certify a bound strictly above the Welch bound $\frac{2d}{d+1}$ for any $n$. Likewise, for Bell-difference outcomes governed by the convolution law $P_{\mathrm{BDS}} = p * p$, the induced convolution $q_{\mathrm{SIC}} * q_{\mathrm{SIC}}$ satisfies nonnegativity, normalization, $\widehat{q_{\mathrm{SIC}} * q_{\mathrm{SIC}}} = d^2 q_{\mathrm{SIC}}^2 \ge 0$, and zero-point mass $(q_{\mathrm{SIC}} * q_{\mathrm{SIC}})(0) = \frac{2}{d(d+1)} = \Welch_n / d^2$.
 \end{proposition}
 
 \subsection{Gaussian-integer congruence, finite-dimensional IPR estimate, and sign spectra}\label{sec:gauss-ipr}
 
-Since sign-blind LPs constrained only by the above Delsarte/Bell-sampling conditions fail, a natural next avenue examines the discrete arithmetic of the signed operator $S(\sigma)$ and the computational-basis inverse participation ratio (IPR) $I_2(\psi) := d\sum_{x \in \F_2^n} \abs{\psi(x)}^4$.
+Since sign-blind LPs over $p$ constrained only by the above Delsarte conditions fail, a natural next avenue examines the discrete arithmetic of the signed operator $S(\sigma)$ and the computational-basis inverse participation ratio (IPR) $I_2(\psi) := d\sum_{x \in \F_2^n} \abs{\psi(x)}^4$.
 
 \begin{proposition}[Gaussian-Integer Congruence and Stabilizer-Basis IPR \tierA]\label{prop:gauss-ipr}
 Let $n \ge 2$ ($d = 2^n$).
@@ -1378,7 +1379,7 @@ Before stating the three surviving open conjectures, we assemble four sharp meta
 \begin{theorem}[Meta-Obstructions \#11--\#14 Against Convex, $t \le 8$ PPT, Semigroup, and Unconstrained Spread Relaxations \tierB{} + \tierC]\label{thm:meta-obstructions}
 Let $m \ge 1$ ($D = 2^m$).
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt]
-  \item \textbf{Meta-Obstruction~\#11 (Half-MUB convex polytope and $2$-copy separable barrier \tierB):} Partition a complete set of $D + 1$ mutually unbiased stabilizer bases~\cite{wootters1989optimal,durt2010mutually} (symplectic spread $\{L_0, \dots, L_D\}$ of $\F_2^{2m}$) into two disjoint halves of size $D/2$, and define the separable symmetric $2$-copy mixed states $\sigma_+ := \frac{2}{D}\sum_{k=0}^{D/2 - 1} \ketbra{\psi_k}{\psi_k}^{\otimes 2}$ and $\sigma_- := \frac{2}{D}\sum_{k=D/2}^{D-1} \ketbra{\psi_k}{\psi_k}^{\otimes 2}$ (with squared-Pauli marginals $x := \frac{2}{D}\sum_{k=0}^{D/2-1}\indic{L_k}$ and $y := \frac{2}{D}\sum_{k=D/2}^{D-1}\indic{L_k}$). Both $x$ and $y$ lie inside the full Bell + Theorem~B convex polytope ($x, y \ge 0$, $x_0 = y_0 = 1$, $\widehat{x} = Dx$, $\widehat{y} = Dy$, $w_p(x), w_p(y) \ge 0$, and $\widehat{x^k}, \widehat{y^k} \ge 0$ for all $k$), yet satisfy
+  \item \textbf{Meta-Obstruction~\#11 (Half-MUB convex polytope and $2$-copy separable barrier \tierB):} Partition a complete set of $D + 1$ mutually unbiased stabilizer bases~\cite{wootters1989optimal,durt2010mutually} (symplectic spread $\{L_0, \dots, L_D\}$ of $\F_2^{2m}$) into two disjoint halves of size $D/2$, and define the separable symmetric $2$-copy mixed states $\sigma_+ := \frac{2}{D}\sum_{k=0}^{D/2 - 1} \ketbra{\psi_k}{\psi_k}^{\otimes 2}$ and $\sigma_- := \frac{2}{D}\sum_{k=D/2}^{D-1} \ketbra{\psi_k}{\psi_k}^{\otimes 2}$ (with squared-Pauli marginals $x := \frac{2}{D}\sum_{k=0}^{D/2-1}\indic{L_k}$ and $y := \frac{2}{D}\sum_{k=D/2}^{D-1}\indic{L_k}$). Both $x$ and $y$ lie inside the full squared-Pauli Delsarte + Theorem~B convex polytope ($x, y \ge 0$, $x_0 = y_0 = 1$, $\widehat{x} = Dx$, $\widehat{y} = Dy$, $w_p(x), w_p(y) \ge 0$, and $\widehat{x^k}, \widehat{y^k} \ge 0$ for all $k$), yet satisfy
   \begin{equation}\label{eq:half-mub-bar}
     C(x, y) = 0,
     \qquad
@@ -1386,7 +1387,7 @@ Let $m \ge 1$ ($D = 2^m$).
     \qquad
     \Jfunc_m(x, y) = 2 - \frac{1}{2D} < 2.
   \end{equation}
-  Hence no $2$-copy convex relaxation (nor any Bell + Theorem~B polytope inequality) can prove $\Jfunc_m^* > 2$; genuine rank-$1$ purity ($\rho_\pm^2 = \rho_\pm$) is essential.
+  Hence no $2$-copy convex relaxation (nor any squared-Pauli Delsarte + Theorem~B polytope inequality) can prove $\Jfunc_m^* > 2$; genuine rank-$1$ purity ($\rho_\pm^2 = \rho_\pm$) is essential.
   \item \textbf{Meta-Obstruction~\#12 ($t \le 8$ symmetric PPT, $3$-copy convolution, and degree-$\le 8$ minor barrier \tierB; fixed-$t \ge 12$ heuristic \tierC):} For $t \in \{4, 8\}$ and every $m \ge 6$ ($2D \ge 128 > 52 + 2\sqrt{574} \approx 99.92$), \Cref{prop:t8-witnesses} proves that the exact $R_8$-ideal $\tau_2, \tau_4$ witnesses turn PSD on the Clifford-invariant pseudo-state $y_H(2D) \in \mathrm{End}_{\Cl_{m+1}}(\Sym^8(\C^{2D}))$, while numerical eigensolver verification across $\Sym^8$ and $\tau_1, \dots, \tau_4$ (\Cref{tab:gnw8-sdp}) confirms simultaneous PSD feasibility of all five cones. On the Clifford-averaged $Z_0$-projective slice of $y_H(2D)$ (averaging over $w_0 = \frac{1 \pm (2D+1)^{-1/2}}{2}$, where $\mathbb{E}[w_0^a w_1^b] = \frac{1}{2}(w_0^a w_1^b + w_1^a w_0^b)$ does not factor into independent normalized multi-copy marginals, and block-wise normalization gives $2 - \frac{4D+3}{2(D^2+4D+2)} < 2$), the unnormalized $4$-copy slicing functional equals $F_{m+1}(y_H(2D)) = \frac{4D}{2D+1} < 2$ identically with $\mathbb{E}[w_0^2 w_1^2 C] = \mathbb{E}[w_0^2 w_1^2 Q_{\mathrm{phase}}] = 0$; on a fixed-sign slice ($c_{Z_0}^2 = (2D+1)^{-1}$), one likewise has $C = 0$, $F_m(\phi_0) + F_m(\phi_1) = 6 - 4/D^2$, and
   \begin{equation}\label{eq:sliced-yH}
     \begin{aligned}
@@ -1431,7 +1432,7 @@ Let $m \ge 1$ ($D = 2^m$).
 8 & General $t = 4m$ $R_{4m}$-ideal Clifford-PPT & A/B/C & $C_2 > 0$ permanently ($t \ge 16$, Tier~A/B), $p_0 = 2^{-8m^2+O(m\log m)}$ (Tier~B), empirical $d_0(4m,2m) = \Theta(2^{4m})$ (Tier~C; \Cref{thm:r4m-core}) \\
 9 & Single-MUB WHT \& single-stab $4$th moment & B & Porter--Thomas moments $(1,2,6,24)$ feasible inside a single MUB; overlap $4$th moment $24 > 20$ gives zero gap \\
 10 & Naive Gowers-$U^3$ / $\tilde{\alpha}_n^*$ / integrality shortcuts & A/B & $3$-cube $\ell_1$ budget $\Theta(d) \gg 2$; $\tilde{\alpha}_n^*$ shares sparse-spike loophole; Galois/Fermat gives only $\mathrm{poly}(1/d)$ \\
-11 & Bell + Theorem~B polytope \& $2$-copy convex $\Jfunc_m$ & B & Half-MUB separable $2$-copy states attain $C = 0, \Jfunc_m = 2 - \frac{1}{2D} < 2$ (\Cref{thm:meta-obstructions}(i)) \\
+11 & Squared-Pauli Delsarte + Theorem~B polytope \& $2$-copy convex $\Jfunc_m$ & B & Half-MUB separable $2$-copy states attain $C = 0, \Jfunc_m = 2 - \frac{1}{2D} < 2$ (\Cref{thm:meta-obstructions}(i)) \\
 12 & $t \le 8$ symmetric PPT / SoS / $\rho^{\boxtimes 3}$ / minors (+ $t \ge 12$ ext.) & B/C & Clifford-averaged $y_H(2D) \in \Sym^8$ ($m \ge 6$) has all $5$ cones PSD with $F_{m+1} = \frac{4D}{2D+1} < 2$ and fixed-sign slice $\Jfunc_m = 2 - \frac{1}{2D^2} < 2$ (Tier~B; $t \ge 12$ heuristic Tier~C; \Cref{thm:meta-obstructions}(ii)) \\
 13 & Depolarizing entropy / Strassen asymptotic spectrum & B/C & Equal-weight $\Delta H < \ln 2$; half-MUB satisfies $\mathcal{D}_t$ with $\Delta H_{\mathrm{self}}(0) = \ln 2 + \frac{\ln(D/2)}{D}$; Strassen erases $O(1)$ constants (\Cref{thm:meta-obstructions}(iii)) \\
 14 & Unconstrained Boolean bulk floor / $\beta_m^* < 1$ & B & Rank-$2$ arrowhead $S(\tau^{\mathrm{arrow}}) + I$ attains $\beta(\tau^{\mathrm{arrow}}) = \sqrt{1 - \frac{D-2}{2(D^2-1)}} \to 1$ and bulk fraction $\frac{D-2}{D(D^2-1)} \to 0$ via same-sign spike cancellation (\Cref{thm:arrowhead-disproof}, \Cref{thm:meta-obstructions}(iv)) \\

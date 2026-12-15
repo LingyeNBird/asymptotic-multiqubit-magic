@@ -33,18 +33,21 @@ spanning all four pillars of the manuscript (paired with all 91 / 91 declaration
    - `pauliMoment4_ge_of_contextuality_const`, `pauliAlpha_ge_of_pauliMoment4`,
      `exists_unit_state_pauliAlpha_ge_of_frustPairs`: three quantitative ingredients of the
      asymptotic chain `liminf Fₙ* = 2 ⇒ limsup αₙ* = 1 ⇔ limsup cₙ* = 2` (bounding `Fₙ` from a
-     contextuality cap `c < 2`, bounding `αₙ` from `Fₙ`, and extracting a state whose `αₙ` is
-     lower-bounded by `cₙ(s)`; the direct forward Rayleigh cubic step `αₙ* → 1 ⇒ cₙ* → 2` uses
-     `matTr_cube_ge_of_rayleigh` and `signCubeSum_ge_of_L1`, audited in `Audit.lean` and proved in
-     Theorem 3.2(i) of the manuscript).
+     contextuality cap `c < 2`, bounding `αₙ` from `Fₙ`, and extracting a unit state satisfying
+     `√((d - 1) / d) · (d + 2) / (2 √(d (d + 1))) · cₙ(s) ≤ αₙ(ψ)` where `cₙ(s) = √d (1 - 2 ρₙ(s))`
+     and the prefactor tends to `1 / 2`; the direct forward Rayleigh cubic step `αₙ* → 1 ⇒ cₙ* → 2`
+     uses `matTr_cube_ge_of_rayleigh` and `signCubeSum_ge_of_L1`, audited in `Audit.lean` and proved
+     in Theorem 3.2(i) of the manuscript).
    - `no_pauli_sic_via_cubic_trace`, `pauliMoment4_real_state_ge`, `no_real_pauli_sic_all`:
      elementary three-line cubic-trace proof independently establishing Godsil–Roy's (2009) complex
-     Pauli-SIC non-existence (`n ≥ 2, n ≠ 3`), alongside the sharp real-state lower bound
-     `3D/(D+2)` and the real Pauli-SIC exclusion theorem (`m ≥ 2, m ≠ 4`; attainability at
-     `m ∈ {1, 4}` is outside `Challenge.lean`).
+     Pauli-SIC non-existence (`n ≥ 2, n ≠ 3`), alongside the universal real-state lower bound
+     `3D/(D+2)` and the real Pauli-SIC exclusion theorem (`m ≥ 2, m ≠ 4`, which strictly separates
+     every real unit state from `3D/(D+2)` in those dimensions; attainability at `m ∈ {1, 4}` is
+     outside `Challenge.lean`).
    - `sympWHT_qSIC_eq`, `sympWHT_qSIC_pow_nonneg`, `qSIC_moment4_eq_welch`: sign-blind LP barrier
-     showing `qSIC` attains the Welch objective `2d/(d+1)` while satisfying nonnegativity,
-     normalization, `q(0) = 1/d`, symplectic WHT self-duality, and `sympWHT (qSIC^k) ≥ 0` (`∀ k`).
+     over the normalized squared Pauli expectation distribution `p(r) = c_r(ψ)² / d` showing `qSIC`
+     attains the Welch objective `2d/(d+1)` while satisfying nonnegativity, normalization,
+     `q(0) = 1/d`, symplectic WHT self-duality, and `sympWHT (qSIC^k) ≥ 0` (`∀ k`).
    - `signMat_add_id_half_gaussInt`, `compBasisIPR_sub_welch_sq_le`: Gaussian-integer congruence
      `(S(σ) + I) / 2 ∈ M_d(ℤ[i])` and the finite-dimensional IPR bound
      `(I₂(ψ) - 2d/(d+1))² ≤ (d - 1)(Fₙ(ψ) - 2d/(d+1))` (implying `I₂(ψ) → 2` for Welch surplus `o(1/d)`).
@@ -52,8 +55,9 @@ spanning all four pillars of the manuscript (paired with all 91 / 91 declaration
    Sandwich, Fermat Rigidity, and `R_{4m}`-PPT Algebraic Core (Theorems 4.3 & 4.5, 9 theorems)**:
    - `pauliMoment4_sub_welch_eq_gowers`: exact positive-definite Welch-surplus decomposition
      `Fₙ - 2d/(d+1) = E_amp + E_K + E_H`.
-   - `indivCosetReEnergy_ge_welch_floor`: single-coset Welch lower bound `2 d (d - 17) / (d + 1)² ≤ indivCosetReEnergy ψ`
-     (lower bound tending to `2` as `n → ∞`).
+   - `indivCosetReEnergy_ge_welch_floor`: single-coset Welch lower bound
+     `2 d (d - 17) / (d + 1)² ≤ indivCosetReEnergy ψ` for any unit state with zero-shift probability
+     autocorrelation `r₀ = probAutocorr ψ 0 = 2 / (d + 1)` (lower bound tending to `2` as `n → ∞`).
    - `sum_symPauliNormSq_sub_ideal_sq`, `pauliMoment4_sub_welch_ge_symPauliAlpha`: exact
      complex-symmetric `Σ = |ψ⟩⟨ψ*|` Parseval flatness and Takagi lower bound.
    - `pauliAlpha_pow_four_le_signMat_fourth`, `signMat_fourth_le_sq_of_alpha_bound`: exact
@@ -417,7 +421,9 @@ theorem pauliAlpha_ge_of_pauliMoment4 {n : ℕ} (hn : 1 ≤ n) {ψ : QState n} (
       pauliAlpha ψ := by
   sorry
 
-/-- [9] Quantitative linear `cₙ → αₙ` converse (`cₙ* → 2 ⇒ αₙ* → 1`, all `n ≥ 2`). -/
+/-- [9] Quantitative linear `cₙ → αₙ` converse (`cₙ* → 2 ⇒ αₙ* → 1`, all `n ≥ 2`): extracts a unit
+    state satisfying `√((d - 1) / d) · (d + 2) / (2 √(d (d + 1))) · cₙ(s) ≤ pauliAlpha ψ`
+    (with `cₙ(s) = √d (1 - 2 ρₙ(s))`, prefactor tending to `1 / 2`). -/
 theorem exists_unit_state_pauliAlpha_ge_of_frustPairs {n : ℕ} (hn : 2 ≤ n)
     {s : PauliIdx n → ℤ} (hs : IsSignAssign s) :
     let d : ℝ := (2 : ℝ) ^ n
@@ -434,7 +440,8 @@ theorem no_pauli_sic_via_cubic_trace {n : ℕ} (hn : 2 ≤ n) (hn3 : n ≠ 3)
     2 * (2 : ℝ) ^ n / ((2 : ℝ) ^ n + 1) < pauliMoment4 n ψ := by
   sorry
 
-/-- [11] Sharp general-`n` real-state lower bound `3 d / (d + 2) ≤ pauliMoment4 n ψ` (`n ≥ 1`). -/
+/-- [11] Universal general-`n` real-state lower bound `3 d / (d + 2) ≤ pauliMoment4 n ψ` (`n ≥ 1`;
+    strictly exceeded for every fixed `n ≥ 2, n ≠ 4` by `no_real_pauli_sic_all`). -/
 theorem pauliMoment4_real_state_ge {n : ℕ} (hn : 1 ≤ n) {ψ : QState n}
     (hunit : IsUnitState ψ) (hreal : ∀ x : F2 n, (ψ x).im = 0) :
     3 * (2 : ℝ) ^ n / ((2 : ℝ) ^ n + 2) ≤ pauliMoment4 n ψ := by
