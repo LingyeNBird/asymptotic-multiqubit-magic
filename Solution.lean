@@ -622,7 +622,9 @@ theorem twoState_indefiniteSpread_ge {m : ℕ} (hm : 1 ≤ m) {φ₁ φ₂ : QSt
         (D ^ 2 / (D ^ 2 - 1)) * (4 * (1 - g2) ^ 3) := by
   exact _root_.AsymptoticMagic.AsymptoticSubspaceAndRealSIC.twoState_indefiniteSpread_ge hm h1 h2
 
-/-- [40] Theorem 5.8(i) — Spectral equivalence with the bulk-eigenvalue floor `c₀` (all `m ≥ 1`). -/
+/-- [40] Theorem 5.8(i) — Spectral spread upper bound from the all-distinct-pairs bulk-eigenvalue
+    floor `c₀` (requires the floor after removing every pair of distinct indices `i_max ≠ i_min`,
+    all `m ≥ 1`). -/
 theorem twoState_indefiniteSpread_le_of_bulkFloor {m : ℕ} (hm : 1 ≤ m)
     {τ : PauliIdx m → ℝ} (h0 : τ 0 = 0)
     (hpm : ∀ r : PauliIdx m, r ≠ 0 → τ r = 1 ∨ τ r = -1)

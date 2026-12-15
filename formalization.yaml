@@ -10,53 +10,61 @@ project:
     saturation, and Pauli-slicing renormalization. Scope and verification accounting: comparator.json
     verifies 40 headline Tier A theorems in Challenge.lean spanning all four pillars of the
     companion manuscript. Provenance distinction: no_pauli_sic_via_cubic_trace independently proves
-    the complex Pauli-SIC non-existence theorem of Godsil and Roy (2009) (n not in {1, 3}) via an
+    the complex Pauli-SIC non-existence theorem of Godsil and Roy (2009) (n >= 2, n != 3) via an
     elementary three-line cubic-trace argument (recorded below with relationship
     independently-proves), while the companion preprint (recorded below with relationship formalizes)
     and this library jointly present all remaining compared theorem families: (1) two-sided
     asymptotic contextuality scaling 1 - 2 ρ_n* = Θ(2^(-n/2)) on W(2n-1, 2) via finite Z_4-phase
-    central-binomial averaging, the matching spectral upper bound 1 - 2 ρ <= 2√(2^n+1)/(2^n+2) on
-    every elliptic quadric Q^-(2n-1, 2), and spikeSign frustration formula and suboptimality on
-    W(2n-1, 2) (n >= 12, under Lean's mod-2 Pauli phase convention); (2) three quantitative
-    ingredients of the asymptotic chain linking F_n*, α_n*, and c_n* (bounding F_n from a
-    contextuality cap c < 2, bounding α_n from F_n, and extracting a unit state satisfying
+    central-binomial averaging (upper bound 1 - 2 ρ <= 2√(2^n+1)/(2^n+2) for n >= 2, matching lower
+    bound (1/7) 2^(-n/2) for n >= 4), the same spectral upper bound on every elliptic quadric
+    Q^-(2n-1, 2) (n >= 3), and the spikeSign frustration formula (n >= 2) and strict suboptimality
+    (n >= 12) on W(2n-1, 2) under Lean's mod-2 Pauli phase convention; (2) three quantitative
+    ingredients of the asymptotic chain linking F_n*, α_n*, and c_n* (for n >= 2, bounding
+    F_n(ψ) >= 1 + (d-1)^2/(x^2 d(d+1)) from a uniform contextuality cap 1 - 2 ρ_n(σ) <= c/√d with any
+    x in [1/√2, 1] satisfying c/2 <= x^3 - (1-x^2)^(3/2); for n >= 1, bounding α_n from F_n; and for
+    n >= 2, extracting a unit state satisfying
     α_n(ψ) >= √((d - 1)/d) · (d + 2)/(2√(d(d + 1))) · c_n(σ) where c_n(σ) = √d(1 - 2 ρ_n(σ))
-    (prefactor tending to 1/2 as n -> ∞), while the two finite-dimensional forward Rayleigh cubic
+    (prefactor tending to 1/2 as n -> ∞); while the two finite-dimensional forward Rayleigh cubic
     inequalities (matTr_cube_ge_of_rayleigh and signCubeSum_ge_of_L1) are proved in
     AsymptoticContextuality.lean and included in Audit.lean's axiom-audit list, from which the
-    companion manuscript deduces the limiting implication α_n* -> 1 => c_n* -> 2), the universal real-state
-    lower bound 3D/(D+2) together with the real Pauli-SIC exclusion theorem (ruling out equality
+    companion manuscript deduces in prose the limiting implication α_n* -> 1 => c_n* -> 2), the
+    universal real-state lower bound 3D/(D+2) (m >= 1) together with the real Pauli-SIC exclusion theorem (ruling out equality
     F_m(φ) = 3D/(D+2) for all real unit states with m >= 2, m != 4; attainability at m = 1 and
-    m = 4 is outside the compared Lean declarations), the sign-blind LP barrier over the normalized
+    m = 4 is outside the compared Lean declarations and is exhibited by explicit states in the
+    manuscript), the sign-blind LP barrier over the normalized
     squared Pauli expectation distribution p(r) = c_r(ψ)^2/d showing that q_SIC attains the Welch
     objective 2d/(d+1) while satisfying nonnegativity, normalization, q(0) = 1/d, symplectic WHT
     self-duality, and sympWHT(q^k) >= 0 for all k >= 0, Gaussian-integer congruence (S(σ)+I)/2 in
-    M_d(Z[i]), and the finite-dimensional computational-basis IPR estimate
+    M_d(Z[i]) (n >= 2), and the finite-dimensional computational-basis IPR estimate
     (I_2(ψ) - 2d/(d+1))^2 <= (d-1)(F_n(ψ) - 2d/(d+1)) (which forces I_2(ψ) -> 2 whenever the Welch
     surplus is o(1/d)); (3) characteristic-2 Gowers-U^3 surplus decomposition, single-coset Welch
     lower bound 2d(d-17)/(d+1)^2 for any unit state with zero-shift probability autocorrelation
     r_0 = 2/(d+1) (whose lower bound tends to 2 as n -> ∞), complex-symmetric Σ = |ψ⟩⟨ψ*| Parseval duality and Takagi bound,
     3B quartic trace sandwich, elementary Fermat two-squares Z_4-rigidity lemma, and the R_{4m}-ideal
-    O^ε(2s,2) stabilizer ratio together with permanent positivity of the exact d^(-2) coefficient
-    C_2^exact(4m, 2r) > 0 for all t = 4m >= 16 (exact Arf term 2^(4m-3) - ε 2^(2m-2) for both
+    O^ε(2s,2) stabilizer ratio (s >= 1, ε = ±1, d >= 0) together with permanent positivity of the
+    closed-form d^(-2) coefficient C_2^exact(4m, 2r) > 0 for all t = 4m >= 16 and 1 <= r <= 2m - 1 (exact Arf term 2^(4m-3) - ε 2^(2m-2) for both
     ε = (-1)^(m+r) in {-1, +1}); (4) exact positive-definite k = 1 Z_0-slicing identity, existential
     lower-bound reduction (∀ ψ, ∃ unit φ_0 φ_1, (1 - (2^(m+1)+1)^(-1/2))^4 J_m(φ_0, φ_1) <=
     F_{m+1}(ψ), constructed internally in the proof via Clifford conjugation to Z_0 and slicing),
-    complex-symmetric self-duality of J_m, explicit finite-dimensional lower bounds on J_m(φ_1, φ_2)
-    converging to 17/8 = 2.125 as m -> ∞ (and strictly > 2 for all m >= 4) whenever at least one
+    complex-symmetric self-duality of J_m, explicit finite-dimensional lower bounds (m >= 2) on
+    J_m(φ_1, φ_2) converging to 17/8 = 2.125 as m -> ∞ (and strictly > 2 for all m >= 4) whenever at least one
     unit slice either has a unit complex-symmetric Pauli weight (∃ p, symPauliNormSq φ p = 1, i.e.,
     Clifford-realness) or has a non-identity Pauli stabilizer (∃ q != 0, c_q(φ)^2 = 1), together
-    with the quantitative additive-subgroup concentration bound 2 + S_H^2/(2(K - 1)) - (1 + S_H)/D
-    (and 2 + (K - 1)/8 - K/D for H-stabilized slices), twisted autocorrelation Identities I & II,
-    and the matrix-free indefinite (1,1)-spread reduction paired with an all-distinct-pairs
+    with the quantitative additive-subgroup concentration bound J_m >= 2 + S_H^2/(2(K - 1)) - (1 + S_H)/D
+    for every additive subgroup H of F_2^(2m) with 1 < K = |H| < D^2, where D = 2^m and
+    S_H = (1/2) Σ_{q in H \ {0}} (c_q(φ_1)^2 + c_q(φ_2)^2) (and J_m >= 2 + (K - 1)/8 - K/D when either
+    slice is stabilized by all of H), twisted autocorrelation Identities I & II, and the
+    matrix-free indefinite (1,1)-spread reduction (m >= 1) paired with an all-distinct-pairs
     bulk-eigenvalue floor implication.
     In addition, Audit.lean runs #print axioms on a curated audit list of 91 named declarations in
     AsymptoticMagic (all 91/91 check cleanly with zero sorry, zero native_decide, and standard
     foundational axioms only). Epistemic boundary: the
     manuscript's Tier B results (complete analytic proofs in prose: exact t = 8 Clifford-PPT
-    witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock, diagonalized
-    4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead disproof of unconstrained β_m* < 1,
-    and Meta-Obstructions #11-#14) and Tier C content (reproducible C numerical tables and three
+    witnesses, the identification of the Lean closed form c2Coeff with the true d^(-2) coefficient,
+    the explicit m = 4 real Pauli-SIC witness, m = 2 and odd m >= 5 stabilizer-free C = 0
+    rigidity/phase-lock, diagonalized 4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead
+    disproof of unconstrained β_m* < 1, Meta-Obstructions #11-#14, and limit deductions such as the
+    asymptotic chain of Theorem 3.2 and the 17/8 limits of Theorem 5.2) and Tier C content (reproducible C numerical tables and three
     open conjectures) are explicitly outside Challenge.lean.
     AI-assistance disclosure: the bulk of the technical work (mathematical exploration, Lean 4
     formalization, companion C/Python scripts, and manuscript drafting) was carried out using AI
@@ -143,7 +151,7 @@ sources:
     type: "paper"
     location: "Eur. J. Comb. 30(1), 246–262 (2009)"
     relationship: independently-proves
-    note: "Establishes the non-existence of multi-qubit complex Pauli-SICs for n not in {1, 3}; independently proved here via an elementary three-line cubic-trace argument in no_pauli_sic_via_cubic_trace (distinct from the real Pauli-SIC exclusion theorem no_real_pauli_sic_all and the other theorem families formalized from the companion manuscript)."
+    note: "Establishes the non-existence of multi-qubit complex Pauli-SICs for all n >= 2 with n != 3 (Pauli-covariant SICs exist only for n in {1, 3}); independently proved here via an elementary three-line cubic-trace argument in no_pauli_sic_via_cubic_trace (distinct from the real Pauli-SIC exclusion theorem no_real_pauli_sic_all and the other theorem families formalized from the companion manuscript)."
   - title: "Schur–Weyl duality for the Clifford group with applications: Property testing, a robust Hudson theorem, and de Finetti representations"
     authors:
       - "David Gross"
@@ -220,34 +228,40 @@ status:
     Formalizes all Tier A results of Paper 4 across 10 decoupled Lean 4 modules (with a curated
     audit list of 91 named declarations checked in Audit.lean), with 40 headline Tier A theorems
     spanning all four pillars verified in Challenge.lean / comparator.json: two-sided Θ(2^(-n/2))
-    Pauli contextuality scaling on W(2n-1, 2) and the matching spectral upper bound
-    1 - 2 ρ <= 2√(2^n+1)/(2^n+2) on every elliptic quadric Q^-(2n-1, 2), three quantitative
+    Pauli contextuality scaling on W(2n-1, 2) (upper bound for n >= 2, lower bound (1/7) 2^(-n/2) for
+    n >= 4) and the matching spectral upper bound 1 - 2 ρ <= 2√(2^n+1)/(2^n+2) on every elliptic
+    quadric Q^-(2n-1, 2) (n >= 3), three quantitative
     ingredients of the asymptotic chain linking F_n*, α_n*, and c_n* (with the two
     finite-dimensional forward Rayleigh cubic inequalities matTr_cube_ge_of_rayleigh and
     signCubeSum_ge_of_L1 proved in AsymptoticContextuality.lean and included in Audit.lean, from
-    which the companion manuscript deduces the limiting implication α_n* -> 1 => c_n* -> 2), an
-    independent three-line proof of Godsil–Roy's complex Pauli-SIC obstruction
+    which the companion manuscript deduces in prose the limiting implication α_n* -> 1 => c_n* -> 2), an
+    independent three-line proof of Godsil–Roy's complex Pauli-SIC obstruction (n >= 2, n != 3)
     alongside the universal real-state lower bound 3D/(D+2) and real Pauli-SIC exclusion theorem
     (m >= 2, m != 4; attainability at m = 1 and m = 4 is outside Challenge.lean), the sign-blind
     LP barrier over normalized squared Pauli expectation distributions for relaxations whose
     constraints are satisfied by q_SIC (nonnegativity, normalization, q(0) = 1/d, symplectic WHT
     self-duality, and sympWHT(q^k) >= 0 for all k >= 0), Gaussian-integer congruence and the
-    finite-dimensional IPR estimate (I_2 - 2d/(d+1))^2 <= (d-1)(F_n - 2d/(d+1)) (yielding
+    finite-dimensional IPR estimate (I_2 - 2d/(d+1))^2 <= (d-1)(F_n - 2d/(d+1)) (congruence for
+    n >= 2; IPR estimate for all n, yielding
     I_2 -> 2 for Welch surplus o(1/d)), characteristic-2 Gowers-U^3 surplus decomposition,
     single-coset Welch lower bound 2d(d-17)/(d+1)^2 for unit states with zero-shift probability
     autocorrelation r_0 = 2/(d+1) (lower bound tending to 2), complex-symmetric
     Parseval duality and Takagi bound, 3B quartic trace sandwich, elementary Fermat two-squares
-    Z_4-rigidity lemma, universal O^ε(2s,2) stabilizer ratio and permanent positivity of the exact
-    d^(-2) coefficient C_2^exact(4m, 2r) > 0 for all t = 4m >= 16, exact k = 1 Z_0-slicing identity
+    Z_4-rigidity lemma, universal O^ε(2s,2) stabilizer ratio (s >= 1, ε = ±1, d >= 0) and permanent
+    positivity of the closed-form d^(-2) coefficient C_2^exact(4m, 2r) > 0 for all t = 4m >= 16 and
+    1 <= r <= 2m - 1, exact k = 1 Z_0-slicing identity
     and existential lower-bound reduction ∀ ψ, ∃ unit φ_0 φ_1, (1 - (2^(m+1)+1)^(-1/2))^4 J_m(φ_0,
-    φ_1) <= F_{m+1}(ψ), explicit finite-dimensional lower bounds on J_m(φ_1, φ_2) converging to
+    φ_1) <= F_{m+1}(ψ), explicit finite-dimensional lower bounds (m >= 2) on J_m(φ_1, φ_2) converging to
     17/8 = 2.125 as m -> ∞ (and strictly > 2 for all m >= 4) whenever at least one unit slice has
     unit complex-symmetric Pauli weight (Clifford-realness) or a non-identity Pauli stabilizer,
-    the quantitative additive-subgroup concentration bound 2 + S_H^2/(2(K - 1)) - (1 + S_H)/D
-    (and 2 + (K - 1)/8 - K/D for H-stabilized slices), self-dual twisted autocorrelation Identities
+    the quantitative additive-subgroup concentration bound 2 + S_H^2/(2(K - 1)) - (1 + S_H)/D for
+    every additive subgroup H with 1 < K = |H| < D^2 and S_H the two-slice average of the squared
+    Pauli expectations summed over H \ {0} (and 2 + (K - 1)/8 - K/D for H-stabilized slices), self-dual
+    twisted autocorrelation Identities
     I & II, and the matrix-free indefinite (1,1)-spread reduction paired with an all-distinct-pairs
     bulk-eigenvalue floor implication. The manuscript's Tier B analytic prose proofs (t = 8
-    Clifford-PPT witnesses, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock,
+    Clifford-PPT witnesses, identification of c2Coeff with the true d^(-2) coefficient, explicit
+    m = 4 real Pauli-SIC witness, m = 2 and odd m >= 5 stabilizer-free C = 0 rigidity/phase-lock,
     diagonalized 4(1-γ^2)^2 refinement of Theorem 5.8, exact rank-2 arrowhead disproof of
     unconstrained β_m* < 1, and Meta-Obstructions #11-#14) and Tier C numerical tables and three
     open conjectures are explicitly excluded from Challenge.lean.
@@ -314,11 +328,18 @@ fidelity:
     Theorem 3.2(i) of the manuscript rather than listed separately in comparator.json.
     (5) Theorem 3.3(iii) (real Pauli-SIC exclusion): no_real_pauli_sic_all rules out equality
     F_m(φ) = 3D/(D+2) for all real unit states with m >= 2 and m != 4; attainability at the two
-    exceptional dimensions m = 1 and m = 4 is discussed in prose/numerics and is not included as a
-    compared Lean existence statement.
+    exceptional dimensions m = 1 and m = 4 is exhibited in the manuscript by explicit states (Remark
+    3.2, Tier B; the m = 4 witness has amplitudes (3, ±1, ..., ±1)/√24 and is checked by a finite
+    exact integer computation) and is not included as a compared Lean existence statement.
     (6) In signMat_add_id_half_gaussInt, Challenge.lean writes the complex embedding of GaussianInt
     directly as (g.re : ℂ) + (g.im : ℂ) * Complex.I, which is definitionally equal to
     AsymptoticMagic.giToComplex g without requiring RingHom proof terms in Challenge.lean.
+    (7) Limits versus finite-dimensional statements: every compared theorem is a finite-dimensional
+    statement for fixed n or m. Limit statements in the manuscript (lim ρ_n* = 1/2, the asymptotic
+    chain of Theorem 3.2, convergence of the Theorem 5.2 bounds to 17/8, and the d^(-2) asymptotic
+    expansion of Theorem 4.5(ii)) are elementary prose deductions; in particular c2_cancellation_pos_ge_16
+    proves positivity of the closed form c2Coeff, whose identification with the true d^(-2)
+    coefficient of E_orth/p_0 is the Tier B derivation of Theorem 4.5(ii).
 
 review:
   status: "self-assessed"
@@ -368,7 +389,7 @@ alignment:
       lean: "AsymptoticMagic.Challenge.orthProjCoeff_sum_eq_stabilizer_ratio"
       module: "Challenge"
       status: proved
-      note: "Paired with c2_cancellation_pos_ge_16 (exact C_2^exact(4m, 2r) with Arf term 2^(4m-3) - ε 2^(2m-2); Tier B/C parts of Theorem 4.5 are explicitly outside Challenge.lean)."
+      note: "orthProjCoeff_sum_eq_stabilizer_ratio holds for s >= 1, ε = ±1, d >= 0. Paired with c2_cancellation_pos_ge_16 (positivity of the closed form c2Coeff m r = C_2^exact(4m, 2r) with Arf term 2^(4m-3) - ε 2^(2m-2) for m >= 4 and 1 <= r <= 2m - 1); the identification of this closed form with the true d^(-2) coefficient and the other Tier B/C parts of Theorem 4.5 are explicitly outside Challenge.lean."
     - source: "Theorem 5.1 (Exact k = 1 Z_0-Slicing Identity, Existential Lower-Bound Reduction, and Complex-Symmetric Self-Duality)"
       lean: "AsymptoticMagic.Challenge.pauliMoment4_ge_twoStateJ_universal"
       module: "Challenge"
@@ -378,7 +399,7 @@ alignment:
       lean: "AsymptoticMagic.Challenge.twoStateJ_ge_seventeen_eighths_of_real"
       module: "Challenge"
       status: proved
-      note: "For unit slice pairs (φ_1, φ_2) with at least one slice having unit complex-symmetric weight (Clifford-realness) or a non-identity Pauli stabilizer, explicit finite-dimensional lower bounds converge to 17/8 = 2.125 as m -> ∞ and exceed 2 for all m >= 4; paired with twoStateJ_gt_two_of_real, twoStateJ_ge_seventeen_eighths_of_stabilizer, twoStateJ_gt_two_of_stabilizer, twoStateJ_ge_two_add_subspace_gap, and twoStateJ_ge_of_k_stabilizers."
+      note: "For unit slice pairs (φ_1, φ_2) with at least one slice having unit complex-symmetric weight (Clifford-realness) or a non-identity Pauli stabilizer, explicit finite-dimensional lower bounds (m >= 2) converge to 17/8 = 2.125 as m -> ∞ and exceed 2 for all m >= 4; the additive-subgroup bounds assume 0 in H, closure under addition, and 1 < |H| < D^2; paired with twoStateJ_gt_two_of_real, twoStateJ_ge_seventeen_eighths_of_stabilizer, twoStateJ_gt_two_of_stabilizer, twoStateJ_ge_two_add_subspace_gap, and twoStateJ_ge_of_k_stabilizers."
     - source: "Theorem 5.4 (Self-Dual Twisted Autocorrelation Identities I & II)"
       lean: "AsymptoticMagic.Challenge.crossPauli_selfDual_deriv"
       module: "Challenge"
